@@ -1,0 +1,762 @@
+Soru: CSS nedir?
+Cevap: CSS (Cascading Style Sheets), web sayfalarının görünümünü belirleyen stil dilidir. Renkler, yazı tipleri, boşluklar, kenarlıklar, sayfa düzeni, animasyonlar ve farklı ekran boyutlarına uyum CSS ile yapılır. HTML sayfanın iskeletini, CSS ise kıyafetini oluşturur.
+
+Soru: CSS ne demek?
+Cevap: CSS, "Cascading Style Sheets" yani "Basamaklı Stil Sayfaları" demektir. "Basamaklı" ifadesi, birden fazla kural aynı elemana uygulandığında hangisinin kazanacağının belirli bir sıraya göre belirlenmesinden gelir.
+
+Soru: CSS kuralı nasıl yazılır?
+Cevap: Bir CSS kuralı seçici ve bildirim bloğundan oluşur:
+h1 {
+  color: navy;
+  font-size: 32px;
+}
+h1 seçicidir. color ve font-size özelliktir. navy ve 32px değerdir. Her bildirim noktalı virgülle biter.
+
+Soru: CSS HTML'e kaç şekilde eklenir?
+Cevap: Üç yolu vardır:
+1) Harici dosya (önerilen): <link rel="stylesheet" href="style.css">
+2) Sayfa içi: head bölümünde <style> h1 { color: red; } </style>
+3) Satır içi: <h1 style="color: red;">Başlık</h1>
+Harici dosya tercih edilir; tüm sayfalar aynı dosyayı kullanır, tarayıcı dosyayı önbelleğe alır ve bakım kolaylaşır.
+
+Soru: CSS çalışmıyor neden?
+Cevap: Şunları kontrol et: 1) link etiketindeki dosya yolu doğru mu? F12 > Network sekmesinde style.css 404 veriyor mu? 2) rel="stylesheet" yazıldı mı? 3) Seçici HTML ile eşleşiyor mu? Sınıf için nokta, id için # kullandın mı, harfler aynı mı? 4) Noktalı virgül veya süslü parantez eksik mi? 5) Başka bir kural daha yüksek özgüllükle seninkini eziyor mu? F12 > Elements > Styles panelinde üstü çizili kurallar ezilmiş olanlardır. 6) Tarayıcı önbelleği için Ctrl+F5 yap.
+
+Soru: CSS seçiciler nelerdir?
+Cevap: Temel seçiciler:
+* tüm elemanlar
+p etiket seçicisi
+.kart sınıf seçicisi
+#baslik id seçicisi
+[type="email"] özellik seçicisi
+Birleştirme seçicileri:
+nav a (nav içindeki tüm a'lar, torun dahil)
+ul > li (doğrudan çocuk)
+h2 + p (h2'den hemen sonra gelen ilk p)
+h2 ~ p (h2'den sonra gelen tüm kardeş p'ler)
+h1, h2, h3 (gruplama, aynı kural hepsine)
+.btn.birincil (iki sınıfa birden sahip eleman)
+
+Soru: Sınıf seçicisi nasıl kullanılır?
+Cevap: HTML'de class verilir, CSS'te başına nokta konarak seçilir:
+<p class="uyari">Dikkat!</p>
+.uyari { color: #b00020; font-weight: bold; }
+Aynı sınıf istenilen kadar elemanda kullanılabilir. Stil vermek için en çok önerilen yöntemdir.
+
+Soru: id seçicisi nasıl kullanılır?
+Cevap: HTML'de id verilir, CSS'te başına # konarak seçilir:
+<div id="ust-menu">...</div>
+#ust-menu { background: #222; }
+id sayfada benzersiz olmalıdır. Özgüllüğü yüksek olduğu için stil vermek yerine sınıf kullanmak genellikle daha esnektir.
+
+Soru: Torun seçici ve çocuk seçici arasındaki fark nedir?
+Cevap: Boşlukla yazılan torun seçici (nav a) nav'ın içindeki tüm a elemanlarını seçer, ne kadar derinde olursa olsun. > ile yazılan çocuk seçici (ul > li) ise sadece doğrudan alt elemanları seçer; iç içe listelerdeki alt li'leri seçmez.
+
+Soru: Sözde sınıf (pseudo-class) nedir?
+Cevap: Sözde sınıflar elemanın durumuna göre seçim yapar ve tek iki nokta ile yazılır:
+a:hover { color: red; }  fare üzerindeyken
+input:focus { border-color: blue; }  odaklanmışken
+button:active  tıklanırken
+a:visited  ziyaret edilmiş bağlantı
+input:disabled, input:checked, input:invalid
+li:first-child, li:last-child, li:nth-child(2)
+p:not(.ozel)  ozel sınıfı olmayan p'ler
+.kart:has(img)  içinde img olan kartlar
+
+Soru: hover efekti nasıl yapılır?
+Cevap: :hover sözde sınıfı kullanılır. Yumuşak geçiş için transition eklenir:
+.btn {
+  background: #4f46e5;
+  color: #fff;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+Dokunmatik ekranlarda hover yoktur; önemli bilgileri yalnızca hover ile gösterme.
+
+Soru: nth-child nasıl kullanılır?
+Cevap: nth-child elemanları sırasına göre seçer:
+li:nth-child(3)  üçüncü eleman
+tr:nth-child(even)  çift sıradakiler (2, 4, 6...)
+tr:nth-child(odd)  tek sıradakiler
+li:nth-child(3n)  her üçüncü eleman
+li:nth-child(-n+3)  ilk üç eleman
+li:nth-last-child(1)  sondan birinci
+Tablolarda zebra deseni için tr:nth-child(even) { background: #f5f5f5; } çok kullanılır.
+
+Soru: Sözde eleman (pseudo-element) nedir?
+Cevap: Sözde elemanlar bir elemanın belirli bir parçasını seçer veya ona sanal içerik ekler. Çift iki nokta ile yazılır:
+::before ve ::after  elemanın başına ve sonuna içerik ekler (content gerekir)
+::first-letter  ilk harf
+::first-line  ilk satır
+::placeholder  input ipucu metni
+::selection  seçili metin
+Örnek: .zorunlu::after { content: " *"; color: red; }
+
+Soru: before ve after nasıl kullanılır?
+Cevap: ::before ve ::after için content özelliği zorunludur, boş bile olsa yazılmalıdır:
+.baslik { position: relative; }
+.baslik::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 60px;
+  height: 4px;
+  background: #4f46e5;
+}
+Bu örnek başlığın altına dekoratif bir çizgi ekler. Süsleme, ikon ve rozet gibi işler için idealdir.
+
+Soru: Özgüllük (specificity) nedir?
+Cevap: Bir elemana birden fazla kural uyduğunda hangisinin uygulanacağını belirleyen puanlamadır. Sıralama, güçlüden zayıfa: satır içi style > id seçici > sınıf, özellik ve sözde sınıf > etiket ve sözde eleman. Örneğin #menu a (1 id + 1 etiket), .menu a'dan (1 sınıf + 1 etiket) güçlüdür. Özgüllük eşitse CSS dosyasında sonra yazılan kural kazanır.
+
+Soru: Stilim neden uygulanmıyor, başka kural eziyor?
+Cevap: Büyük ihtimalle daha yüksek özgüllüğe sahip bir kural var. F12 ile elemanı incele; Styles panelinde üstü çizili özellikler ezilmiştir ve hangi kuralın kazandığı görünür. Çözüm: seçicini biraz daha özgül yap (.menu .link gibi), kuralı dosyada daha aşağı taşı veya karşı taraftaki gereksiz id seçicilerini sınıfa çevir. !important son çare olmalıdır.
+
+Soru: !important ne zaman kullanılmalı?
+Cevap: !important bir bildirimi neredeyse tüm diğer kuralların üstüne çıkarır: color: red !important;. Sık kullanılırsa stiller yönetilemez hale gelir, çünkü onu ezmek için yeniden !important gerekir. Sadece yardımcı sınıflarda (.gizli { display: none !important; }) veya değiştiremediğin üçüncü parti CSS'i ezmek için kullan.
+
+Soru: Kalıtım (inheritance) nedir?
+Cevap: Bazı CSS özellikleri üst elemandan alt elemanlara aktarılır. Metinle ilgili olanlar kalıtılır: color, font-family, font-size, line-height, text-align. Kutu ile ilgili olanlar kalıtılmaz: margin, padding, border, width, background. Bu yüzden body { font-family: sans-serif; color: #333; } yazmak tüm sayfanın yazısını ayarlar. Bir özelliği zorla kalıtmak için inherit değeri kullanılır: a { color: inherit; }
+
+Soru: Kutu modeli (box model) nedir?
+Cevap: CSS'te her eleman bir kutudur ve dört katmandan oluşur, içten dışa doğru:
+1) content: içerik (metin, resim)
+2) padding: içerik ile kenarlık arasındaki iç boşluk
+3) border: kenarlık
+4) margin: kenarlığın dışındaki, diğer elemanlarla arasındaki dış boşluk
+Elemanın kapladığı toplam alan bu dört katmanın toplamıdır. F12 > Computed panelinde kutu modelini görsel olarak görebilirsin.
+
+Soru: margin ve padding arasındaki fark nedir?
+Cevap: padding iç boşluktur: içerik ile kenarlık arasındadır ve elemanın arka plan rengi bu alanı da boyar. margin dış boşluktur: kenarlığın dışında, elemanı diğerlerinden uzaklaştırır ve her zaman şeffaftır. Bir butonun yazısının kenarlardan uzak durması için padding, iki kartın birbirinden uzak durması için margin veya gap kullanılır.
+
+Soru: margin ve padding kısa yazımı nasıl olur?
+Cevap: Değerler saat yönünde yazılır: üst, sağ, alt, sol.
+margin: 10px;  dört taraf 10px
+margin: 10px 20px;  üst-alt 10px, sağ-sol 20px
+margin: 10px 20px 30px;  üst 10, sağ-sol 20, alt 30
+margin: 10px 20px 30px 40px;  üst, sağ, alt, sol
+Tek bir tarafı ayarlamak için margin-top, padding-left gibi özellikler kullanılır.
+
+Soru: box-sizing border-box nedir?
+Cevap: Varsayılan olarak (content-box) width sadece içeriğe uygulanır; padding ve border eklendikçe eleman genişler. width: 300px ve padding: 20px olan bir kutu aslında 340px olur. box-sizing: border-box ile width padding ve border'ı da kapsar, kutu tam 300px kalır. Neredeyse tüm projelerin başına şu kural eklenir:
+*, *::before, *::after { box-sizing: border-box; }
+
+Soru: Margin çökmesi (margin collapse) nedir?
+Cevap: Alt alta duran iki blok elemanın dikey margin'leri toplanmaz; büyük olan uygulanır. Üstteki margin-bottom: 30px, alttaki margin-top: 20px ise aradaki boşluk 50px değil 30px olur. Ayrıca bir çocuğun margin-top'u, üst elemanının padding'i veya border'ı yoksa dışarı taşabilir. Çözüm: kapsayıcıya padding verip margin'i sadece tek yönde (örneğin sadece alt) kullanmak ya da flex veya grid ile gap kullanmaktır.
+
+Soru: display özelliği değerleri nelerdir?
+Cevap: display elemanın nasıl yerleşeceğini belirler:
+block: yeni satırda başlar, tam genişlik kaplar
+inline: metin akışında durur, width ve height almaz
+inline-block: metin akışında durur ama width, height ve dikey margin alır
+flex: çocuklarını tek eksende dizen esnek kapsayıcı
+grid: çocuklarını satır ve sütunlara dizen ızgara kapsayıcı
+none: elemanı tamamen gizler ve yer kaplamaz
+inline-flex ve inline-grid ise kapsayıcının kendisini satır içi yapar.
+
+Soru: display none, visibility hidden ve opacity 0 farkı nedir?
+Cevap: display: none elemanı tamamen kaldırır; yer kaplamaz, tıklanamaz, ekran okuyucular da görmez. visibility: hidden elemanı görünmez yapar ama yeri boş kalır ve tıklanamaz. opacity: 0 elemanı şeffaf yapar; yer kaplar ve hâlâ tıklanabilir. Opacity ve visibility animasyonla geçiş yapabilir, display none ise geçiş yapamaz.
+
+Soru: position özelliği nedir?
+Cevap: position elemanın konumlandırma yöntemini belirler:
+static: varsayılan, normal akış
+relative: normal yerinde durur, top, left ile kendi yerine göre kaydırılabilir ve absolute çocukları için referans olur
+absolute: akıştan çıkar, en yakın konumlandırılmış (static olmayan) üst elemana göre yerleşir
+fixed: ekrana (viewport) göre sabitlenir, kaydırınca hareket etmez
+sticky: kaydırılana kadar normal akışta durur, eşiğe gelince yapışır
+Konum top, right, bottom, left ile verilir.
+
+Soru: absolute konumlandırma nasıl çalışır?
+Cevap: position: absolute olan eleman, position'ı static olmayan en yakın üst elemana göre konumlanır. Böyle bir üst eleman yoksa sayfaya göre konumlanır. Bu yüzden genellikle kapsayıcıya position: relative verilir:
+.kart { position: relative; }
+.rozet { position: absolute; top: 10px; right: 10px; }
+Böylece rozet kartın sağ üst köşesine yerleşir.
+
+Soru: Sabit (fixed) header nasıl yapılır?
+Cevap: İki yolu vardır:
+1) position: sticky (önerilen, akıştan çıkmaz):
+.header { position: sticky; top: 0; z-index: 100; background: #fff; }
+2) position: fixed (akıştan çıkar, içeriğin üstüne biner):
+.header { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 100; }
+body { padding-top: 64px; }
+Fixed kullanırsan içeriğin header'ın altında kalmaması için body'ye header yüksekliği kadar padding ver.
+
+Soru: position sticky neden çalışmıyor?
+Cevap: Sık nedenler: 1) top, bottom gibi bir eşik değeri verilmemiştir; top: 0 zorunludur. 2) Üst elemanlardan birinde overflow: hidden veya overflow: auto vardır. 3) Üst eleman sticky elemanla aynı yükseklikte olduğu için kayacak yer kalmamıştır. 4) Eleman bir flex kapsayıcıda gerilmiştir; align-self: flex-start eklemek gerekebilir.
+
+Soru: z-index nedir ve neden çalışmıyor?
+Cevap: z-index, üst üste binen elemanlardan hangisinin önde görüneceğini belirler; büyük değer öndedir. Yalnızca position değeri static olmayan elemanlarda (relative, absolute, fixed, sticky) veya flex ve grid çocuklarında çalışır. Çalışmıyorsa önce position ekle. Ayrıca bir üst eleman opacity, transform veya z-index ile yeni bir "yığın bağlamı" oluşturuyorsa, çocuğun z-index'i o bağlamın dışına çıkamaz.
+
+Soru: Flexbox nedir?
+Cevap: Flexbox, elemanları tek bir eksende (yatay satır veya dikey sütun) dizmek, hizalamak ve aralarındaki boşluğu dağıtmak için kullanılan CSS düzen sistemidir. Kapsayıcıya display: flex verilir, doğrudan çocukları otomatik olarak esnek öğe olur:
+.kapsayici { display: flex; gap: 16px; }
+Menüler, buton grupları, kart içi düzenler ve ortalama işlemleri için idealdir.
+
+Soru: Flexbox kapsayıcı özellikleri nelerdir?
+Cevap: Kapsayıcıya verilen özellikler:
+flex-direction: row (varsayılan, yatay), column (dikey), row-reverse, column-reverse
+justify-content: ana eksende hizalama; flex-start, center, flex-end, space-between, space-around, space-evenly
+align-items: çapraz eksende hizalama; stretch (varsayılan), center, flex-start, flex-end, baseline
+flex-wrap: nowrap (varsayılan) veya wrap (sığmayan alt satıra geçer)
+gap: öğeler arası boşluk
+align-content: birden fazla satır varsa satırların hizalanması
+
+Soru: Flexbox öğe özellikleri nelerdir?
+Cevap: Çocuk elemanlara verilen özellikler:
+flex-grow: boş alanı ne oranda paylaşacağı (0 büyümez)
+flex-shrink: yer yetmezse ne oranda küçüleceği (0 küçülmez)
+flex-basis: başlangıç boyutu
+flex: bu üçünün kısa yazımı; flex: 1 eşit paylaşım demektir
+align-self: tek bir öğenin çapraz eksen hizasını değiştirir
+order: görsel sırayı değiştirir
+
+Soru: justify-content ve align-items farkı nedir?
+Cevap: justify-content ana eksende (flex-direction yönünde) hizalar; row'da yatay, column'da dikeydir. align-items çapraz eksende hizalar; row'da dikey, column'da yataydır. Yani flex-direction: column yaptığında ikisinin yönleri yer değiştirir.
+
+Soru: Bir div'i ortalamak nasıl yapılır?
+Cevap: En kolay ve modern yol flexbox veya grid kullanmaktır:
+.kapsayici {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+veya kısaca:
+.kapsayici { display: grid; place-items: center; min-height: 100vh; }
+Sadece yatayda ortalamak için genişliği olan blok elemana margin: 0 auto; verilir. Metni ortalamak için text-align: center; kullanılır.
+
+Soru: Yatayda ortalama nasıl yapılır?
+Cevap: Blok eleman için genişlik verip margin auto kullanılır:
+.icerik { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+Metin ve satır içi elemanlar için üst elemana text-align: center; verilir. Flex kapsayıcıda justify-content: center; kullanılır.
+
+Soru: Dikeyde ortalama nasıl yapılır?
+Cevap: En güvenilir yol flexbox'tır:
+.kutu { display: flex; align-items: center; height: 300px; }
+Tek satırlık metin için line-height'ı yüksekliğe eşitlemek de işe yarar: height: 50px; line-height: 50px;. Absolute bir elemanı ortalamak için:
+.ortada { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+Soru: Flexbox ile menü nasıl yapılır?
+Cevap: Logo solda, bağlantılar sağda olan bir menü:
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #111827;
+}
+.navbar ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.navbar a { color: #fff; text-decoration: none; }
+.navbar a:hover { color: #a5b4fc; }
+
+Soru: Elemanları eşit genişlikte nasıl yan yana dizerim?
+Cevap: Flexbox ile çocuklara flex: 1 ver:
+.satir { display: flex; gap: 20px; }
+.satir > * { flex: 1; }
+veya Grid ile:
+.satir { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+Soru: Bir elemanı sağa yaslamak için flexbox'ta ne yapılır?
+Cevap: Flex öğesine margin-left: auto; verilir. Bu, öğenin solundaki tüm boş alanı kaplayarak onu sağa iter:
+.navbar { display: flex; }
+.navbar .giris-btn { margin-left: auto; }
+
+Soru: flex-wrap ne işe yarar?
+Cevap: Varsayılan olarak flex öğeleri tek satıra sığmaya çalışır ve küçülür. flex-wrap: wrap verilirse sığmayan öğeler alt satıra geçer. Kart listelerinde flex: 1 1 250px ile birlikte kullanılarak basit duyarlı ızgaralar yapılabilir; ancak bu iş için Grid genellikle daha uygundur.
+
+Soru: CSS Grid nedir?
+Cevap: CSS Grid, elemanları hem satır hem sütun olarak iki boyutlu bir ızgaraya yerleştiren düzen sistemidir. Sayfa iskeletleri, kart galerileri ve karmaşık düzenler için idealdir:
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+Bu kod öğeleri eşit genişlikte 3 sütuna dizer.
+
+Soru: Flexbox mı Grid mi kullanmalıyım?
+Cevap: Tek boyutlu dizilimler (bir satır veya bir sütun: menü, buton grubu, kart içindeki öğeler) için Flexbox; iki boyutlu düzenler (satır ve sütunların birlikte kontrol edildiği sayfa iskeleti, galeri, panel) için Grid kullan. İkisi birlikte de kullanılır: sayfa Grid ile, her kartın içi Flexbox ile düzenlenebilir.
+
+Soru: fr birimi nedir?
+Cevap: fr (fraction), Grid'de kalan boş alanın bir payıdır. grid-template-columns: 1fr 2fr; ilk sütuna alanın üçte birini, ikincisine üçte ikisini verir. 200px 1fr ise ilk sütunu 200px yapar, kalan tüm alanı ikinciye verir. Yüzdeden farkı, gap boşluğunu hesaba katarak taşma yapmamasıdır.
+
+Soru: repeat ve minmax nasıl kullanılır?
+Cevap: repeat tekrar eden sütunları kısaltır: repeat(4, 1fr) dört eşit sütundur. minmax bir sütunun en küçük ve en büyük boyutunu belirler: minmax(200px, 1fr) en az 200px, en fazla kalan alandan bir pay. Birlikte kullanıldığında:
+grid-template-columns: repeat(3, minmax(0, 1fr));
+minmax(0, 1fr) uzun içeriğin sütunu taşırmasını engeller.
+
+Soru: Media query kullanmadan duyarlı grid nasıl yapılır?
+Cevap: auto-fit ve minmax ile sütun sayısı ekran genişliğine göre otomatik ayarlanır:
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+Geniş ekranda 4-5 sütun, tablette 2, telefonda 1 sütun olur. Responsive kart listeleri için en pratik yöntemdir. auto-fill ise boş sütunları da yer tutucu olarak korur.
+
+Soru: auto-fit ve auto-fill farkı nedir?
+Cevap: İkisi de sığabildiği kadar sütun oluşturur. Öğe sayısı azsa auto-fill boş sütunları korur ve öğeler minimum genişlikte kalır. auto-fit ise boş sütunları daraltır ve mevcut öğeler tüm genişliği kaplayacak şekilde büyür. Genellikle auto-fit istenen davranıştır.
+
+Soru: grid-template-areas nasıl kullanılır?
+Cevap: Alanlara isim verip düzeni görsel olarak tanımlarsın:
+.sayfa {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+header { grid-area: header; }
+aside { grid-area: sidebar; }
+main { grid-area: main; }
+footer { grid-area: footer; }
+Mobilde sadece grid-template-areas ve grid-template-columns değiştirilerek düzen tek sütuna çevrilir.
+
+Soru: Grid'de bir öğeyi birden fazla sütuna nasıl yayarım?
+Cevap: grid-column ve grid-row özellikleriyle:
+.buyuk { grid-column: span 2; }  iki sütun kaplar
+.uzun { grid-row: span 2; }  iki satır kaplar
+.tam { grid-column: 1 / -1; }  ilk çizgiden son çizgiye, yani tüm genişlik
+Çizgi numaraları 1'den başlar; -1 son çizgidir.
+
+Soru: gap nedir?
+Cevap: gap, flex ve grid öğeleri arasındaki boşluktur: gap: 20px;. Satır ve sütun boşluğunu ayrı vermek için gap: 20px 40px; veya row-gap ve column-gap kullanılır. Öğelere margin vermekten daha temizdir, çünkü kenarlarda fazladan boşluk oluşturmaz.
+
+Soru: CSS birimleri nelerdir?
+Cevap: Mutlak birim: px (piksel). Göreli birimler: % (üst elemana göre), em (elemanın kendi font boyutuna göre), rem (kök html elemanının font boyutuna göre, genellikle 16px), vw (ekran genişliğinin %1'i), vh (ekran yüksekliğinin %1'i), ch (0 karakterinin genişliği), fr (Grid'de kalan alan payı). Yazılar için rem, boşluklar için rem veya px, düzen için %, fr ve vw tercih edilir.
+
+Soru: px, em ve rem farkı nedir?
+Cevap: px sabit bir birimdir. rem kök (html) font boyutuna göredir: html 16px ise 2rem = 32px. Her yerde aynı sonucu verir ve tahmin edilebilir olduğu için önerilir. em ise elemanın kendi font boyutuna göredir; iç içe kullanıldığında çarpılarak büyüyebilir. Bu yüzden em daha çok bileşen içi boşluklarda kullanılır. Kullanıcı tarayıcı yazı boyutunu büyüttüğünde rem ve em ile yazılmış metinler de büyür; bu erişilebilirlik açısından önemlidir.
+
+Soru: vh ve vw nedir?
+Cevap: 1vw ekran genişliğinin %1'i, 1vh ekran yüksekliğinin %1'idir. height: 100vh tam ekran yüksekliğidir. Mobil tarayıcılarda adres çubuğu yüzünden 100vh taşabilir; bunun için yeni dvh birimi (100dvh) veya min-height: 100svh kullanılabilir. width: 100vw ise dikey kaydırma çubuğu yüzünden yatay taşmaya neden olabilir, genellikle width: 100% daha güvenlidir.
+
+Soru: CSS'te renkler nasıl yazılır?
+Cevap: Renk yazmanın yolları:
+İsim: red, navy, tomato
+Hex: #ff0000, kısa hali #f00, şeffaflıkla #ff000080
+RGB: rgb(255, 0, 0), şeffaflıkla rgb(255 0 0 / 50%) veya rgba(255, 0, 0, 0.5)
+HSL: hsl(0, 100%, 50%); ton, doygunluk ve açıklık ile ayar yapmak kolaydır
+currentColor: elemanın metin rengini kullanır
+Tasarımda renkleri CSS değişkenlerinde toplamak en iyisidir.
+
+Soru: Yazı tipi nasıl değiştirilir?
+Cevap: font-family özelliği kullanılır. Bulunamazsa sıradaki denenir; sonuna genel bir aile yazılır:
+body { font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif; }
+Sistem fontlarını kullanmak en hızlı yöntemdir:
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+Soru: Kendi font dosyamı nasıl eklerim?
+Cevap: @font-face ile font dosyası tanımlanır:
+@font-face {
+  font-family: "Benim Fontum";
+  src: url("fonts/benimfontum.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+body { font-family: "Benim Fontum", sans-serif; }
+woff2 en küçük ve modern biçimdir. font-display: swap, font yüklenene kadar metnin yedek fontla görünmesini sağlar. Google Fonts'tan indirdiğin dosyaları bu yöntemle internete bağlı olmadan kullanabilirsin.
+
+Soru: Metin stilleri için hangi özellikler kullanılır?
+Cevap: font-size (boyut), font-weight (kalınlık: 400 normal, 700 kalın), font-style (italic), line-height (satır yüksekliği, okunabilirlik için 1.5-1.7), letter-spacing (harf aralığı), text-align (left, center, right, justify), text-decoration (underline, none), text-transform (uppercase, lowercase, capitalize), color (renk), text-shadow (metin gölgesi), word-break ve overflow-wrap (uzun kelimelerin kırılması).
+
+Soru: Bağlantıların altındaki çizgiyi nasıl kaldırırım?
+Cevap: text-decoration: none; ile:
+a { text-decoration: none; color: inherit; }
+a:hover { text-decoration: underline; }
+Bağlantıların metin içinde fark edilebilir olması erişilebilirlik için önemlidir; çizgiyi kaldırırsan renk veya hover ile ayırt edilmesini sağla.
+
+Soru: Uzun metin üç nokta ile nasıl kesilir?
+Cevap: Tek satır için:
+.kisa {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+Birden fazla satır için (örneğin 3 satır):
+.ozet {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+Flex içindeki bir öğede çalışması için öğeye min-width: 0 vermek gerekebilir.
+
+Soru: Arka plan resmi nasıl eklenir?
+Cevap: background-image ile:
+.hero {
+  background-image: url("img/arka-plan.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 60vh;
+}
+cover resmi alanı tamamen kaplayacak şekilde ölçekler (taşan kısımlar kırpılır). contain ise resmin tamamını gösterir ve boşluk bırakabilir. Resim üzerindeki yazının okunması için karartma eklenebilir:
+background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url("img/arka-plan.jpg");
+
+Soru: Gradyan (gradient) nasıl yapılır?
+Cevap: Gradyanlar background veya background-image ile verilir:
+background: linear-gradient(90deg, #4f46e5, #06b6d4);  soldan sağa
+background: linear-gradient(to bottom, #fff, #eee);  yukarıdan aşağıya
+background: radial-gradient(circle, #fde68a, #f59e0b);  merkezden dışa
+background: conic-gradient(red, yellow, green);  açısal
+Metne gradyan vermek için:
+.baslik { background: linear-gradient(90deg, #4f46e5, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+Soru: Köşeleri nasıl yuvarlarım?
+Cevap: border-radius ile: border-radius: 12px;. Daire yapmak için kare elemana border-radius: 50%; verilir. Hap biçimli butonlar için border-radius: 999px; kullanılır. Köşeleri ayrı ayrı vermek için: border-radius: 12px 12px 0 0; (sadece üst köşeler).
+
+Soru: Gölge nasıl verilir?
+Cevap: Kutulara box-shadow, metinlere text-shadow ile:
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+Değerler sırasıyla: yatay kayma, dikey kayma, bulanıklık, (isteğe bağlı) yayılma ve renk. Birden fazla gölge virgülle eklenir. Doğal görünüm için düşük opaklıkta ve yumuşak gölgeler kullan. İç gölge için başa inset yazılır.
+
+Soru: Kenarlık nasıl verilir?
+Cevap: border kısa yazımıyla kalınlık, stil ve renk verilir: border: 2px solid #4f46e5;. Stil değerleri: solid (düz), dashed (kesikli), dotted (noktalı), double, none. Tek kenar için border-bottom: 1px solid #ddd; kullanılır. Kenarlığın kutunun boyutunu büyütmesini istemiyorsan box-sizing: border-box kullan veya kenarlık yerine outline ya da box-shadow tercih et.
+
+Soru: transition nedir?
+Cevap: transition, bir özelliğin değeri değiştiğinde geçişin yumuşak olmasını sağlar:
+.kart { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.kart:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
+Sırasıyla: hangi özellik, süre, zamanlama eğrisi (ease, linear, ease-in-out) ve isteğe bağlı gecikme. transition: all yazmak yerine özellikleri tek tek belirtmek performans için daha iyidir. En akıcı animasyonlar transform ve opacity ile yapılır.
+
+Soru: transform nedir?
+Cevap: transform elemanı akışı bozmadan görsel olarak dönüştürür:
+transform: translate(20px, 10px);  kaydırma
+transform: scale(1.1);  büyütme
+transform: rotate(45deg);  döndürme
+transform: skew(10deg);  eğme
+transform: translateY(-4px) scale(1.02);  birden fazla
+transform-origin dönüşümün merkezini belirler. Transform ekran kartı tarafından işlendiği için animasyonlarda çok performanslıdır.
+
+Soru: CSS animasyonu nasıl yapılır?
+Cevap: @keyframes ile adımlar tanımlanır, animation ile elemana uygulanır:
+@keyframes yukariCik {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kart { animation: yukariCik 0.6s ease-out both; }
+animation kısa yazımı: ad, süre, zamanlama, gecikme, tekrar sayısı (infinite sonsuz), yön ve dolgu modu. Hareketi azaltmak isteyen kullanıcılar için:
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+Soru: Dönen yükleniyor (spinner) animasyonu nasıl yapılır?
+Cevap: Tek bir div ile:
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: don 0.8s linear infinite;
+}
+@keyframes don { to { transform: rotate(360deg); } }
+
+Soru: transition ve animation farkı nedir?
+Cevap: transition iki durum arasında geçiş yapar ve bir tetikleyici gerekir (hover, sınıf eklenmesi gibi). animation ise @keyframes ile birden fazla ara adım tanımlayabilir, kendiliğinden başlayabilir, tekrar edebilir ve ileri geri oynayabilir. Basit hover efektleri için transition, sürekli veya çok adımlı hareketler için animation kullanılır.
+
+Soru: Duyarlı (responsive) tasarım nedir?
+Cevap: Duyarlı tasarım, sitenin telefon, tablet ve masaüstü gibi her ekran boyutunda düzgün görünmesi ve kullanılabilmesidir. Temel araçları: viewport meta etiketi, esnek birimler (%, rem, fr), max-width ile sınırlandırılmış kapsayıcılar, Flexbox ve Grid, esnek resimler (max-width: 100%) ve media query'lerdir.
+
+Soru: Media query nasıl yazılır?
+Cevap: Media query belirli koşullarda geçerli olacak kurallar yazmayı sağlar:
+@media (max-width: 768px) {
+  .menu { display: none; }
+  .kartlar { grid-template-columns: 1fr; }
+}
+max-width: 768px, "ekran 768px veya daha darsa" demektir. min-width: 1024px ise "1024px veya daha genişse" demektir. Koşullar and ile birleştirilir: @media (min-width: 600px) and (max-width: 900px).
+
+Soru: Mobil öncelikli (mobile-first) tasarım nedir?
+Cevap: Önce mobil için temel stilleri yazıp, ekran büyüdükçe min-width media query'leriyle eklemeler yapma yaklaşımıdır:
+.kartlar { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .kartlar { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .kartlar { grid-template-columns: repeat(4, 1fr); } }
+Mobil cihazlar gereksiz kuralları işlemez ve kod daha sade kalır. Modern projelerde önerilen yaklaşımdır.
+
+Soru: Hangi kırılma noktaları (breakpoint) kullanılmalı?
+Cevap: Sık kullanılan değerler: 480px (küçük telefon), 640px (büyük telefon), 768px (tablet), 1024px (küçük dizüstü), 1280px (masaüstü). Ancak en doğrusu cihaza göre değil içeriğe göre karar vermektir: tarayıcıyı daraltıp tasarımın bozulduğu noktaya kırılma noktası koy. Az sayıda (2-3) kırılma noktası genellikle yeterlidir.
+
+Soru: Resimleri duyarlı nasıl yaparım?
+Cevap: Şu kural resimlerin kapsayıcılarından taşmasını engeller ve oranlarını korur:
+img { max-width: 100%; height: auto; display: block; }
+Belirli bir kutuyu kırpmadan doldurmak için object-fit kullanılır:
+.kart img { width: 100%; height: 200px; object-fit: cover; }
+
+Soru: object-fit nedir?
+Cevap: object-fit, img ve video gibi elemanların içeriğinin kutuya nasıl sığacağını belirler: cover (oranı koruyarak kutuyu doldurur, taşanı kırpar), contain (oranı koruyarak tamamen sığar, boşluk kalabilir), fill (oranı bozarak gerer, varsayılan), none ve scale-down. Kart resimlerinin hepsinin aynı boyutta görünmesi için object-fit: cover idealdir. Kırpmanın odağını object-position ile ayarlayabilirsin.
+
+Soru: aspect-ratio nedir?
+Cevap: aspect-ratio bir elemanın en-boy oranını sabitler: aspect-ratio: 16 / 9;. Videolar, iframe'ler, kart resimleri ve kare kutular için kullanılır: .avatar { width: 80px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }. Eskiden kullanılan padding-top yüzde hilesine gerek bırakmaz.
+
+Soru: CSS değişkenleri nasıl kullanılır?
+Cevap: Değişkenler -- ile tanımlanır ve var() ile kullanılır. Genellikle :root içinde tanımlanır:
+:root {
+  --renk-ana: #4f46e5;
+  --renk-metin: #1f2937;
+  --bosluk: 16px;
+  --radius: 12px;
+}
+.btn { background: var(--renk-ana); padding: var(--bosluk); border-radius: var(--radius); }
+Tek yerden değiştirmek tüm siteyi günceller. JavaScript ile de değiştirilebilir: document.documentElement.style.setProperty('--renk-ana', 'red');
+
+Soru: Karanlık mod (dark mode) nasıl yapılır?
+Cevap: Renkleri CSS değişkenlerinde topla, sonra koşula göre değiştir:
+:root { --arka: #ffffff; --metin: #111827; }
+@media (prefers-color-scheme: dark) {
+  :root { --arka: #0f172a; --metin: #e5e7eb; }
+}
+body { background: var(--arka); color: var(--metin); }
+Kullanıcıya bir düğme ile seçim yaptırmak istersen [data-tema="koyu"] gibi bir özellik seçicisi tanımla ve JavaScript ile html elemanına bu özelliği ekle.
+
+Soru: calc() nedir?
+Cevap: calc() farklı birimleri bir arada hesaplamayı sağlar:
+width: calc(100% - 250px);
+height: calc(100vh - 64px);
+padding: calc(var(--bosluk) * 2);
++ ve - işaretlerinin iki yanında mutlaka boşluk olmalıdır.
+
+Soru: clamp() nedir?
+Cevap: clamp(min, tercih, max) bir değeri iki sınır arasında tutar. Ekrana göre akıcı büyüyen yazılar için harikadır:
+h1 { font-size: clamp(1.8rem, 4vw + 1rem, 3.5rem); }
+Başlık en az 1.8rem, en fazla 3.5rem olur; arada ekran genişliğine göre ölçeklenir. Böylece media query yazmadan duyarlı tipografi elde edilir. min() ve max() fonksiyonları da benzer şekilde kullanılır: width: min(100%, 600px);
+
+Soru: overflow nedir?
+Cevap: overflow, içerik kutudan taştığında ne olacağını belirler: visible (taşan görünür, varsayılan), hidden (taşan gizlenir), scroll (her zaman kaydırma çubuğu), auto (gerekirse kaydırma çubuğu). Yatay ve dikey ayrı ayrı verilebilir: overflow-x: auto;. Geniş tabloları mobilde kaydırılabilir yapmak için tabloyu bir div ile sarıp div'e overflow-x: auto verilir.
+
+Soru: Sayfada yatay kaydırma çubuğu çıkıyor neden?
+Cevap: Bir eleman ekrandan geniş olduğu içindir. Sık nedenler: width: 100vw kullanımı, sabit genişlik (width: 1200px), box-sizing olmadan width: 100% + padding, negatif margin, büyük resimler veya uzun kırılmayan kelimeler. Bulmak için F12 Console'a şunu yazabilirsin: document.querySelectorAll('*').forEach(e => { if (e.offsetWidth > document.documentElement.offsetWidth) console.log(e); }). Geçici çözüm body { overflow-x: hidden; } olsa da asıl taşan elemanı düzeltmek gerekir.
+
+Soru: Footer'ı sayfanın altına nasıl sabitlerim?
+Cevap: İçerik az olduğunda footer'ın ekranın altında kalması için (sticky footer):
+body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; }
+main { flex: 1; }
+Grid ile alternatif:
+body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+main elemanı boş alanı doldurur ve footer en alta itilir.
+
+Soru: Float nedir, hâlâ kullanılmalı mı?
+Cevap: float başlangıçta resmin etrafına metin sarmak için tasarlanmıştır: img { float: left; margin-right: 16px; }. Eskiden sayfa düzenleri float ile yapılırdı ve clearfix gibi hileler gerekirdi. Bugün sayfa düzeni için Flexbox ve Grid kullanılmalıdır. Float yalnızca metin içinde resim kaydırmak gibi asıl amacı için kullanılmalıdır.
+
+Soru: CSS reset nedir?
+Cevap: Tarayıcıların varsayılan stilleri (margin, padding, liste noktaları, başlık boyutları) birbirinden biraz farklıdır. Reset bu farkları sıfırlayarak tutarlı bir başlangıç sağlar. Modern ve hafif bir reset:
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+
+Soru: Güzel bir buton nasıl tasarlanır?
+Cevap: Örnek buton stili:
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #4f46e5;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:hover { background: #4338ca; }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+Soru: Form elemanları nasıl güzelleştirilir?
+Cevap: Örnek:
+.form { display: grid; gap: 12px; max-width: 420px; }
+.form label { font-weight: 600; font-size: 0.9rem; }
+.form input, .form textarea, .form select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+.form input:focus, .form textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.form input:invalid:not(:placeholder-shown) { border-color: #dc2626; }
+
+Soru: Kart (card) tasarımı CSS ile nasıl yapılır?
+Cevap: Örnek:
+.kart {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+.kart:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+.kart img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.kart-icerik { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.kart-icerik .btn { margin-top: auto; }
+margin-top: auto butonu kartın en altına iter; böylece farklı metin uzunluklarında butonlar hizalı kalır.
+
+Soru: Kart listesindeki kartların boyları neden farklı?
+Cevap: Grid veya flex kullanıyorsan kartlar varsayılan olarak aynı satırda eşit yüksekliğe gerilir (align-items: stretch). Farklı görünüyorsa kart içindeki içerik farklı uzunluktadır. Kartı display: flex; flex-direction: column yap, içerik alanına flex: 1 ver ve butona margin-top: auto ekle. Resimlerin boyunu eşitlemek için aspect-ratio ve object-fit: cover kullan.
+
+Soru: Hamburger menü CSS ile nasıl yapılır?
+Cevap: Mobilde menüyü gizleyip butonla açmak için:
+.menu-btn { display: none; }
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+  .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #111827; }
+  .menu.acik { display: block; }
+  .menu ul { flex-direction: column; padding: 16px; }
+}
+JavaScript ile butona tıklanınca menüye acik sınıfı eklenir:
+document.querySelector('.menu-btn').addEventListener('click', () => document.querySelector('.menu').classList.toggle('acik'));
+
+Soru: Odak çerçevesini (outline) kaldırmalı mıyım?
+Cevap: outline: none; ile odak çerçevesini tamamen kaldırmak klavye kullanıcılarının sayfada nerede olduklarını görmesini engeller. Bunun yerine :focus-visible kullan; bu çerçeve fare tıklamasında görünmez, sadece klavyeyle gezinirken görünür:
+:focus-visible { outline: 3px solid #4f46e5; outline-offset: 2px; }
+
+Soru: cursor özelliği nedir?
+Cevap: Fare imlecinin görünümünü değiştirir: cursor: pointer; (el, tıklanabilir öğeler için), cursor: not-allowed; (devre dışı), cursor: text;, cursor: move;, cursor: grab;, cursor: wait;. Tıklanabilen ama a veya button olmayan elemanlara pointer vermek kullanıcıya ipucu olur.
+
+Soru: Seçicide :has() nedir?
+Cevap: :has() içinde belirli bir eleman bulunan üst elemanı seçer; bu yüzden "ebeveyn seçici" olarak da bilinir:
+.kart:has(img) { padding-top: 0; }
+form:has(input:invalid) button { opacity: .5; }
+label:has(input:checked) { font-weight: bold; }
+Modern tarayıcıların hepsinde desteklenir.
+
+Soru: Container query nedir?
+Cevap: Media query ekran genişliğine, container query ise elemanın kapsayıcısının genişliğine göre stil verir. Böylece bir bileşen nereye konursa konsun kendini ayarlar:
+.kart-alani { container-type: inline-size; }
+@container (min-width: 500px) {
+  .kart { display: flex; }
+}
+
+Soru: @supports nedir?
+Cevap: @supports tarayıcı bir özelliği destekliyorsa kuralları uygular:
+@supports (display: grid) { .liste { display: grid; } }
+@supports not (aspect-ratio: 1) { .kutu { padding-top: 100%; } }
+Yeni özellikler kullanırken eski tarayıcılar için yedek stil yazmaya yarar.
+
+Soru: BEM nedir?
+Cevap: BEM (Block, Element, Modifier), CSS sınıflarını düzenli adlandırma yöntemidir. Blok bağımsız bileşen (.kart), eleman bloğun parçası (.kart__baslik), değiştirici ise varyasyondur (.kart--vurgulu). Örnek:
+<div class="kart kart--vurgulu">
+  <h3 class="kart__baslik">Başlık</h3>
+</div>
+Sınıf adları uzun ama çakışmaz, özgüllük düşük ve eşit kalır, kod okunur olur.
+
+Soru: CSS kodunu düzenli tutmak için ne yapmalıyım?
+Cevap: Öneriler: 1) Dosyanın başında reset ve değişkenler (:root) olsun. 2) Sonra genel stiller (body, başlıklar, linkler) gelsin. 3) Ardından bileşenler (buton, kart, form, navbar) ve sayfa bölümleri gelsin. 4) Media query'leri ilgili bileşenin hemen altına yaz. 5) Tutarlı bir adlandırma kullan (BEM gibi). 6) id ile stil vermekten ve !important'tan kaçın. 7) Tekrar eden değerleri değişkene taşı. 8) Açıklayıcı yorumlar ekle: /* === Navbar === */
+
+Soru: CSS yorum satırı nasıl yazılır?
+Cevap: Yorumlar /* ve */ arasına yazılır: /* Bu bir yorumdur */. Çok satırlı da olabilir. CSS'te // ile tek satır yorum yoktur; Sass gibi ön işlemcilerde vardır.
+
+Soru: Sass (SCSS) nedir?
+Cevap: Sass, CSS'e değişken, iç içe yazım (nesting), mixin, fonksiyon ve dosya bölme gibi özellikler ekleyen bir ön işlemcidir. SCSS sözdizimi CSS'e çok benzer:
+$ana: #4f46e5;
+.navbar {
+  background: $ana;
+  a { color: #fff; &:hover { opacity: .8; } }
+}
+Tarayıcı Sass'ı doğrudan anlamaz; derlenerek normal CSS'e çevrilir. Günümüzde CSS değişkenleri ve yerel iç içe yazım (native nesting) sayesinde birçok projede Sass'a gerek kalmamıştır.
+
+Soru: Bootstrap nedir?
+Cevap: Bootstrap hazır CSS sınıfları ve bileşenler (grid sistemi, butonlar, navbar, modal, formlar) sunan popüler bir CSS çerçevesidir. Hızlı prototip için uygundur: <button class="btn btn-primary">Kaydet</button>. Dezavantajları: siteler birbirine benzer, kullanılmayan çok kod yüklenir ve özelleştirmek zaman alabilir. Önce saf CSS'i iyi öğrenmek, çerçeveleri doğru kullanmayı kolaylaştırır.
+
+Soru: Tailwind CSS nedir?
+Cevap: Tailwind, her biri tek bir iş yapan yardımcı sınıflardan oluşan bir CSS çerçevesidir. Stiller doğrudan HTML'de sınıflarla yazılır:
+<button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Kaydet</button>
+Avantajı hızlı geliştirme ve kullanılmayan stillerin üretimde atılmasıdır. Dezavantajı HTML'in kalabalıklaşmasıdır. Çalışması için genellikle bir derleme adımı gerekir.
+
+Soru: CSS ile karanlık ve aydınlık tema arasında geçiş nasıl yapılır?
+Cevap: CSS:
+:root { --arka: #fff; --metin: #111; }
+[data-tema="koyu"] { --arka: #0f172a; --metin: #e5e7eb; }
+body { background: var(--arka); color: var(--metin); transition: background .3s, color .3s; }
+JavaScript:
+const btn = document.querySelector('#tema-btn');
+btn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const yeni = html.dataset.tema === 'koyu' ? 'acik' : 'koyu';
+  html.dataset.tema = yeni;
+  localStorage.setItem('tema', yeni);
+});
+
+Soru: Yumuşak kaydırma nasıl yapılır?
+Cevap: Sayfa içi bağlantılarda yumuşak kaydırma için:
+html { scroll-behavior: smooth; }
+Sabit header içeriğin üstünü kapatıyorsa hedeflere boşluk bırak:
+section { scroll-margin-top: 80px; }
+
+Soru: Seçili metnin rengi nasıl değiştirilir?
+Cevap: ::selection sözde elemanıyla:
+::selection { background: #4f46e5; color: #fff; }
+
+Soru: Kaydırma çubuğu nasıl özelleştirilir?
+Cevap: Standart özelliklerle (Firefox ve yeni Chrome):
+html { scrollbar-color: #4f46e5 #e5e7eb; scrollbar-width: thin; }
+WebKit tarayıcılarda ayrıntılı ayar için:
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 10px; }
+
+Soru: Resmin üzerine yazı nasıl yazılır?
+Cevap: Kapsayıcıyı relative, yazıyı absolute yap:
+.banner { position: relative; }
+.banner img { width: 100%; display: block; }
+.banner .yazi {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+}
+inset: 0 kısayolu top, right, bottom ve left değerlerini 0 yapar.
+
+Soru: Hero bölümü nasıl yapılır?
+Cevap: Sayfanın en üstündeki büyük tanıtım alanı:
+.hero {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 16px; }
+.hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 24px; opacity: .9; }
+
+Soru: İçerik alanı genişliği nasıl sınırlanır?
+Cevap: Yaygın bir "container" sınıfı:
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+Metin okunabilirliği için paragrafları 60-75 karakterle sınırlamak iyidir: p { max-width: 65ch; }
+
+Soru: margin-inline ve padding-block nedir?
+Cevap: Mantıksal özelliklerdir. inline yatay (yazı yönünde), block dikey yönü ifade eder. margin-inline: auto; sağ ve sol margin'i auto yapar. padding-block: 20px; üst ve alt padding'i 20px yapar. Sağdan sola yazılan dillerde otomatik doğru çalıştıkları için modern CSS'te tercih edilir.
+
+Soru: CSS performansı için nelere dikkat etmeliyim?
+Cevap: Animasyonlarda width, height, top, left yerine transform ve opacity kullan; tarayıcıyı yeniden yerleşim yapmaya zorlamazlar. Kullanılmayan CSS'i temizle. Çok büyük resimleri sıkıştır ve uygun boyutta kullan. Font sayısını sınırlı tut ve font-display: swap kullan. Üretimde CSS dosyasını küçült (minify). Gereksiz yere çok derin seçiciler (div ul li a span) yazma.
+
+Soru: Tarayıcı geliştirici araçlarıyla CSS nasıl incelenir?
+Cevap: Sayfada sağ tıklayıp "İncele" seç veya F12'ye bas. Elements sekmesinde bir elemanı seçince Styles panelinde ona uygulanan tüm kuralları, hangi dosyadan geldiklerini ve hangilerinin ezildiğini (üstü çizili) görürsün. Değerleri orada canlı değiştirip deneyebilirsin. Computed sekmesi son hesaplanan değerleri ve kutu modelini gösterir. Grid ve flex rozetlerine tıklayarak düzen çizgilerini görebilirsin. Cihaz araç çubuğu (Ctrl+Shift+M) ile mobil görünümü test edebilirsin.
+
+Soru: CSS öğrenmek için nasıl bir yol izlemeliyim?
+Cevap: Önerilen sıra: 1) Seçiciler, renkler, yazı stilleri. 2) Kutu modeli (margin, padding, border, box-sizing). 3) display ve position. 4) Flexbox, ardından Grid. 5) Duyarlı tasarım ve media query. 6) Değişkenler, transition, transform ve animasyon. 7) Gerçek projeler: bir tanıtım sayfasını, bir blog sayfasını ve bir yönetim panelini sıfırdan kodla. Beğendiğin siteleri F12 ile incelemek çok şey öğretir.

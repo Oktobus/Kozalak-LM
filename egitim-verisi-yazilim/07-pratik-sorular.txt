@@ -1,0 +1,207 @@
+Soru: Flexbox ne demek?
+Cevap: Flexbox (Flexible Box, esnek kutu), CSS'te elemanları tek bir eksende yan yana veya alt alta dizmek ve hizalamak için kullanılan düzen sistemidir. Kapsayıcıya display: flex verilince çocukları esnek öğe olur:
+.menu { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+Soru: Grid ne demek?
+Cevap: CSS Grid, elemanları satır ve sütunlardan oluşan iki boyutlu bir ızgaraya yerleştiren düzen sistemidir:
+.galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+Soru: Kartları yan yana 3 sütun nasıl yaparım?
+Cevap: Kartların kapsayıcısına grid ver:
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) { .kartlar { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kartlar { grid-template-columns: 1fr; } }
+Media query yazmadan otomatik ayarlanması için: grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+Soru: Elemanları yan yana nasıl dizerim?
+Cevap: Kapsayıcıya display: flex ver; çocuklar otomatik olarak yan yana dizilir:
+.satir { display: flex; gap: 16px; }
+Sığmayanların alt satıra geçmesi için flex-wrap: wrap; ekle. Eşit genişlik için çocuklara flex: 1; ver.
+
+Soru: Elemanları alt alta nasıl dizerim?
+Cevap: Blok elemanlar (div, p, section) zaten alt alta dizilir. Flex kapsayıcıda alt alta dizmek için flex-direction: column; kullan:
+.dikey { display: flex; flex-direction: column; gap: 12px; }
+Grid ile de yapılabilir: .dikey { display: grid; gap: 12px; }
+
+Soru: Footer en altta nasıl kalır?
+Cevap: İçerik kısa olsa bile footer'ın ekranın altında kalması için body'yi üç satırlı grid yap:
+body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; margin: 0; }
+Böylece header üstte, main ortadaki boşluğu doldurur ve footer en alta itilir. Flexbox alternatifi: body { min-height: 100vh; display: flex; flex-direction: column; } main { flex: 1; }
+
+Soru: Sticky menü nasıl yapılır?
+Cevap: Menü sayfa kaydırılırken üstte yapışık kalsın diye:
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+}
+top: 0 zorunludur. Üst elemanlarda overflow: hidden olmamalıdır. Menünün arkası şeffafsa içerik altından görünür; bu yüzden arka plan rengi ver.
+
+Soru: Menü yukarıda sabit kalsın istiyorum
+Cevap: position: sticky; top: 0; z-index: 100; ve bir arka plan rengi vermen yeterli. Eğer menünün akıştan tamamen çıkmasını istiyorsan position: fixed; top: 0; left: 0; right: 0; kullan ve içeriğin altında kalmaması için body'ye menü yüksekliği kadar padding-top ver.
+
+Soru: Yazıyı ortalamak istiyorum
+Cevap: Metni yatayda ortalamak için üst elemana text-align: center; ver:
+.baslik { text-align: center; }
+Bir kutunun içindeki metni hem yatay hem dikey ortalamak için:
+.kutu { display: grid; place-items: center; height: 200px; }
+
+Soru: Resmi ortalamak istiyorum
+Cevap: Resim varsayılan olarak satır içidir. Blok yapıp margin auto ver:
+img.ortada { display: block; margin: 0 auto; }
+Veya kapsayıcıya text-align: center; ya da display: flex; justify-content: center; ver.
+
+Soru: Butonu sağa nasıl yaslarım?
+Cevap: Flex kapsayıcı içindeyse butona margin-left: auto; ver. Tek başına ise kapsayıcıya text-align: right; ya da display: flex; justify-content: flex-end; ver:
+.alt-cubuk { display: flex; justify-content: flex-end; gap: 8px; }
+
+Soru: İki div'i yan yana nasıl koyarım?
+Cevap: Ortak bir kapsayıcıya al ve kapsayıcıya flex ver:
+<div class="ikili">
+  <div class="sol">Sol</div>
+  <div class="sag">Sağ</div>
+</div>
+.ikili { display: flex; gap: 20px; }
+.ikili > div { flex: 1; }
+Oranları farklı olsun istersen grid kullan: .ikili { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+
+Soru: Arka plan rengini nasıl değiştiririm?
+Cevap: background-color özelliğiyle:
+body { background-color: #f3f4f6; }
+.kutu { background-color: rgb(79, 70, 229); color: #fff; }
+Gradyan için background: linear-gradient(90deg, #4f46e5, #06b6d4); kullanılır.
+
+Soru: Yazı rengini nasıl değiştiririm?
+Cevap: color özelliğiyle: p { color: #374151; }. Tüm sayfanın yazı rengini ayarlamak için body'ye ver; çocuklar bu rengi kalıtır: body { color: #1f2937; }. Bağlantıların rengi ayrıca a { color: ... } ile verilir.
+
+Soru: Yazı boyutunu nasıl büyütürüm?
+Cevap: font-size ile: h1 { font-size: 2.5rem; } p { font-size: 1.1rem; }. rem birimi kök font boyutuna (genellikle 16px) göredir, bu yüzden 2.5rem = 40px eder. Ekrana göre otomatik ölçeklenmesi için clamp kullan: h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+
+Soru: Kutunun köşelerini yuvarlak yapmak istiyorum
+Cevap: border-radius kullan: .kutu { border-radius: 12px; }. Tam yuvarlak (daire) için kare bir elemana border-radius: 50%; ver. Hap şeklindeki butonlar için border-radius: 999px; kullan.
+
+Soru: Kutuya gölge nasıl veririm?
+Cevap: box-shadow ile: .kart { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1); }. Hover'da gölgeyi büyütmek güzel bir etki verir:
+.kart { transition: box-shadow .25s; }
+.kart:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15); }
+
+Soru: Resmin üstüne gelince büyüsün istiyorum
+Cevap: Resmi taşmayı gizleyen bir kutuya al ve hover'da scale uygula:
+.resim-kutu { overflow: hidden; border-radius: 12px; }
+.resim-kutu img { transition: transform .4s ease; display: block; width: 100%; }
+.resim-kutu:hover img { transform: scale(1.08); }
+
+Soru: Sayfam mobil uyumlu olsun istiyorum
+Cevap: Adım adım: 1) Head'e viewport meta etiketini ekle. 2) Sabit genişlikler yerine max-width ve yüzde kullan. 3) Resimlere max-width: 100%; height: auto; ver. 4) Düzenleri Flexbox ve Grid ile kur; kartlarda repeat(auto-fit, minmax(250px, 1fr)) kullan. 5) Media query ile küçük ekranlarda menüyü ve sütun sayısını değiştir. 6) Tarayıcıda F12 > cihaz modu (Ctrl+Shift+M) ile test et.
+
+Soru: Mobilde menü nasıl gizlenir?
+Cevap: Media query ile menüyü gizleyip hamburger butonunu göster:
+.menu-btn { display: none; }
+@media (max-width: 768px) {
+  .menu { display: none; }
+  .menu.acik { display: block; }
+  .menu-btn { display: block; }
+}
+Butona tıklanınca JavaScript ile acik sınıfını ekleyip kaldır: menu.classList.toggle('acik');
+
+Soru: Tabloyu mobil uyumlu nasıl yaparım?
+Cevap: En kolay yol tabloyu yatay kaydırılabilir bir kutuya almaktır:
+<div class="tablo-kutu"><table>...</table></div>
+.tablo-kutu { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+Soru: Bağlantı rengi mor oluyor nasıl düzeltirim?
+Cevap: Ziyaret edilmiş bağlantılar tarayıcı tarafından mor gösterilir. Kendi rengini ver:
+a, a:visited { color: #4f46e5; }
+a:hover { color: #3730a3; }
+Menülerde rengin üst elemandan gelmesi için a { color: inherit; text-decoration: none; } kullanılabilir.
+
+Soru: Sayfanın kenarlarında beyaz boşluk var neden?
+Cevap: Tarayıcılar body'ye varsayılan olarak 8px margin verir. Sıfırla: body { margin: 0; }. Başlık ve paragrafların varsayılan margin'leri de boşluk yaratabilir. Projenin başında küçük bir reset kullanmak bu sorunları önler: * { margin: 0; box-sizing: border-box; }
+
+Soru: Elemanlar arasında boşluk nasıl bırakırım?
+Cevap: Flex veya grid kapsayıcıda en temiz yol gap'tir: .liste { display: flex; gap: 16px; }. Normal akışta margin kullan: .kart { margin-bottom: 24px; }. Elemanın içinde, içerikle kenar arasında boşluk istiyorsan padding kullan: .kutu { padding: 20px; }
+
+Soru: Bir elemanı gizlemek istiyorum
+Cevap: Tamamen gizleyip yer kaplamasın istiyorsan display: none; kullan. Görünmez olsun ama yeri dursun istiyorsan visibility: hidden; kullan. Yumuşakça kaybolsun istiyorsan opacity: 0; ve transition kullan. Sadece ekran okuyucuların görmesi için özel bir .sr-only sınıfı yazılır.
+
+Soru: Butona tıklayınca bir şey göster gizle nasıl yapılır?
+Cevap: HTML:
+<button id="goster">Detayları göster</button>
+<div id="detay" hidden>Gizli içerik</div>
+JavaScript:
+document.querySelector('#goster').addEventListener('click', () => {
+  const detay = document.querySelector('#detay');
+  detay.hidden = !detay.hidden;
+});
+hidden özelliği elemanı gizler. JavaScript istemiyorsan details ve summary etiketlerini kullanabilirsin.
+
+Soru: Formdaki veriyi PHP'de nasıl alırım?
+Cevap: Formda method="post" ve her alana bir name ver. PHP'de $_POST dizisinden o adla oku:
+<input name="eposta">
+$eposta = trim($_POST['eposta'] ?? '');
+Ekrana basarken htmlspecialchars kullan, veritabanına yazarken hazırlanmış ifade (prepare) kullan.
+
+Soru: Form gönderilince sayfa yenilenmesin istiyorum
+Cevap: JavaScript ile submit olayını yakala, preventDefault ile yenilemeyi durdur ve veriyi fetch ile gönder:
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const cevap = await fetch('kaydet.php', { method: 'POST', body: new FormData(form) });
+  const sonuc = await cevap.text();
+  document.querySelector('#sonuc').textContent = sonuc;
+});
+
+Soru: PHP sayfam açılmıyor kodlar görünüyor
+Cevap: Tarayıcıda PHP kodunun aynen göründüğü veya dosyanın indirildiği durumlarda dosya bir PHP sunucusu üzerinden açılmamıştır. Dosyayı çift tıklayarak açmak (file:// adresi) PHP'yi çalıştırmaz. XAMPP veya Laragon başlatıp dosyayı htdocs klasörüne koy ve http://localhost/dosya.php adresini aç. Ya da klasörde php -S localhost:8000 çalıştırıp http://localhost:8000 adresine git.
+
+Soru: JavaScript kodum çalışmıyor
+Cevap: Kontrol listesi: 1) F12 > Console'da kırmızı hata var mı? Hata mesajı dosya ve satırı gösterir. 2) Script dosyasının yolu doğru mu? Network sekmesinde 404 var mı? 3) Kod HTML'den önce mi çalışıyor? script etiketine defer ekle. 4) Seçici doğru mu? querySelector null dönüyorsa eleman bulunamamıştır. 5) Yazım hatası, eksik parantez veya tırnak var mı? 6) Ctrl+F5 ile önbelleği temizle.
+
+Soru: CSS değişikliklerim görünmüyor
+Cevap: Sırayla dene: Ctrl+F5 ile önbelleği atla. Doğru dosyayı düzenleyip kaydettiğinden emin ol. link etiketindeki yolu kontrol et. F12 ile elemanı inceleyip kuralının uygulanıp uygulanmadığına ve üstünün çizili olup olmadığına bak; üstü çiziliyse daha güçlü bir kural onu eziyordur. Seçicideki sınıf adının HTML ile birebir aynı olduğunu kontrol et.
+
+Soru: Bir web sitesi yapmak istiyorum nereden başlamalıyım?
+Cevap: 1) Kağıda veya bir tasarım aracına sayfanın kaba çizimini yap: menü, hero, bölümler, footer. 2) index.html'de semantik HTML ile iskeleti kur. 3) style.css'te reset, değişkenler ve genel stillerle başla. 4) Bölümleri yukarıdan aşağıya Flexbox ve Grid ile tek tek tasarla. 5) Mobil görünümü media query'lerle düzelt. 6) Gerekirse JavaScript ile menü ve etkileşimleri ekle. 7) İletişim formu gibi sunucu gerektiren kısımlar için PHP kullan. 8) Siteyi bir hostinge yükle.
+
+Soru: Basit bir HTML CSS sayfa örneği verir misin?
+Cevap: index.html:
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartvizit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="kart">
+    <h1>Ayşe Yılmaz</h1>
+    <p>Web Geliştirici</p>
+    <a href="mailto:ayse@ornek.com" class="btn">İletişime geç</a>
+  </main>
+</body>
+</html>
+style.css:
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #eef2ff; }
+.kart { background: #fff; padding: 40px; border-radius: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.btn { display: inline-block; margin-top: 12px; padding: 10px 20px; background: #4f46e5; color: #fff; border-radius: 8px; text-decoration: none; }
+
+Soru: Renk paleti nasıl seçilir?
+Cevap: Basit bir yöntem: bir ana renk (marka rengi), onun koyu bir tonu (hover için), bir vurgu rengi, metin için koyu gri (saf siyah yerine #1f2937 gibi), arka plan için beyaz ve açık gri seç. Toplamda 4-6 renk yeterlidir. Renkleri CSS değişkenlerinde topla. Metin ile arka plan arasında yeterli kontrast olduğundan emin ol; açık gri zemin üzerine açık gri yazı okunmaz.
+
+Soru: Güzel görünen bir tasarım için ipuçları nelerdir?
+Cevap: Bol beyaz alan (boşluk) kullan; sıkışık tasarımlar amatör görünür. Tutarlı boşluk değerleri seç (8, 16, 24, 32, 48 gibi). En fazla iki yazı tipi kullan. Satır yüksekliğini 1.5-1.7 tut ve paragraf genişliğini sınırla (max-width: 65ch). Az sayıda renk kullan. Hizalamaya dikkat et. Yumuşak gölgeler ve hafif yuvarlatılmış köşeler modern görünür. Hover ve odak durumlarını unutma.
+
+Soru: HTML ve CSS arasındaki fark nedir?
+Cevap: HTML sayfanın yapısını ve içeriğini belirler: başlıklar, paragraflar, resimler, formlar. CSS ise bu içeriğin nasıl görüneceğini belirler: renkler, yazı tipleri, boşluklar, sayfa düzeni ve animasyonlar. Bir evle karşılaştırırsak HTML duvarlar ve odalar, CSS ise boya, mobilya ve dekorasyondur. JavaScript de elektrik ve tesisat gibi evin çalışan kısmıdır.
+
+Soru: HTML, CSS, JavaScript ve PHP arasındaki fark nedir?
+Cevap: HTML sayfanın iskeletidir (içerik ve yapı). CSS görünümüdür (tasarım ve düzen). JavaScript tarayıcıda çalışan davranıştır (tıklama, animasyon, form kontrolü, veri çekme). PHP ise sunucuda çalışır; veritabanı işlemleri, üye girişi ve form verisini kaydetme gibi işleri yapıp tarayıcıya hazır HTML gönderir. İlk üçü frontend, PHP backend tarafındadır.
+
+Soru: Resmim sayfada görünmüyor ne yapmalıyım?
+Cevap: En sık sebep yanlış dosya yoludur. Kontrol listesi: 1) src içindeki yol, HTML dosyasının bulunduğu yere göre doğru mu? Resim img klasöründeyse src="img/foto.jpg" yazılır. 2) Dosya adı ve uzantısı birebir aynı mı? Sunucularda foto.JPG ile foto.jpg farklıdır. 3) Dosya adında boşluk veya Türkçe karakter var mı? Varsa değiştir. 4) F12 > Network sekmesinde resim 404 veriyor mu bak. 5) CSS'te display: none, width: 0 veya opacity: 0 gibi bir kural resmi gizliyor olabilir. 6) Bilgisayarındaki tam yolu (C:\Users\...) kullanma; göreli yol kullan.

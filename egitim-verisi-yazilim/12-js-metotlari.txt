@@ -1,0 +1,917 @@
+Soru: JavaScript'te push ne yapar?
+Cevap: push() dizinin sonuna bir veya daha fazla eleman ekler ve yeni uzunluğu döndürür.
+Örnek:
+const sepet = ["elma"];
+sepet.push("armut");  // ["elma", "armut"]
+
+Soru: push metodu nasıl kullanılır?
+Cevap: push() dizinin sonuna bir veya daha fazla eleman ekler ve yeni uzunluğu döndürür.
+Örnek:
+const sepet = ["elma"];
+sepet.push("armut");  // ["elma", "armut"]
+
+Soru: JS push örneği verir misin?
+Cevap: push() dizinin sonuna bir veya daha fazla eleman ekler ve yeni uzunluğu döndürür.
+Örnek:
+const sepet = ["elma"];
+sepet.push("armut");  // ["elma", "armut"]
+
+Soru: JavaScript'te pop ne yapar?
+Cevap: pop() dizinin son elemanını çıkarır ve onu döndürür.
+Örnek:
+const son = sepet.pop();
+
+Soru: pop metodu nasıl kullanılır?
+Cevap: pop() dizinin son elemanını çıkarır ve onu döndürür.
+Örnek:
+const son = sepet.pop();
+
+Soru: JS pop örneği verir misin?
+Cevap: pop() dizinin son elemanını çıkarır ve onu döndürür.
+Örnek:
+const son = sepet.pop();
+
+Soru: JavaScript'te shift ne yapar?
+Cevap: shift() dizinin ilk elemanını çıkarır ve onu döndürür.
+Örnek:
+const ilk = kuyruk.shift();
+
+Soru: shift metodu nasıl kullanılır?
+Cevap: shift() dizinin ilk elemanını çıkarır ve onu döndürür.
+Örnek:
+const ilk = kuyruk.shift();
+
+Soru: JS shift örneği verir misin?
+Cevap: shift() dizinin ilk elemanını çıkarır ve onu döndürür.
+Örnek:
+const ilk = kuyruk.shift();
+
+Soru: JavaScript'te unshift ne yapar?
+Cevap: unshift() dizinin başına eleman ekler.
+Örnek:
+liste.unshift("yeni");
+
+Soru: unshift metodu nasıl kullanılır?
+Cevap: unshift() dizinin başına eleman ekler.
+Örnek:
+liste.unshift("yeni");
+
+Soru: JS unshift örneği verir misin?
+Cevap: unshift() dizinin başına eleman ekler.
+Örnek:
+liste.unshift("yeni");
+
+Soru: JavaScript'te splice ne yapar?
+Cevap: splice() diziden belirli konumdaki elemanları siler veya araya ekler; orijinal diziyi değiştirir.
+Örnek:
+const d = [1, 2, 3, 4];
+d.splice(1, 2);  // d artık [1, 4]
+
+Soru: splice metodu nasıl kullanılır?
+Cevap: splice() diziden belirli konumdaki elemanları siler veya araya ekler; orijinal diziyi değiştirir.
+Örnek:
+const d = [1, 2, 3, 4];
+d.splice(1, 2);  // d artık [1, 4]
+
+Soru: JS splice örneği verir misin?
+Cevap: splice() diziden belirli konumdaki elemanları siler veya araya ekler; orijinal diziyi değiştirir.
+Örnek:
+const d = [1, 2, 3, 4];
+d.splice(1, 2);  // d artık [1, 4]
+
+Soru: JavaScript'te slice ne yapar?
+Cevap: slice() dizinin veya metnin bir parçasının kopyasını döndürür; orijinali değiştirmez.
+Örnek:
+[1, 2, 3, 4].slice(1, 3);  // [2, 3]
+
+Soru: slice metodu nasıl kullanılır?
+Cevap: slice() dizinin veya metnin bir parçasının kopyasını döndürür; orijinali değiştirmez.
+Örnek:
+[1, 2, 3, 4].slice(1, 3);  // [2, 3]
+
+Soru: JS slice örneği verir misin?
+Cevap: slice() dizinin veya metnin bir parçasının kopyasını döndürür; orijinali değiştirmez.
+Örnek:
+[1, 2, 3, 4].slice(1, 3);  // [2, 3]
+
+Soru: JavaScript'te map ne yapar?
+Cevap: map() dizinin her elemanını dönüştürerek aynı uzunlukta yeni bir dizi döndürür.
+Örnek:
+const fiyatlar = [10, 20];
+const kdvli = fiyatlar.map(f => f * 1.2);  // [12, 24]
+
+Soru: map metodu nasıl kullanılır?
+Cevap: map() dizinin her elemanını dönüştürerek aynı uzunlukta yeni bir dizi döndürür.
+Örnek:
+const fiyatlar = [10, 20];
+const kdvli = fiyatlar.map(f => f * 1.2);  // [12, 24]
+
+Soru: JS map örneği verir misin?
+Cevap: map() dizinin her elemanını dönüştürerek aynı uzunlukta yeni bir dizi döndürür.
+Örnek:
+const fiyatlar = [10, 20];
+const kdvli = fiyatlar.map(f => f * 1.2);  // [12, 24]
+
+Soru: JavaScript'te filter ne yapar?
+Cevap: filter() koşulu sağlayan elemanlardan oluşan yeni bir dizi döndürür.
+Örnek:
+const stokta = urunler.filter(u => u.stok > 0);
+
+Soru: filter metodu nasıl kullanılır?
+Cevap: filter() koşulu sağlayan elemanlardan oluşan yeni bir dizi döndürür.
+Örnek:
+const stokta = urunler.filter(u => u.stok > 0);
+
+Soru: JS filter örneği verir misin?
+Cevap: filter() koşulu sağlayan elemanlardan oluşan yeni bir dizi döndürür.
+Örnek:
+const stokta = urunler.filter(u => u.stok > 0);
+
+Soru: JavaScript'te reduce ne yapar?
+Cevap: reduce() diziyi bir biriktirici ile tek bir değere indirger; toplam hesaplamada çok kullanılır.
+Örnek:
+const toplam = sepet.reduce((t, u) => t + u.fiyat * u.adet, 0);
+
+Soru: reduce metodu nasıl kullanılır?
+Cevap: reduce() diziyi bir biriktirici ile tek bir değere indirger; toplam hesaplamada çok kullanılır.
+Örnek:
+const toplam = sepet.reduce((t, u) => t + u.fiyat * u.adet, 0);
+
+Soru: JS reduce örneği verir misin?
+Cevap: reduce() diziyi bir biriktirici ile tek bir değere indirger; toplam hesaplamada çok kullanılır.
+Örnek:
+const toplam = sepet.reduce((t, u) => t + u.fiyat * u.adet, 0);
+
+Soru: JavaScript'te find ne yapar?
+Cevap: find() koşulu sağlayan ilk elemanı döndürür; bulamazsa undefined döner.
+Örnek:
+const urun = urunler.find(u => u.id === 5);
+
+Soru: find metodu nasıl kullanılır?
+Cevap: find() koşulu sağlayan ilk elemanı döndürür; bulamazsa undefined döner.
+Örnek:
+const urun = urunler.find(u => u.id === 5);
+
+Soru: JS find örneği verir misin?
+Cevap: find() koşulu sağlayan ilk elemanı döndürür; bulamazsa undefined döner.
+Örnek:
+const urun = urunler.find(u => u.id === 5);
+
+Soru: JavaScript'te findIndex ne yapar?
+Cevap: findIndex() koşulu sağlayan ilk elemanın indeksini döndürür; bulamazsa -1 döner.
+Örnek:
+const i = urunler.findIndex(u => u.id === 5);
+
+Soru: findIndex metodu nasıl kullanılır?
+Cevap: findIndex() koşulu sağlayan ilk elemanın indeksini döndürür; bulamazsa -1 döner.
+Örnek:
+const i = urunler.findIndex(u => u.id === 5);
+
+Soru: JS findIndex örneği verir misin?
+Cevap: findIndex() koşulu sağlayan ilk elemanın indeksini döndürür; bulamazsa -1 döner.
+Örnek:
+const i = urunler.findIndex(u => u.id === 5);
+
+Soru: JavaScript'te some ne yapar?
+Cevap: some() en az bir eleman koşulu sağlıyorsa true döndürür.
+Örnek:
+const tukenenVar = urunler.some(u => u.stok === 0);
+
+Soru: some metodu nasıl kullanılır?
+Cevap: some() en az bir eleman koşulu sağlıyorsa true döndürür.
+Örnek:
+const tukenenVar = urunler.some(u => u.stok === 0);
+
+Soru: JS some örneği verir misin?
+Cevap: some() en az bir eleman koşulu sağlıyorsa true döndürür.
+Örnek:
+const tukenenVar = urunler.some(u => u.stok === 0);
+
+Soru: JavaScript'te every ne yapar?
+Cevap: every() tüm elemanlar koşulu sağlıyorsa true döndürür.
+Örnek:
+const hepsiDolu = alanlar.every(a => a.value.trim() !== "");
+
+Soru: every metodu nasıl kullanılır?
+Cevap: every() tüm elemanlar koşulu sağlıyorsa true döndürür.
+Örnek:
+const hepsiDolu = alanlar.every(a => a.value.trim() !== "");
+
+Soru: JS every örneği verir misin?
+Cevap: every() tüm elemanlar koşulu sağlıyorsa true döndürür.
+Örnek:
+const hepsiDolu = alanlar.every(a => a.value.trim() !== "");
+
+Soru: JavaScript'te includes ne yapar?
+Cevap: includes() dizide veya metinde bir değerin bulunup bulunmadığını kontrol eder.
+Örnek:
+["html", "css"].includes("css");  // true
+"merhaba".includes("ha");  // true
+
+Soru: includes metodu nasıl kullanılır?
+Cevap: includes() dizide veya metinde bir değerin bulunup bulunmadığını kontrol eder.
+Örnek:
+["html", "css"].includes("css");  // true
+"merhaba".includes("ha");  // true
+
+Soru: JS includes örneği verir misin?
+Cevap: includes() dizide veya metinde bir değerin bulunup bulunmadığını kontrol eder.
+Örnek:
+["html", "css"].includes("css");  // true
+"merhaba".includes("ha");  // true
+
+Soru: JavaScript'te indexOf ne yapar?
+Cevap: indexOf() bir değerin dizideki veya metindeki ilk konumunu döndürür; yoksa -1 döner.
+Örnek:
+["a", "b", "c"].indexOf("b");  // 1
+
+Soru: indexOf metodu nasıl kullanılır?
+Cevap: indexOf() bir değerin dizideki veya metindeki ilk konumunu döndürür; yoksa -1 döner.
+Örnek:
+["a", "b", "c"].indexOf("b");  // 1
+
+Soru: JS indexOf örneği verir misin?
+Cevap: indexOf() bir değerin dizideki veya metindeki ilk konumunu döndürür; yoksa -1 döner.
+Örnek:
+["a", "b", "c"].indexOf("b");  // 1
+
+Soru: JavaScript'te sort ne yapar?
+Cevap: sort() diziyi yerinde sıralar. Sayılar için karşılaştırma fonksiyonu verilmelidir, yoksa metin gibi sıralanır.
+Örnek:
+sayilar.sort((a, b) => a - b);
+adlar.sort((a, b) => a.localeCompare(b, "tr"));
+
+Soru: sort metodu nasıl kullanılır?
+Cevap: sort() diziyi yerinde sıralar. Sayılar için karşılaştırma fonksiyonu verilmelidir, yoksa metin gibi sıralanır.
+Örnek:
+sayilar.sort((a, b) => a - b);
+adlar.sort((a, b) => a.localeCompare(b, "tr"));
+
+Soru: JS sort örneği verir misin?
+Cevap: sort() diziyi yerinde sıralar. Sayılar için karşılaştırma fonksiyonu verilmelidir, yoksa metin gibi sıralanır.
+Örnek:
+sayilar.sort((a, b) => a - b);
+adlar.sort((a, b) => a.localeCompare(b, "tr"));
+
+Soru: JavaScript'te reverse ne yapar?
+Cevap: reverse() dizinin sırasını yerinde tersine çevirir.
+Örnek:
+[1, 2, 3].reverse();  // [3, 2, 1]
+
+Soru: reverse metodu nasıl kullanılır?
+Cevap: reverse() dizinin sırasını yerinde tersine çevirir.
+Örnek:
+[1, 2, 3].reverse();  // [3, 2, 1]
+
+Soru: JS reverse örneği verir misin?
+Cevap: reverse() dizinin sırasını yerinde tersine çevirir.
+Örnek:
+[1, 2, 3].reverse();  // [3, 2, 1]
+
+Soru: JavaScript'te join ne yapar?
+Cevap: join() dizi elemanlarını belirtilen ayırıcıyla birleştirip metin döndürür.
+Örnek:
+["HTML", "CSS", "JS"].join(", ");  // "HTML, CSS, JS"
+
+Soru: join metodu nasıl kullanılır?
+Cevap: join() dizi elemanlarını belirtilen ayırıcıyla birleştirip metin döndürür.
+Örnek:
+["HTML", "CSS", "JS"].join(", ");  // "HTML, CSS, JS"
+
+Soru: JS join örneği verir misin?
+Cevap: join() dizi elemanlarını belirtilen ayırıcıyla birleştirip metin döndürür.
+Örnek:
+["HTML", "CSS", "JS"].join(", ");  // "HTML, CSS, JS"
+
+Soru: JavaScript'te split ne yapar?
+Cevap: split() metni belirtilen ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+"elma,armut,muz".split(",");  // ["elma", "armut", "muz"]
+
+Soru: split metodu nasıl kullanılır?
+Cevap: split() metni belirtilen ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+"elma,armut,muz".split(",");  // ["elma", "armut", "muz"]
+
+Soru: JS split örneği verir misin?
+Cevap: split() metni belirtilen ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+"elma,armut,muz".split(",");  // ["elma", "armut", "muz"]
+
+Soru: JavaScript'te forEach ne yapar?
+Cevap: forEach() dizinin her elemanı için bir fonksiyon çalıştırır; değer döndürmez.
+Örnek:
+urunler.forEach((u, i) => console.log(i, u.ad));
+
+Soru: forEach metodu nasıl kullanılır?
+Cevap: forEach() dizinin her elemanı için bir fonksiyon çalıştırır; değer döndürmez.
+Örnek:
+urunler.forEach((u, i) => console.log(i, u.ad));
+
+Soru: JS forEach örneği verir misin?
+Cevap: forEach() dizinin her elemanı için bir fonksiyon çalıştırır; değer döndürmez.
+Örnek:
+urunler.forEach((u, i) => console.log(i, u.ad));
+
+Soru: JavaScript'te concat ne yapar?
+Cevap: concat() dizileri birleştirip yeni bir dizi döndürür.
+Örnek:
+const hepsi = a.concat(b);
+
+Soru: concat metodu nasıl kullanılır?
+Cevap: concat() dizileri birleştirip yeni bir dizi döndürür.
+Örnek:
+const hepsi = a.concat(b);
+
+Soru: JS concat örneği verir misin?
+Cevap: concat() dizileri birleştirip yeni bir dizi döndürür.
+Örnek:
+const hepsi = a.concat(b);
+
+Soru: JavaScript'te flat ne yapar?
+Cevap: flat() iç içe dizileri belirtilen derinliğe kadar düzleştirir.
+Örnek:
+[1, [2, [3]]].flat(2);  // [1, 2, 3]
+
+Soru: flat metodu nasıl kullanılır?
+Cevap: flat() iç içe dizileri belirtilen derinliğe kadar düzleştirir.
+Örnek:
+[1, [2, [3]]].flat(2);  // [1, 2, 3]
+
+Soru: JS flat örneği verir misin?
+Cevap: flat() iç içe dizileri belirtilen derinliğe kadar düzleştirir.
+Örnek:
+[1, [2, [3]]].flat(2);  // [1, 2, 3]
+
+Soru: JavaScript'te Array.from ne yapar?
+Cevap: Array.from() dizi benzeri veya yinelenebilir bir yapıdan gerçek bir dizi oluşturur.
+Örnek:
+const kartlar = Array.from(document.querySelectorAll(".kart"));
+
+Soru: Array.from metodu nasıl kullanılır?
+Cevap: Array.from() dizi benzeri veya yinelenebilir bir yapıdan gerçek bir dizi oluşturur.
+Örnek:
+const kartlar = Array.from(document.querySelectorAll(".kart"));
+
+Soru: JS Array.from örneği verir misin?
+Cevap: Array.from() dizi benzeri veya yinelenebilir bir yapıdan gerçek bir dizi oluşturur.
+Örnek:
+const kartlar = Array.from(document.querySelectorAll(".kart"));
+
+Soru: JavaScript'te Array.isArray ne yapar?
+Cevap: Array.isArray() bir değerin dizi olup olmadığını kontrol eder.
+Örnek:
+Array.isArray([1, 2]);  // true
+
+Soru: Array.isArray metodu nasıl kullanılır?
+Cevap: Array.isArray() bir değerin dizi olup olmadığını kontrol eder.
+Örnek:
+Array.isArray([1, 2]);  // true
+
+Soru: JS Array.isArray örneği verir misin?
+Cevap: Array.isArray() bir değerin dizi olup olmadığını kontrol eder.
+Örnek:
+Array.isArray([1, 2]);  // true
+
+Soru: JavaScript'te trim ne yapar?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+const ad = girdi.value.trim();
+
+Soru: trim metodu nasıl kullanılır?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+const ad = girdi.value.trim();
+
+Soru: JS trim örneği verir misin?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+const ad = girdi.value.trim();
+
+Soru: JavaScript'te toUpperCase ne yapar?
+Cevap: toUpperCase() metni büyük harfe çevirir. Türkçe için toLocaleUpperCase("tr") kullanılır.
+Örnek:
+"istanbul".toLocaleUpperCase("tr");  // "İSTANBUL"
+
+Soru: toUpperCase metodu nasıl kullanılır?
+Cevap: toUpperCase() metni büyük harfe çevirir. Türkçe için toLocaleUpperCase("tr") kullanılır.
+Örnek:
+"istanbul".toLocaleUpperCase("tr");  // "İSTANBUL"
+
+Soru: JS toUpperCase örneği verir misin?
+Cevap: toUpperCase() metni büyük harfe çevirir. Türkçe için toLocaleUpperCase("tr") kullanılır.
+Örnek:
+"istanbul".toLocaleUpperCase("tr");  // "İSTANBUL"
+
+Soru: JavaScript'te toLowerCase ne yapar?
+Cevap: toLowerCase() metni küçük harfe çevirir. Türkçe için toLocaleLowerCase("tr") kullanılır.
+Örnek:
+"IŞIK".toLocaleLowerCase("tr");  // "ışık"
+
+Soru: toLowerCase metodu nasıl kullanılır?
+Cevap: toLowerCase() metni küçük harfe çevirir. Türkçe için toLocaleLowerCase("tr") kullanılır.
+Örnek:
+"IŞIK".toLocaleLowerCase("tr");  // "ışık"
+
+Soru: JS toLowerCase örneği verir misin?
+Cevap: toLowerCase() metni küçük harfe çevirir. Türkçe için toLocaleLowerCase("tr") kullanılır.
+Örnek:
+"IŞIK".toLocaleLowerCase("tr");  // "ışık"
+
+Soru: JavaScript'te replace ne yapar?
+Cevap: replace() metindeki bir parçayı değiştirir; tüm eşleşmeler için replaceAll veya /g bayraklı regex kullanılır.
+Örnek:
+"a-b-c".replaceAll("-", " ");  // "a b c"
+
+Soru: replace metodu nasıl kullanılır?
+Cevap: replace() metindeki bir parçayı değiştirir; tüm eşleşmeler için replaceAll veya /g bayraklı regex kullanılır.
+Örnek:
+"a-b-c".replaceAll("-", " ");  // "a b c"
+
+Soru: JS replace örneği verir misin?
+Cevap: replace() metindeki bir parçayı değiştirir; tüm eşleşmeler için replaceAll veya /g bayraklı regex kullanılır.
+Örnek:
+"a-b-c".replaceAll("-", " ");  // "a b c"
+
+Soru: JavaScript'te startsWith ne yapar?
+Cevap: startsWith() metnin belirli bir parçayla başlayıp başlamadığını kontrol eder.
+Örnek:
+url.startsWith("https://");
+
+Soru: startsWith metodu nasıl kullanılır?
+Cevap: startsWith() metnin belirli bir parçayla başlayıp başlamadığını kontrol eder.
+Örnek:
+url.startsWith("https://");
+
+Soru: JS startsWith örneği verir misin?
+Cevap: startsWith() metnin belirli bir parçayla başlayıp başlamadığını kontrol eder.
+Örnek:
+url.startsWith("https://");
+
+Soru: JavaScript'te padStart ne yapar?
+Cevap: padStart() metni belirtilen uzunluğa kadar baştan doldurur; saat ve tarih biçimlemede kullanılır.
+Örnek:
+String(5).padStart(2, "0");  // "05"
+
+Soru: padStart metodu nasıl kullanılır?
+Cevap: padStart() metni belirtilen uzunluğa kadar baştan doldurur; saat ve tarih biçimlemede kullanılır.
+Örnek:
+String(5).padStart(2, "0");  // "05"
+
+Soru: JS padStart örneği verir misin?
+Cevap: padStart() metni belirtilen uzunluğa kadar baştan doldurur; saat ve tarih biçimlemede kullanılır.
+Örnek:
+String(5).padStart(2, "0");  // "05"
+
+Soru: JavaScript'te toFixed ne yapar?
+Cevap: toFixed() sayıyı belirtilen ondalık basamakla metne çevirir.
+Örnek:
+(19.987).toFixed(2);  // "19.99"
+
+Soru: toFixed metodu nasıl kullanılır?
+Cevap: toFixed() sayıyı belirtilen ondalık basamakla metne çevirir.
+Örnek:
+(19.987).toFixed(2);  // "19.99"
+
+Soru: JS toFixed örneği verir misin?
+Cevap: toFixed() sayıyı belirtilen ondalık basamakla metne çevirir.
+Örnek:
+(19.987).toFixed(2);  // "19.99"
+
+Soru: JavaScript'te parseInt ne yapar?
+Cevap: parseInt() metni tam sayıya çevirir.
+Örnek:
+parseInt("42px", 10);  // 42
+
+Soru: parseInt metodu nasıl kullanılır?
+Cevap: parseInt() metni tam sayıya çevirir.
+Örnek:
+parseInt("42px", 10);  // 42
+
+Soru: JS parseInt örneği verir misin?
+Cevap: parseInt() metni tam sayıya çevirir.
+Örnek:
+parseInt("42px", 10);  // 42
+
+Soru: JavaScript'te Math.random ne yapar?
+Cevap: Math.random() 0 ile 1 arasında rastgele bir sayı üretir.
+Örnek:
+const zar = Math.floor(Math.random() * 6) + 1;
+
+Soru: Math.random metodu nasıl kullanılır?
+Cevap: Math.random() 0 ile 1 arasında rastgele bir sayı üretir.
+Örnek:
+const zar = Math.floor(Math.random() * 6) + 1;
+
+Soru: JS Math.random örneği verir misin?
+Cevap: Math.random() 0 ile 1 arasında rastgele bir sayı üretir.
+Örnek:
+const zar = Math.floor(Math.random() * 6) + 1;
+
+Soru: JavaScript'te Math.round ne yapar?
+Cevap: Math.round() sayıyı en yakın tam sayıya yuvarlar; Math.floor aşağı, Math.ceil yukarı yuvarlar.
+Örnek:
+Math.round(4.6);  // 5
+
+Soru: Math.round metodu nasıl kullanılır?
+Cevap: Math.round() sayıyı en yakın tam sayıya yuvarlar; Math.floor aşağı, Math.ceil yukarı yuvarlar.
+Örnek:
+Math.round(4.6);  // 5
+
+Soru: JS Math.round örneği verir misin?
+Cevap: Math.round() sayıyı en yakın tam sayıya yuvarlar; Math.floor aşağı, Math.ceil yukarı yuvarlar.
+Örnek:
+Math.round(4.6);  // 5
+
+Soru: JavaScript'te Object.keys ne yapar?
+Cevap: Object.keys() nesnenin anahtarlarını dizi olarak döndürür.
+Örnek:
+Object.keys({ ad: "Ali", yas: 30 });  // ["ad", "yas"]
+
+Soru: Object.keys metodu nasıl kullanılır?
+Cevap: Object.keys() nesnenin anahtarlarını dizi olarak döndürür.
+Örnek:
+Object.keys({ ad: "Ali", yas: 30 });  // ["ad", "yas"]
+
+Soru: JS Object.keys örneği verir misin?
+Cevap: Object.keys() nesnenin anahtarlarını dizi olarak döndürür.
+Örnek:
+Object.keys({ ad: "Ali", yas: 30 });  // ["ad", "yas"]
+
+Soru: JavaScript'te Object.entries ne yapar?
+Cevap: Object.entries() nesnenin anahtar-değer çiftlerini dizi olarak döndürür.
+Örnek:
+for (const [k, v] of Object.entries(ayarlar)) console.log(k, v);
+
+Soru: Object.entries metodu nasıl kullanılır?
+Cevap: Object.entries() nesnenin anahtar-değer çiftlerini dizi olarak döndürür.
+Örnek:
+for (const [k, v] of Object.entries(ayarlar)) console.log(k, v);
+
+Soru: JS Object.entries örneği verir misin?
+Cevap: Object.entries() nesnenin anahtar-değer çiftlerini dizi olarak döndürür.
+Örnek:
+for (const [k, v] of Object.entries(ayarlar)) console.log(k, v);
+
+Soru: JavaScript'te JSON.stringify ne yapar?
+Cevap: JSON.stringify() JavaScript nesnesini JSON metnine çevirir.
+Örnek:
+localStorage.setItem("sepet", JSON.stringify(sepet));
+
+Soru: JSON.stringify metodu nasıl kullanılır?
+Cevap: JSON.stringify() JavaScript nesnesini JSON metnine çevirir.
+Örnek:
+localStorage.setItem("sepet", JSON.stringify(sepet));
+
+Soru: JS JSON.stringify örneği verir misin?
+Cevap: JSON.stringify() JavaScript nesnesini JSON metnine çevirir.
+Örnek:
+localStorage.setItem("sepet", JSON.stringify(sepet));
+
+Soru: JavaScript'te JSON.parse ne yapar?
+Cevap: JSON.parse() JSON metnini JavaScript nesnesine çevirir.
+Örnek:
+const sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+
+Soru: JSON.parse metodu nasıl kullanılır?
+Cevap: JSON.parse() JSON metnini JavaScript nesnesine çevirir.
+Örnek:
+const sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+
+Soru: JS JSON.parse örneği verir misin?
+Cevap: JSON.parse() JSON metnini JavaScript nesnesine çevirir.
+Örnek:
+const sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+
+Soru: JavaScript'te querySelector ne yapar?
+Cevap: querySelector() CSS seçicisine uyan ilk elemanı döndürür; bulamazsa null döner.
+Örnek:
+const baslik = document.querySelector("h1");
+
+Soru: querySelector metodu nasıl kullanılır?
+Cevap: querySelector() CSS seçicisine uyan ilk elemanı döndürür; bulamazsa null döner.
+Örnek:
+const baslik = document.querySelector("h1");
+
+Soru: JS querySelector örneği verir misin?
+Cevap: querySelector() CSS seçicisine uyan ilk elemanı döndürür; bulamazsa null döner.
+Örnek:
+const baslik = document.querySelector("h1");
+
+Soru: JavaScript'te querySelectorAll ne yapar?
+Cevap: querySelectorAll() CSS seçicisine uyan tüm elemanları NodeList olarak döndürür.
+Örnek:
+document.querySelectorAll(".kart").forEach(k => k.classList.add("hazir"));
+
+Soru: querySelectorAll metodu nasıl kullanılır?
+Cevap: querySelectorAll() CSS seçicisine uyan tüm elemanları NodeList olarak döndürür.
+Örnek:
+document.querySelectorAll(".kart").forEach(k => k.classList.add("hazir"));
+
+Soru: JS querySelectorAll örneği verir misin?
+Cevap: querySelectorAll() CSS seçicisine uyan tüm elemanları NodeList olarak döndürür.
+Örnek:
+document.querySelectorAll(".kart").forEach(k => k.classList.add("hazir"));
+
+Soru: JavaScript'te getElementById ne yapar?
+Cevap: getElementById() id değerine göre elemanı döndürür.
+Örnek:
+const form = document.getElementById("iletisim");
+
+Soru: getElementById metodu nasıl kullanılır?
+Cevap: getElementById() id değerine göre elemanı döndürür.
+Örnek:
+const form = document.getElementById("iletisim");
+
+Soru: JS getElementById örneği verir misin?
+Cevap: getElementById() id değerine göre elemanı döndürür.
+Örnek:
+const form = document.getElementById("iletisim");
+
+Soru: JavaScript'te addEventListener ne yapar?
+Cevap: addEventListener() elemana bir olay dinleyicisi ekler.
+Örnek:
+btn.addEventListener("click", () => alert("Tıklandı"));
+
+Soru: addEventListener metodu nasıl kullanılır?
+Cevap: addEventListener() elemana bir olay dinleyicisi ekler.
+Örnek:
+btn.addEventListener("click", () => alert("Tıklandı"));
+
+Soru: JS addEventListener örneği verir misin?
+Cevap: addEventListener() elemana bir olay dinleyicisi ekler.
+Örnek:
+btn.addEventListener("click", () => alert("Tıklandı"));
+
+Soru: JavaScript'te removeEventListener ne yapar?
+Cevap: removeEventListener() daha önce eklenen olay dinleyicisini kaldırır; aynı fonksiyon referansı verilmelidir.
+Örnek:
+btn.removeEventListener("click", tiklaFonksiyonu);
+
+Soru: removeEventListener metodu nasıl kullanılır?
+Cevap: removeEventListener() daha önce eklenen olay dinleyicisini kaldırır; aynı fonksiyon referansı verilmelidir.
+Örnek:
+btn.removeEventListener("click", tiklaFonksiyonu);
+
+Soru: JS removeEventListener örneği verir misin?
+Cevap: removeEventListener() daha önce eklenen olay dinleyicisini kaldırır; aynı fonksiyon referansı verilmelidir.
+Örnek:
+btn.removeEventListener("click", tiklaFonksiyonu);
+
+Soru: JavaScript'te createElement ne yapar?
+Cevap: createElement() yeni bir HTML elemanı oluşturur.
+Örnek:
+const li = document.createElement("li");
+
+Soru: createElement metodu nasıl kullanılır?
+Cevap: createElement() yeni bir HTML elemanı oluşturur.
+Örnek:
+const li = document.createElement("li");
+
+Soru: JS createElement örneği verir misin?
+Cevap: createElement() yeni bir HTML elemanı oluşturur.
+Örnek:
+const li = document.createElement("li");
+
+Soru: JavaScript'te append ne yapar?
+Cevap: append() elemanın sonuna bir veya daha fazla düğüm veya metin ekler.
+Örnek:
+liste.append(li);
+
+Soru: append metodu nasıl kullanılır?
+Cevap: append() elemanın sonuna bir veya daha fazla düğüm veya metin ekler.
+Örnek:
+liste.append(li);
+
+Soru: JS append örneği verir misin?
+Cevap: append() elemanın sonuna bir veya daha fazla düğüm veya metin ekler.
+Örnek:
+liste.append(li);
+
+Soru: JavaScript'te prepend ne yapar?
+Cevap: prepend() elemanın başına düğüm veya metin ekler.
+Örnek:
+liste.prepend(yeniOge);
+
+Soru: prepend metodu nasıl kullanılır?
+Cevap: prepend() elemanın başına düğüm veya metin ekler.
+Örnek:
+liste.prepend(yeniOge);
+
+Soru: JS prepend örneği verir misin?
+Cevap: prepend() elemanın başına düğüm veya metin ekler.
+Örnek:
+liste.prepend(yeniOge);
+
+Soru: JavaScript'te remove ne yapar?
+Cevap: remove() elemanı DOM'dan kaldırır.
+Örnek:
+document.querySelector(".bildirim").remove();
+
+Soru: remove metodu nasıl kullanılır?
+Cevap: remove() elemanı DOM'dan kaldırır.
+Örnek:
+document.querySelector(".bildirim").remove();
+
+Soru: JS remove örneği verir misin?
+Cevap: remove() elemanı DOM'dan kaldırır.
+Örnek:
+document.querySelector(".bildirim").remove();
+
+Soru: JavaScript'te closest ne yapar?
+Cevap: closest() elemanın kendisinden başlayarak seçiciye uyan en yakın üst elemanı bulur.
+Örnek:
+const kart = e.target.closest(".kart");
+
+Soru: closest metodu nasıl kullanılır?
+Cevap: closest() elemanın kendisinden başlayarak seçiciye uyan en yakın üst elemanı bulur.
+Örnek:
+const kart = e.target.closest(".kart");
+
+Soru: JS closest örneği verir misin?
+Cevap: closest() elemanın kendisinden başlayarak seçiciye uyan en yakın üst elemanı bulur.
+Örnek:
+const kart = e.target.closest(".kart");
+
+Soru: JavaScript'te matches ne yapar?
+Cevap: matches() elemanın bir CSS seçicisine uyup uymadığını kontrol eder.
+Örnek:
+if (e.target.matches(".sil-btn")) { ... }
+
+Soru: matches metodu nasıl kullanılır?
+Cevap: matches() elemanın bir CSS seçicisine uyup uymadığını kontrol eder.
+Örnek:
+if (e.target.matches(".sil-btn")) { ... }
+
+Soru: JS matches örneği verir misin?
+Cevap: matches() elemanın bir CSS seçicisine uyup uymadığını kontrol eder.
+Örnek:
+if (e.target.matches(".sil-btn")) { ... }
+
+Soru: JavaScript'te setAttribute ne yapar?
+Cevap: setAttribute() elemanın bir özelliğini ayarlar; getAttribute okur, removeAttribute siler.
+Örnek:
+btn.setAttribute("aria-expanded", "true");
+
+Soru: setAttribute metodu nasıl kullanılır?
+Cevap: setAttribute() elemanın bir özelliğini ayarlar; getAttribute okur, removeAttribute siler.
+Örnek:
+btn.setAttribute("aria-expanded", "true");
+
+Soru: JS setAttribute örneği verir misin?
+Cevap: setAttribute() elemanın bir özelliğini ayarlar; getAttribute okur, removeAttribute siler.
+Örnek:
+btn.setAttribute("aria-expanded", "true");
+
+Soru: JavaScript'te classList.toggle ne yapar?
+Cevap: classList.toggle() sınıf varsa kaldırır, yoksa ekler.
+Örnek:
+menu.classList.toggle("acik");
+
+Soru: classList.toggle metodu nasıl kullanılır?
+Cevap: classList.toggle() sınıf varsa kaldırır, yoksa ekler.
+Örnek:
+menu.classList.toggle("acik");
+
+Soru: JS classList.toggle örneği verir misin?
+Cevap: classList.toggle() sınıf varsa kaldırır, yoksa ekler.
+Örnek:
+menu.classList.toggle("acik");
+
+Soru: JavaScript'te scrollIntoView ne yapar?
+Cevap: scrollIntoView() elemanı görünür alana kaydırır.
+Örnek:
+hedef.scrollIntoView({ behavior: "smooth" });
+
+Soru: scrollIntoView metodu nasıl kullanılır?
+Cevap: scrollIntoView() elemanı görünür alana kaydırır.
+Örnek:
+hedef.scrollIntoView({ behavior: "smooth" });
+
+Soru: JS scrollIntoView örneği verir misin?
+Cevap: scrollIntoView() elemanı görünür alana kaydırır.
+Örnek:
+hedef.scrollIntoView({ behavior: "smooth" });
+
+Soru: JavaScript'te insertAdjacentHTML ne yapar?
+Cevap: insertAdjacentHTML() belirtilen konuma HTML metni ekler; kullanıcı verisiyle kullanırken XSS'e dikkat edilmelidir.
+Örnek:
+liste.insertAdjacentHTML("beforeend", "<li>Yeni</li>");
+
+Soru: insertAdjacentHTML metodu nasıl kullanılır?
+Cevap: insertAdjacentHTML() belirtilen konuma HTML metni ekler; kullanıcı verisiyle kullanırken XSS'e dikkat edilmelidir.
+Örnek:
+liste.insertAdjacentHTML("beforeend", "<li>Yeni</li>");
+
+Soru: JS insertAdjacentHTML örneği verir misin?
+Cevap: insertAdjacentHTML() belirtilen konuma HTML metni ekler; kullanıcı verisiyle kullanırken XSS'e dikkat edilmelidir.
+Örnek:
+liste.insertAdjacentHTML("beforeend", "<li>Yeni</li>");
+
+Soru: JavaScript'te fetch ne yapar?
+Cevap: fetch() ağ isteği gönderir ve Promise döndürür.
+Örnek:
+const veri = await (await fetch("api/urunler.php")).json();
+
+Soru: fetch metodu nasıl kullanılır?
+Cevap: fetch() ağ isteği gönderir ve Promise döndürür.
+Örnek:
+const veri = await (await fetch("api/urunler.php")).json();
+
+Soru: JS fetch örneği verir misin?
+Cevap: fetch() ağ isteği gönderir ve Promise döndürür.
+Örnek:
+const veri = await (await fetch("api/urunler.php")).json();
+
+Soru: JavaScript'te setTimeout ne yapar?
+Cevap: setTimeout() bir fonksiyonu belirtilen milisaniye sonra bir kez çalıştırır.
+Örnek:
+setTimeout(() => bildirim.remove(), 3000);
+
+Soru: setTimeout metodu nasıl kullanılır?
+Cevap: setTimeout() bir fonksiyonu belirtilen milisaniye sonra bir kez çalıştırır.
+Örnek:
+setTimeout(() => bildirim.remove(), 3000);
+
+Soru: JS setTimeout örneği verir misin?
+Cevap: setTimeout() bir fonksiyonu belirtilen milisaniye sonra bir kez çalıştırır.
+Örnek:
+setTimeout(() => bildirim.remove(), 3000);
+
+Soru: JavaScript'te setInterval ne yapar?
+Cevap: setInterval() bir fonksiyonu belirtilen aralıklarla tekrar tekrar çalıştırır.
+Örnek:
+const id = setInterval(saatGuncelle, 1000);
+// clearInterval(id) ile durdurulur
+
+Soru: setInterval metodu nasıl kullanılır?
+Cevap: setInterval() bir fonksiyonu belirtilen aralıklarla tekrar tekrar çalıştırır.
+Örnek:
+const id = setInterval(saatGuncelle, 1000);
+// clearInterval(id) ile durdurulur
+
+Soru: JS setInterval örneği verir misin?
+Cevap: setInterval() bir fonksiyonu belirtilen aralıklarla tekrar tekrar çalıştırır.
+Örnek:
+const id = setInterval(saatGuncelle, 1000);
+// clearInterval(id) ile durdurulur
+
+Soru: JavaScript'te preventDefault ne yapar?
+Cevap: preventDefault() olayın varsayılan davranışını (form gönderimi, link takibi) engeller.
+Örnek:
+form.addEventListener("submit", e => { e.preventDefault(); });
+
+Soru: preventDefault metodu nasıl kullanılır?
+Cevap: preventDefault() olayın varsayılan davranışını (form gönderimi, link takibi) engeller.
+Örnek:
+form.addEventListener("submit", e => { e.preventDefault(); });
+
+Soru: JS preventDefault örneği verir misin?
+Cevap: preventDefault() olayın varsayılan davranışını (form gönderimi, link takibi) engeller.
+Örnek:
+form.addEventListener("submit", e => { e.preventDefault(); });
+
+Soru: JavaScript'te stopPropagation ne yapar?
+Cevap: stopPropagation() olayın üst elemanlara yayılmasını durdurur.
+Örnek:
+icBtn.addEventListener("click", e => e.stopPropagation());
+
+Soru: stopPropagation metodu nasıl kullanılır?
+Cevap: stopPropagation() olayın üst elemanlara yayılmasını durdurur.
+Örnek:
+icBtn.addEventListener("click", e => e.stopPropagation());
+
+Soru: JS stopPropagation örneği verir misin?
+Cevap: stopPropagation() olayın üst elemanlara yayılmasını durdurur.
+Örnek:
+icBtn.addEventListener("click", e => e.stopPropagation());
+
+Soru: JavaScript'te localStorage.setItem ne yapar?
+Cevap: localStorage.setItem() tarayıcıda kalıcı olarak anahtar-değer verisi saklar.
+Örnek:
+localStorage.setItem("tema", "koyu");
+
+Soru: localStorage.setItem metodu nasıl kullanılır?
+Cevap: localStorage.setItem() tarayıcıda kalıcı olarak anahtar-değer verisi saklar.
+Örnek:
+localStorage.setItem("tema", "koyu");
+
+Soru: JS localStorage.setItem örneği verir misin?
+Cevap: localStorage.setItem() tarayıcıda kalıcı olarak anahtar-değer verisi saklar.
+Örnek:
+localStorage.setItem("tema", "koyu");
+
+Soru: JavaScript'te structuredClone ne yapar?
+Cevap: structuredClone() bir nesnenin derin kopyasını oluşturur.
+Örnek:
+const kopya = structuredClone(ayarlar);
+
+Soru: structuredClone metodu nasıl kullanılır?
+Cevap: structuredClone() bir nesnenin derin kopyasını oluşturur.
+Örnek:
+const kopya = structuredClone(ayarlar);
+
+Soru: JS structuredClone örneği verir misin?
+Cevap: structuredClone() bir nesnenin derin kopyasını oluşturur.
+Örnek:
+const kopya = structuredClone(ayarlar);

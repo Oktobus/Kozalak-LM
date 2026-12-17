@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yerel YZ</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" data-go="home"><span class="logo">◆</span> Yerel YZ</div>
+  <nav>
+    <button data-go="home">Ana Sayfa</button>
+    <button data-go="create">Model Oluştur</button>
+    <button data-go="models">İçe / Dışa Aktar</button>
+    <button data-go="chat">Sohbet</button>
+  </nav>
+  <div class="offline-chip" title="Bu uygulama hiçbir sunucuya bağlanmaz. Tüm hesaplama bu bilgisayarda yapılır.">● %100 yerel · internet yok</div>
+</header>
+
+<main>
+  <!-- ================= ANA SAYFA ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="hero">
+      <h1>Kendi yapay zekanı <span class="grad">sıfırdan</span> eğit</h1>
+      <p>Bir klasör seç, içindeki metinlerle GPT tipi bir dil modeli eğitilsin. Eğitimde yalnızca senin verilerin kullanılır. Hazır model yoktur ve hiçbir şey internete gönderilmez.</p>
+    </div>
+    <div class="cards3">
+      <button class="bigcard" data-go="create">
+        <div class="ico">🧠</div><h3>Model Oluştur</h3>
+        <p>Bir klasör seç. İçindeki .txt, .md, .docx, .pdf, .csv, .json ve .html dosyalarından sıfırdan bir model eğit.</p>
+      </button>
+      <button class="bigcard" data-go="models">
+        <div class="ico">📦</div><h3>İçe / Dışa Aktar</h3>
+        <p>Modellerini tek bir <b>.yzm</b> dosyası olarak kaydet, başka bilgisayara taşı, geri yükle veya eğitmeye devam et.</p>
+      </button>
+      <button class="bigcard" data-go="chat">
+        <div class="ico">💬</div><h3>Sohbet</h3>
+        <p>Eğittiğin modelle konuş. Model yalnızca senin verdiğin verilerden öğrendikleriyle cevap verir.</p>
+      </button>
+    </div>
+
+    <details class="explain">
+      <summary>Nasıl çalışıyor? (ChatGPT ve Gemini ile aynı temel mantık)</summary>
+      <div class="steps">
+        <div><b>1. Tokenizer (BPE)</b><p>Model önce verindeki en sık harf gruplarını öğrenip kendi sözlüğünü kurar. Örneğin "yapay", "zeka", "ler" gibi parçalar. GPT ve Llama da aynı yöntemi kullanır.</p></div>
+        <div><b>2. Transformer (GPT)</b><p>Dikkat (attention) katmanlarından oluşan bir sinir ağıdır. Rastgele sayılarla başlar ve hiçbir şey bilmez.</p></div>
+        <div><b>3. Eğitim</b><p>Model, metninde sıradaki parçayı tahmin etmeye çalışır. Her hatada geri yayılım (backpropagation) ile milyonlarca ağırlığı biraz düzeltir. "Kayıp" değeri düştükçe öğreniyor demektir.</p></div>
+        <div><b>4. Akıllı cevap (RAG)</b><p>Sohbette önce verinde ilgili bilgi aranır. Sonra model bu bilgiyi kullanarak kelime kelime cevap üretir. Bu yöntem küçük modellerin bile isabetli cevap vermesini sağlar.</p></div>
+      </div>
+      <p class="muted">Not: Büyük şirketlerin modelleri milyarlarca parametre ve devasa verilerle eğitilir. Buradaki modeller 1 ile 6 milyon parametrelidir. Cevap kalitesi büyük ölçüde verinin kalitesine ve miktarına, ayrıca eğitim süresine bağlıdır.</p>
+    </details>
+  </section>
+
+  <!-- ================= MODEL OLUŞTUR ================= -->
+  <section id="scr-create" class="screen">
+    <div id="create-form">
+      <h2>Yeni model oluştur</h2>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">1</span> Eğitim verisi klasörünü seç</div>
+        <div class="row">
+          <button class="btn primary" id="btn-folder">📁 Klasör Seç</button>
+          <button class="btn" id="btn-files">📄 Dosya(lar) Seç</button>
+          <span class="muted" id="folder-label">Henüz klasör seçilmedi</span>
+        </div>
+        <input type="file" id="in-folder" webkitdirectory directory multiple hidden>
+        <input type="file" id="in-files" multiple hidden>
+        <div id="file-summary"></div>
+        <details class="formats">
+          <summary>Hangi veriler en iyi sonucu verir?</summary>
+          <p><b>Soru-cevap verisi</b> sohbet için en etkili veridir. Bu biçimler otomatik tanınır:</p>
+<pre>Soru: Mağaza kaçta açılıyor?
+Cevap: Hafta içi her gün 09:00'da açılıyor.
+
+Soru: Kargo ücreti ne kadar?
+Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
+          <p>Ayrıca <code>Kullanıcı: / Asistan:</code> ve <code>S: / C:</code> biçimleri tanınır. JSON/JSONL dosyalarında <code>{"soru": "...", "cevap": "..."}</code>, CSV dosyalarında <code>soru,cevap</code> sütunları kullanılabilir.</p>
+          <p><b>Belgeler</b> (.txt, .md, .docx, .odt, .pptx, .html, .pdf) da desteklenir. Model bunlardan dil öğrenir, sohbet sırasında da bunların içinde arama yapar. PDF desteği sınırlıdır; en iyi sonuç için metni .txt olarak kaydet.</p>
+          <p><b>Ne kadar veri?</b> En az birkaç sayfa metin veya 50 ve üzeri soru-cevap önerilir. Veri ne kadar çok ve temizse sonuç o kadar iyi olur.</p>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">2</span> Model adı ve boyutu</div>
+        <label class="field">Model adı <input type="text" id="in-name" placeholder="ör. Şirket Asistanım" maxlength="60"></label>
+        <div class="presets" id="presets">
+          <label class="preset"><input type="radio" name="preset" value="hizli" checked>
+            <div><h4>⚡ Hızlı</h4><p>~1 milyon parametre. Birkaç dakikada sonuç verir. Az veri ve deneme için uygundur.</p><span class="pinfo" data-p="hizli"></span></div></label>
+          <label class="preset"><input type="radio" name="preset" value="dengeli">
+            <div><h4>⚖️ Dengeli</h4><p>~3 milyon parametre. Orta büyüklükte veri için uygundur. 30 dakika ve üzeri eğitim önerilir.</p><span class="pinfo" data-p="dengeli"></span></div></label>
+          <label class="preset"><input type="radio" name="preset" value="guclu">
+            <div><h4>🚀 Güçlü</h4><p>~6 milyon parametre. Çok veri ve uzun eğitim (2 saat ve üzeri) için uygundur. En iyi dil kalitesini verir.</p><span class="pinfo" data-p="guclu"></span></div></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">3</span> Eğitim süresi</div>
+        <div class="row wrap">
+          <label class="field inline">Süre
+            <select id="in-minutes">
+              <option value="2">2 dakika (hızlı deneme)</option>
+              <option value="10" selected>10 dakika</option>
+              <option value="30">30 dakika</option>
+              <option value="60">1 saat</option>
+              <option value="120">2 saat</option>
+              <option value="240">4 saat</option>
+              <option value="480">8 saat (gece boyu)</option>
+              <option value="0">Ben durdurana kadar</option>
+            </select>
+          </label>
+          <label class="field inline">İşlemci çekirdeği <select id="in-cores"></select></label>
+        </div>
+        <p class="muted small">Eğitim süresince bu sekmeyi açık tut. Bilgisayar yavaşlarsa çekirdek sayısını azalt. Eğitimi istediğin an durdurabilirsin; o ana kadar öğrenilenler kaydedilir.</p>
+      </div>
+
+      <div class="row end">
+        <button class="btn primary big" id="btn-start" disabled>Eğitimi Başlat →</button>
+      </div>
+    </div>
+
+    <!-- Eğitim ilerleme -->
+    <div id="train-panel" class="panel hidden">
+      <div class="train-head">
+        <div>
+          <h2 id="tr-title">Eğitim</h2>
+          <div class="muted" id="tr-phase">Hazırlanıyor...</div>
+        </div>
+        <button class="btn danger" id="btn-stop">■ Durdur ve Kaydet</button>
+      </div>
+      <div class="bar"><div id="tr-bar"></div></div>
+      <div class="stats">
+        <div><span>Adım</span><b id="st-step">0</b></div>
+        <div><span>Kayıp (loss)</span><b id="st-loss">–</b></div>
+        <div><span>Durum</span><b id="st-qual">–</b></div>
+        <div><span>Hız</span><b id="st-speed">–</b></div>
+        <div><span>Geçen</span><b id="st-elapsed">0:00</b></div>
+        <div><span>Kalan</span><b id="st-eta">–</b></div>
+      </div>
+      <canvas id="loss-chart" height="180"></canvas>
+      <div class="sample-box">
+        <div class="muted small">Modelin şu anki hali (örnek üretim, eğitim ilerledikçe iyileşir):</div>
+        <div id="tr-sample" class="sample">Henüz örnek yok...</div>
+      </div>
+      <div id="tr-done" class="hidden done-box">
+        <p id="tr-done-msg">✅ Model kaydedildi!</p>
+        <div class="row">
+          <button class="btn primary" id="btn-done-chat">💬 Sohbet Et</button>
+          <button class="btn" id="btn-done-models">📦 Modellerim</button>
+          <button class="btn" id="btn-done-new">➕ Yeni Model</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= İÇE / DIŞA AKTAR ================= -->
+  <section id="scr-models" class="screen">
+    <div class="row between">
+      <h2>Modellerim</h2>
+      <div class="row">
+        <button class="btn primary" id="btn-import">⬆ Model İçe Aktar (.yzm)</button>
+        <input type="file" id="in-import" accept=".yzm" multiple hidden>
+      </div>
+    </div>
+    <p class="muted" id="storage-note">Modeller bu tarayıcının yerel deposunda saklanır. Yedeklemek veya başka bilgisayara taşımak için "Dışa Aktar" ile .yzm dosyası oluştur.</p>
+    <div id="model-list" class="model-list"></div>
+  </section>
+
+  <!-- ================= SOHBET ================= -->
+  <section id="scr-chat" class="screen">
+    <div class="chat-wrap">
+      <div class="chat-tools">
+        <label class="field inline">Model <select id="chat-model"></select></label>
+        <label class="field inline">Cevap modu
+          <select id="chat-mode">
+            <option value="hybrid" selected>Akıllı (önerilen)</option>
+            <option value="gen">Sadece model üretsin</option>
+            <option value="search">Sadece verimde ara</option>
+          </select>
+        </label>
+        <label class="field inline" title="Düşük değer daha tutarlı ve kesin, yüksek değer daha yaratıcı ama hatalı cevap verir.">Yaratıcılık <input type="range" id="chat-temp" min="0" max="1.4" step="0.05" value="0.35"><span id="chat-temp-v">0.35</span></label>
+        <label class="field inline">Uzunluk <select id="chat-len"><option value="80">Kısa</option><option value="180" selected>Orta</option><option value="350">Uzun</option></select></label>
+        <button class="btn" id="chat-clear" title="Sohbeti temizle">🧹</button>
+      </div>
+      <div id="chat-log" class="chat-log"></div>
+      <div class="chat-input">
+        <textarea id="chat-text" rows="1" placeholder="Mesajını yaz... (Enter: gönder, Shift+Enter: yeni satır)"></textarea>
+        <button class="btn primary" id="chat-send">Gönder</button>
+        <button class="btn danger hidden" id="chat-stop">■</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-continue">
+  <form method="dialog">
+    <h3>Eğitime devam et</h3>
+    <p class="muted" id="dlg-cont-name"></p>
+    <label class="field">Ek eğitim süresi
+      <select id="dlg-cont-min">
+        <option value="10">10 dakika</option><option value="30" selected>30 dakika</option>
+        <option value="60">1 saat</option><option value="120">2 saat</option><option value="240">4 saat</option>
+        <option value="480">8 saat</option><option value="0">Ben durdurana kadar</option>
+      </select>
+    </label>
+    <div class="row end">
+      <button class="btn" value="cancel">Vazgeç</button>
+      <button class="btn primary" value="ok">Başlat</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+
+<script id="engine-src">/*__ENGINE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

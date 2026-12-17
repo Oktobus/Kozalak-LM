@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yerel YZ</title>
+<style>:root {
+  --bg: #0f1117; --bg2: #161922; --panel: #1b1f2a; --panel2: #222736; --line: #2c3243;
+  --text: #e7e9ef; --muted: #8b93a7; --accent: #7c6cff; --accent2: #22c3a6; --danger: #ef5566; --warn: #f0b43c;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, #2a2160 0%, transparent 60%), var(--bg);
+  color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  display: flex; flex-direction: column;
+}
+h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.2; }
+h2 { font-size: 1.45rem; }
+code { background: #0003; padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+pre { background: #0b0d12; border: 1px solid var(--line); padding: 12px; border-radius: 10px; overflow: auto; font-size: .88rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.hidden { display: none !important; }
+
+.topbar {
+  display: flex; align-items: center; gap: 18px; padding: 12px 22px; border-bottom: 1px solid var(--line);
+  background: #0f1117cc; backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 5;
+}
+.brand { font-weight: 700; font-size: 1.15rem; cursor: pointer; white-space: nowrap; }
+.logo { color: var(--accent); }
+nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+nav button { background: none; border: 0; color: var(--muted); padding: 8px 14px; border-radius: 10px; cursor: pointer; font: inherit; }
+nav button:hover { color: var(--text); background: var(--panel); }
+nav button.active { color: var(--text); background: var(--panel2); }
+.offline-chip { font-size: .8rem; color: var(--accent2); border: 1px solid #22c3a655; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+
+main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 26px 22px 40px; display: flex; flex-direction: column; min-height: 0; }
+.screen { display: none; }
+.screen.active { display: block; }
+#scr-chat.active { display: flex; flex: 1; min-height: 0; }
+
+.hero { text-align: center; padding: 30px 0 26px; }
+.hero h1 { font-size: 2.5rem; }
+.hero p { color: var(--muted); max-width: 720px; margin: 0 auto; font-size: 1.05rem; }
+.grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.bigcard {
+  text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+  color: var(--text); font: inherit; cursor: pointer; transition: .15s;
+}
+.bigcard:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 30px #7c6cff22; }
+.bigcard .ico { font-size: 2.2rem; margin-bottom: 10px; }
+.bigcard p { color: var(--muted); margin: 0; }
+.explain { margin-top: 30px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+.explain summary, .formats summary { cursor: pointer; font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+.steps > div { background: var(--panel2); border-radius: 12px; padding: 14px; }
+.steps p { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.step-h { font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); font-size: .85rem; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row.wrap { flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.row.between { justify-content: space-between; }
+.btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 9px 16px; border-radius: 10px;
+  font: inherit; cursor: pointer; white-space: nowrap; transition: .12s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.1); }
+.btn.danger { background: #ef556622; border-color: #ef556666; color: #ffb3bb; }
+.btn.big { padding: 13px 26px; font-size: 1.05rem; font-weight: 600; }
+.btn.sm { padding: 6px 11px; font-size: .88rem; }
+.field { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+.field.inline { flex-direction: row; align-items: center; margin: 0; gap: 8px; }
+input[type=text], select, textarea {
+  background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font: inherit;
+}
+input[type=text]:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input[type=range] { accent-color: var(--accent); }
+
+.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.preset { display: flex; gap: 10px; background: var(--panel2); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; }
+.preset:has(input:checked) { border-color: var(--accent); }
+.preset input { accent-color: var(--accent); margin-top: 4px; }
+.preset h4 { margin: 0 0 4px; }
+.preset p { margin: 0 0 6px; color: var(--muted); font-size: .88rem; }
+.pinfo { font-size: .78rem; color: var(--accent2); }
+
+#file-summary { margin-top: 14px; }
+.sumgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.sumgrid div { background: var(--panel2); border-radius: 10px; padding: 10px 12px; }
+.sumgrid span { display: block; color: var(--muted); font-size: .8rem; }
+.sumgrid b { font-size: 1.15rem; }
+.ftable { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.ftable table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.ftable td, .ftable th { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.ftable th { position: sticky; top: 0; background: var(--panel2); color: var(--muted); font-weight: 500; }
+.ok { color: var(--accent2); } .bad { color: var(--danger); } .warn { color: var(--warn); }
+.formats { margin-top: 16px; color: var(--text); }
+.formats p { color: var(--muted); font-size: .92rem; }
+.notice { background: #f0b43c18; border: 1px solid #f0b43c55; color: #f6d48a; padding: 10px 14px; border-radius: 10px; margin-top: 10px; font-size: .9rem; }
+
+.train-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bar { height: 8px; background: var(--bg2); border-radius: 99px; overflow: hidden; margin: 14px 0; }
+.bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .3s; }
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
+.stats div { background: var(--panel2); border-radius: 10px; padding: 10px 12px; }
+.stats span { display: block; color: var(--muted); font-size: .78rem; }
+.stats b { font-size: 1.05rem; }
+#loss-chart { width: 100%; background: var(--bg2); border-radius: 10px; display: block; }
+.sample-box { margin-top: 14px; }
+.sample { white-space: pre-wrap; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 6px; min-height: 48px; font-size: .92rem; }
+.done-box { margin-top: 16px; background: #22c3a614; border: 1px solid #22c3a655; padding: 14px 16px; border-radius: 12px; }
+.done-box p { margin: 0 0 10px; font-weight: 600; }
+
+.model-list { display: grid; gap: 14px; margin-top: 10px; }
+.mcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.mcard h3 { margin: 0 0 4px; }
+.mmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .86rem; margin: 8px 0 14px; }
+.mmeta b { color: var(--text); font-weight: 500; }
+.mbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty { text-align: center; padding: 50px 20px; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+.chat-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; height: calc(100vh - 140px); }
+.chat-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.chat-log { flex: 1; overflow-y: auto; padding: 18px 4px; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 80%; padding: 12px 16px; border-radius: 16px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.sys { align-self: center; max-width: 90%; background: transparent; color: var(--muted); font-size: .9rem; text-align: center; border: 1px dashed var(--line); }
+.msg .badge { display: inline-block; font-size: .74rem; padding: 2px 8px; border-radius: 99px; background: var(--panel2); color: var(--muted); margin-bottom: 6px; }
+.msg .badge.exact { color: var(--accent2); }
+.msg .badge.gen { color: #b9b0ff; }
+.msg .badge.low { color: var(--warn); }
+.msg .src { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.msg .act { margin-top: 8px; }
+.msg .body.typing::after { content: '▍'; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.chat-input { display: flex; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.chat-input textarea { flex: 1; resize: none; max-height: 180px; }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-width: 360px; }
+dialog::backdrop { background: #000a; }
+#toasts { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+.toast { background: var(--panel2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 10px; box-shadow: 0 6px 20px #0008; max-width: 380px; }
+.toast.err { border-color: var(--danger); }
+.toast.ok { border-color: var(--accent2); }
+
+@media (max-width: 860px) {
+  .cards3, .presets, .steps { grid-template-columns: 1fr; }
+  .stats, .sumgrid { grid-template-columns: repeat(2, 1fr); }
+  .offline-chip { display: none; }
+  .msg { max-width: 92%; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" data-go="home"><span class="logo">◆</span> Yerel YZ</div>
+  <nav>
+    <button data-go="home">Ana Sayfa</button>
+    <button data-go="create">Model Oluştur</button>
+    <button data-go="models">İçe / Dışa Aktar</button>
+    <button data-go="chat">Sohbet</button>
+  </nav>
+  <div class="offline-chip" title="Bu uygulama hiçbir sunucuya bağlanmaz. Tüm hesaplama bu bilgisayarda yapılır.">● %100 yerel · internet yok</div>
+</header>
+
+<main>
+  <!-- ================= ANA SAYFA ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="hero">
+      <h1>Kendi yapay zekanı <span class="grad">sıfırdan</span> eğit</h1>
+      <p>Bir klasör seç, içindeki metinlerle GPT tipi bir dil modeli eğitilsin. Eğitimde yalnızca senin verilerin kullanılır. Hazır model yoktur ve hiçbir şey internete gönderilmez.</p>
+    </div>
+    <div class="cards3">
+      <button class="bigcard" data-go="create">
+        <div class="ico">🧠</div><h3>Model Oluştur</h3>
+        <p>Bir klasör seç. İçindeki .txt, .md, .docx, .pdf, .csv, .json ve .html dosyalarından sıfırdan bir model eğit.</p>
+      </button>
+      <button class="bigcard" data-go="models">
+        <div class="ico">📦</div><h3>İçe / Dışa Aktar</h3>
+        <p>Modellerini tek bir <b>.yzm</b> dosyası olarak kaydet, başka bilgisayara taşı, geri yükle veya eğitmeye devam et.</p>
+      </button>
+      <button class="bigcard" data-go="chat">
+        <div class="ico">💬</div><h3>Sohbet</h3>
+        <p>Eğittiğin modelle konuş. Model yalnızca senin verdiğin verilerden öğrendikleriyle cevap verir.</p>
+      </button>
+    </div>
+
+    <details class="explain">
+      <summary>Nasıl çalışıyor? (ChatGPT ve Gemini ile aynı temel mantık)</summary>
+      <div class="steps">
+        <div><b>1. Tokenizer (BPE)</b><p>Model önce verindeki en sık harf gruplarını öğrenip kendi sözlüğünü kurar. Örneğin "yapay", "zeka", "ler" gibi parçalar. GPT ve Llama da aynı yöntemi kullanır.</p></div>
+        <div><b>2. Transformer (GPT)</b><p>Dikkat (attention) katmanlarından oluşan bir sinir ağıdır. Rastgele sayılarla başlar ve hiçbir şey bilmez.</p></div>
+        <div><b>3. Eğitim</b><p>Model, metninde sıradaki parçayı tahmin etmeye çalışır. Her hatada geri yayılım (backpropagation) ile milyonlarca ağırlığı biraz düzeltir. "Kayıp" değeri düştükçe öğreniyor demektir.</p></div>
+        <div><b>4. Akıllı cevap (RAG)</b><p>Sohbette önce verinde ilgili bilgi aranır. Sonra model bu bilgiyi kullanarak kelime kelime cevap üretir. Bu yöntem küçük modellerin bile isabetli cevap vermesini sağlar.</p></div>
+      </div>
+      <p class="muted">Not: Büyük şirketlerin modelleri milyarlarca parametre ve devasa verilerle eğitilir. Buradaki modeller 1 ile 6 milyon parametrelidir. Cevap kalitesi büyük ölçüde verinin kalitesine ve miktarına, ayrıca eğitim süresine bağlıdır.</p>
+    </details>
+  </section>
+
+  <!-- ================= MODEL OLUŞTUR ================= -->
+  <section id="scr-create" class="screen">
+    <div id="create-form">
+      <h2>Yeni model oluştur</h2>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">1</span> Eğitim verisi klasörünü seç</div>
+        <div class="row">
+          <button class="btn primary" id="btn-folder">📁 Klasör Seç</button>
+          <button class="btn" id="btn-files">📄 Dosya(lar) Seç</button>
+          <span class="muted" id="folder-label">Henüz klasör seçilmedi</span>
+        </div>
+        <input type="file" id="in-folder" webkitdirectory directory multiple hidden>
+        <input type="file" id="in-files" multiple hidden>
+        <div id="file-summary"></div>
+        <details class="formats">
+          <summary>Hangi veriler en iyi sonucu verir?</summary>
+          <p><b>Soru-cevap verisi</b> sohbet için en etkili veridir. Bu biçimler otomatik tanınır:</p>
+<pre>Soru: Mağaza kaçta açılıyor?
+Cevap: Hafta içi her gün 09:00'da açılıyor.
+
+Soru: Kargo ücreti ne kadar?
+Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
+          <p>Ayrıca <code>Kullanıcı: / Asistan:</code> ve <code>S: / C:</code> biçimleri tanınır. JSON/JSONL dosyalarında <code>{"soru": "...", "cevap": "..."}</code>, CSV dosyalarında <code>soru,cevap</code> sütunları kullanılabilir.</p>
+          <p><b>Belgeler</b> (.txt, .md, .docx, .odt, .pptx, .html, .pdf) da desteklenir. Model bunlardan dil öğrenir, sohbet sırasında da bunların içinde arama yapar. PDF desteği sınırlıdır; en iyi sonuç için metni .txt olarak kaydet.</p>
+          <p><b>Ne kadar veri?</b> En az birkaç sayfa metin veya 50 ve üzeri soru-cevap önerilir. Veri ne kadar çok ve temizse sonuç o kadar iyi olur.</p>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">2</span> Model adı ve boyutu</div>
+        <label class="field">Model adı <input type="text" id="in-name" placeholder="ör. Şirket Asistanım" maxlength="60"></label>
+        <div class="presets" id="presets">
+          <label class="preset"><input type="radio" name="preset" value="hizli" checked>
+            <div><h4>⚡ Hızlı</h4><p>~1 milyon parametre. Birkaç dakikada sonuç verir. Az veri ve deneme için uygundur.</p><span class="pinfo" data-p="hizli"></span></div></label>
+          <label class="preset"><input type="radio" name="preset" value="dengeli">
+            <div><h4>⚖️ Dengeli</h4><p>~3 milyon parametre. Orta büyüklükte veri için uygundur. 30 dakika ve üzeri eğitim önerilir.</p><span class="pinfo" data-p="dengeli"></span></div></label>
+          <label class="preset"><input type="radio" name="preset" value="guclu">
+            <div><h4>🚀 Güçlü</h4><p>~6 milyon parametre. Çok veri ve uzun eğitim (2 saat ve üzeri) için uygundur. En iyi dil kalitesini verir.</p><span class="pinfo" data-p="guclu"></span></div></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="step-h"><span class="num">3</span> Eğitim süresi</div>
+        <div class="row wrap">
+          <label class="field inline">Süre
+            <select id="in-minutes">
+              <option value="2">2 dakika (hızlı deneme)</option>
+              <option value="10" selected>10 dakika</option>
+              <option value="30">30 dakika</option>
+              <option value="60">1 saat</option>
+              <option value="120">2 saat</option>
+              <option value="240">4 saat</option>
+              <option value="480">8 saat (gece boyu)</option>
+              <option value="0">Ben durdurana kadar</option>
+            </select>
+          </label>
+          <label class="field inline">İşlemci çekirdeği <select id="in-cores"></select></label>
+        </div>
+        <p class="muted small">Eğitim süresince bu sekmeyi açık tut. Bilgisayar yavaşlarsa çekirdek sayısını azalt. Eğitimi istediğin an durdurabilirsin; o ana kadar öğrenilenler kaydedilir.</p>
+      </div>
+
+      <div class="row end">
+        <button class="btn primary big" id="btn-start" disabled>Eğitimi Başlat →</button>
+      </div>
+    </div>
+
+    <!-- Eğitim ilerleme -->
+    <div id="train-panel" class="panel hidden">
+      <div class="train-head">
+        <div>
+          <h2 id="tr-title">Eğitim</h2>
+          <div class="muted" id="tr-phase">Hazırlanıyor...</div>
+        </div>
+        <button class="btn danger" id="btn-stop">■ Durdur ve Kaydet</button>
+      </div>
+      <div class="bar"><div id="tr-bar"></div></div>
+      <div class="stats">
+        <div><span>Adım</span><b id="st-step">0</b></div>
+        <div><span>Kayıp (loss)</span><b id="st-loss">–</b></div>
+        <div><span>Durum</span><b id="st-qual">–</b></div>
+        <div><span>Hız</span><b id="st-speed">–</b></div>
+        <div><span>Geçen</span><b id="st-elapsed">0:00</b></div>
+        <div><span>Kalan</span><b id="st-eta">–</b></div>
+      </div>
+      <canvas id="loss-chart" height="180"></canvas>
+      <div class="sample-box">
+        <div class="muted small">Modelin şu anki hali (örnek üretim, eğitim ilerledikçe iyileşir):</div>
+        <div id="tr-sample" class="sample">Henüz örnek yok...</div>
+      </div>
+      <div id="tr-done" class="hidden done-box">
+        <p id="tr-done-msg">✅ Model kaydedildi!</p>
+        <div class="row">
+          <button class="btn primary" id="btn-done-chat">💬 Sohbet Et</button>
+          <button class="btn" id="btn-done-models">📦 Modellerim</button>
+          <button class="btn" id="btn-done-new">➕ Yeni Model</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= İÇE / DIŞA AKTAR ================= -->
+  <section id="scr-models" class="screen">
+    <div class="row between">
+      <h2>Modellerim</h2>
+      <div class="row">
+        <button class="btn primary" id="btn-import">⬆ Model İçe Aktar (.yzm)</button>
+        <input type="file" id="in-import" accept=".yzm" multiple hidden>
+      </div>
+    </div>
+    <p class="muted" id="storage-note">Modeller bu tarayıcının yerel deposunda saklanır. Yedeklemek veya başka bilgisayara taşımak için "Dışa Aktar" ile .yzm dosyası oluştur.</p>
+    <div id="model-list" class="model-list"></div>
+  </section>
+
+  <!-- ================= SOHBET ================= -->
+  <section id="scr-chat" class="screen">
+    <div class="chat-wrap">
+      <div class="chat-tools">
+        <label class="field inline">Model <select id="chat-model"></select></label>
+        <label class="field inline">Cevap modu
+          <select id="chat-mode">
+            <option value="hybrid" selected>Akıllı (önerilen)</option>
+            <option value="gen">Sadece model üretsin</option>
+            <option value="search">Sadece verimde ara</option>
+          </select>
+        </label>
+        <label class="field inline" title="Düşük değer daha tutarlı ve kesin, yüksek değer daha yaratıcı ama hatalı cevap verir.">Yaratıcılık <input type="range" id="chat-temp" min="0" max="1.4" step="0.05" value="0.35"><span id="chat-temp-v">0.35</span></label>
+        <label class="field inline">Uzunluk <select id="chat-len"><option value="80">Kısa</option><option value="180" selected>Orta</option><option value="350">Uzun</option></select></label>
+        <button class="btn" id="chat-clear" title="Sohbeti temizle">🧹</button>
+      </div>
+      <div id="chat-log" class="chat-log"></div>
+      <div class="chat-input">
+        <textarea id="chat-text" rows="1" placeholder="Mesajını yaz... (Enter: gönder, Shift+Enter: yeni satır)"></textarea>
+        <button class="btn primary" id="chat-send">Gönder</button>
+        <button class="btn danger hidden" id="chat-stop">■</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-continue">
+  <form method="dialog">
+    <h3>Eğitime devam et</h3>
+    <p class="muted" id="dlg-cont-name"></p>
+    <label class="field">Ek eğitim süresi
+      <select id="dlg-cont-min">
+        <option value="10">10 dakika</option><option value="30" selected>30 dakika</option>
+        <option value="60">1 saat</option><option value="120">2 saat</option><option value="240">4 saat</option>
+        <option value="480">8 saat</option><option value="0">Ben durdurana kadar</option>
+      </select>
+    </label>
+    <div class="row end">
+      <button class="btn" value="cancel">Vazgeç</button>
+      <button class="btn primary" value="ok">Başlat</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+
+<script id="engine-src">'use strict';
+/* =====================================================================
+   YEREL YZ - MOTOR
+   Sıfırdan yazılmış: BPE tokenizer + GPT (Transformer) eğitimi ve çıkarımı.
+   Hiçbir hazır model veya kütüphane kullanılmaz. Bu dosya hem ana sayfada
+   hem de Web Worker içinde (paralel eğitim için) çalışır.
+   ===================================================================== */
+
+// ---------- Özel tokenlar ----------
+const TOK_SON = 256;   // metin / cevap sonu
+const TOK_KUL = 257;   // kullanıcı (soru) başlangıcı
+const TOK_ASI = 258;   // asistan (cevap) başlangıcı
+const TOK_BEL = 259;   // belge (bağlam) başlangıcı
+const TOK_BASE = 260;  // BPE birleşimleri buradan başlar
+
+// ---------- Rastgele sayı üreteci (tekrarlanabilir) ----------
+function makeRng(seed) {
+  let a = (seed >>> 0) || 1;
+  const rnd = function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  let spare = null;
+  rnd.normal = function () {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0, v = 0;
+    while (u === 0) u = rnd();
+    v = rnd();
+    const r = Math.sqrt(-2 * Math.log(u));
+    spare = r * Math.sin(2 * Math.PI * v);
+    return r * Math.cos(2 * Math.PI * v);
+  };
+  return rnd;
+}
+
+/* =====================================================================
+   TOKENIZER (byte seviyesinde BPE)
+   ===================================================================== */
+const PRETOK = /\s?\p{L}+|\s?\p{N}{1,3}|\s?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+/gu;
+const _te = new TextEncoder();
+
+function trainBPE(texts, vocabSize, onProgress) {
+  const counts = new Map();
+  for (const text of texts) {
+    PRETOK.lastIndex = 0;
+    for (const m of text.matchAll(PRETOK)) {
+      const w = m[0];
+      counts.set(w, (counts.get(w) || 0) + 1);
+    }
+  }
+  let entries = Array.from(counts.entries());
+  if (entries.length > 250000) { entries.sort((a, b) => b[1] - a[1]); entries.length = 250000; }
+  const words = entries.map(([w]) => Array.from(_te.encode(w)));
+  const freq = entries.map(([, c]) => c);
+  entries = null;
+
+  const pairCount = new Map();
+  const pairWords = new Map();
+  const addPairs = (i, sign) => {
+    const w = words[i], f = freq[i] * sign;
+    for (let j = 0; j < w.length - 1; j++) {
+      const k = w[j] * 65536 + w[j + 1];
+      const c = (pairCount.get(k) || 0) + f;
+      if (c <= 0) pairCount.delete(k); else pairCount.set(k, c);
+      if (sign > 0) {
+        let s = pairWords.get(k);
+        if (!s) { s = new Set(); pairWords.set(k, s); }
+        s.add(i);
+      }
+    }
+  };
+  for (let i = 0; i < words.length; i++) addPairs(i, 1);
+
+  const merges = [];
+  const nMerges = Math.max(0, vocabSize - TOK_BASE);
+  let lastReport = 0;
+  for (let m = 0; m < nMerges; m++) {
+    let best = -1, bestC = 1;
+    for (const [k, c] of pairCount) if (c > bestC) { bestC = c; best = k; }
+    if (best < 0) break;
+    const a = Math.floor(best / 65536), b = best % 65536, nid = TOK_BASE + m;
+    merges.push(a, b);
+    const ws = pairWords.get(best);
+    pairWords.delete(best);
+    if (ws) for (const i of ws) {
+      const w = words[i];
+      let has = false;
+      for (let j = 0; j < w.length - 1; j++) if (w[j] === a && w[j + 1] === b) { has = true; break; }
+      if (!has) continue;
+      addPairs(i, -1);
+      const nw = [];
+      for (let j = 0; j < w.length; j++) {
+        if (j < w.length - 1 && w[j] === a && w[j + 1] === b) { nw.push(nid); j++; }
+        else nw.push(w[j]);
+      }
+      words[i] = nw;
+      addPairs(i, 1);
+    }
+    pairCount.delete(best);
+    if (onProgress && m - lastReport >= 50) { lastReport = m; onProgress(m / nMerges); }
+  }
+  return merges; // düz dizi: [a0,b0,a1,b1,...]
+}
+
+class Tokenizer {
+  constructor(merges) {
+    this.merges = merges;
+    this.nMerges = merges.length / 2;
+    this.vocabSize = TOK_BASE + this.nMerges;
+    this.rank = new Map();
+    for (let i = 0; i < this.nMerges; i++) this.rank.set(merges[2 * i] * 65536 + merges[2 * i + 1], i);
+    // her token id'si için byte dizisi
+    this.bytes = new Array(this.vocabSize);
+    for (let i = 0; i < 256; i++) this.bytes[i] = [i];
+    this.bytes[TOK_SON] = []; this.bytes[TOK_KUL] = []; this.bytes[TOK_ASI] = []; this.bytes[TOK_BEL] = [];
+    for (let i = 0; i < this.nMerges; i++) {
+      this.bytes[TOK_BASE + i] = this.bytes[merges[2 * i]].concat(this.bytes[merges[2 * i + 1]]);
+    }
+    this.cache = new Map();
+    this.dec = new TextDecoder('utf-8', { fatal: false });
+  }
+  encodeWord(w) {
+    let ids = this.cache.get(w);
+    if (ids) return ids;
+    ids = Array.from(_te.encode(w));
+    while (ids.length > 1) {
+      let bestR = Infinity, bestJ = -1;
+      for (let j = 0; j < ids.length - 1; j++) {
+        const r = this.rank.get(ids[j] * 65536 + ids[j + 1]);
+        if (r !== undefined && r < bestR) { bestR = r; bestJ = j; }
+      }
+      if (bestJ < 0) break;
+      const a = this.merges[2 * bestR], b = this.merges[2 * bestR + 1], nid = TOK_BASE + bestR;
+      const nw = [];
+      for (let j = 0; j < ids.length; j++) {
+        if (j < ids.length - 1 && ids[j] === a && ids[j + 1] === b) { nw.push(nid); j++; }
+        else nw.push(ids[j]);
+      }
+      ids = nw;
+    }
+    if (this.cache.size > 200000) this.cache.clear();
+    this.cache.set(w, ids);
+    return ids;
+  }
+  encode(text) {
+    const out = [];
+    PRETOK.lastIndex = 0;
+    for (const m of text.matchAll(PRETOK)) {
+      const ids = this.encodeWord(m[0]);
+      for (let i = 0; i < ids.length; i++) out.push(ids[i]);
+    }
+    return out;
+  }
+  decode(ids) {
+    const bytes = [];
+    for (const id of ids) {
+      const b = this.bytes[id];
+      if (b) for (let i = 0; i < b.length; i++) bytes.push(b[i]);
+    }
+    return this.dec.decode(new Uint8Array(bytes));
+  }
+}
+
+/* =====================================================================
+   GPT MODELİ - parametre düzeni (llm.c ile aynı mantık)
+   ===================================================================== */
+function paramShapes(cfg) {
+  const { V, T, C, L } = cfg;
+  return [
+    ['wte', V * C], ['wpe', T * C],
+    ['ln1w', L * C], ['ln1b', L * C],
+    ['qkvw', L * 3 * C * C], ['qkvb', L * 3 * C],
+    ['attprojw', L * C * C], ['attprojb', L * C],
+    ['ln2w', L * C], ['ln2b', L * C],
+    ['fcw', L * 4 * C * C], ['fcb', L * 4 * C],
+    ['fcprojw', L * C * 4 * C], ['fcprojb', L * C],
+    ['lnfw', C], ['lnfb', C],
+  ];
+}
+function countParams(cfg) { return paramShapes(cfg).reduce((s, x) => s + x[1], 0); }
+
+function makeViews(buf, cfg) {
+  const { C, L } = cfg;
+  const v = {}; let off = 0;
+  for (const [name, n] of paramShapes(cfg)) { v[name] = buf.subarray(off, off + n); off += n; }
+  v.layers = [];
+  for (let l = 0; l < L; l++) {
+    v.layers.push({
+      ln1w: v.ln1w.subarray(l * C, (l + 1) * C), ln1b: v.ln1b.subarray(l * C, (l + 1) * C),
+      qkvw: v.qkvw.subarray(l * 3 * C * C, (l + 1) * 3 * C * C), qkvb: v.qkvb.subarray(l * 3 * C, (l + 1) * 3 * C),
+      attprojw: v.attprojw.subarray(l * C * C, (l + 1) * C * C), attprojb: v.attprojb.subarray(l * C, (l + 1) * C),
+      ln2w: v.ln2w.subarray(l * C, (l + 1) * C), ln2b: v.ln2b.subarray(l * C, (l + 1) * C),
+      fcw: v.fcw.subarray(l * 4 * C * C, (l + 1) * 4 * C * C), fcb: v.fcb.subarray(l * 4 * C, (l + 1) * 4 * C),
+      fcprojw: v.fcprojw.subarray(l * 4 * C * C, (l + 1) * 4 * C * C), fcprojb: v.fcprojb.subarray(l * C, (l + 1) * C),
+    });
+  }
+  return v;
+}
+
+// Ağırlık bozunumu (weight decay) uygulanacak aralıklar: yalnızca matrisler
+function decayRanges(cfg) {
+  const out = []; let off = 0;
+  const decay = new Set(['wte', 'wpe', 'qkvw', 'attprojw', 'fcw', 'fcprojw']);
+  for (const [name, n] of paramShapes(cfg)) { out.push([off, off + n, decay.has(name) ? 1 : 0]); off += n; }
+  return out;
+}
+
+function initParams(cfg, seed) {
+  const p = new Float32Array(countParams(cfg));
+  const v = makeViews(p, cfg);
+  const rng = makeRng(seed || 1234);
+  const fill = (a, std) => { for (let i = 0; i < a.length; i++) a[i] = rng.normal() * std; };
+  const projStd = 0.02 / Math.sqrt(2 * cfg.L);
+  fill(v.wte, 0.02); fill(v.wpe, 0.01);
+  fill(v.qkvw, 0.02); fill(v.fcw, 0.02);
+  fill(v.attprojw, projStd); fill(v.fcprojw, projStd);
+  v.ln1w.fill(1); v.ln2w.fill(1); v.lnfw.fill(1);
+  return p;
+}
+
+function adamw(params, grads, m, v, lr, step, ranges, wd) {
+  const b1 = 0.9, b2 = 0.95, eps = 1e-8;
+  const bc1 = 1 - Math.pow(b1, step), bc2 = 1 - Math.pow(b2, step);
+  for (const [s, e, dec] of ranges) {
+    const w = dec ? wd : 0;
+    for (let i = s; i < e; i++) {
+      const g = grads[i];
+      const mi = m[i] = b1 * m[i] + (1 - b1) * g;
+      const vi = v[i] = b2 * v[i] + (1 - b2) * g * g;
+      params[i] -= lr * ((mi / bc1) / (Math.sqrt(vi / bc2) + eps) + w * params[i]);
+    }
+  }
+}
+
+/* ---------------- Katman işlemleri (ileri / geri) ---------------- */
+
+// out[bt,oc] = bias[oc] + sum_c inp[bt,c] * w[oc,c]   (4x4 blok)
+function matmulFwd(out, inp, w, bias, BT, C, OC) {
+  let bt = 0;
+  for (; bt + 4 <= BT; bt += 4) {
+    const i0 = bt * C, i1 = i0 + C, i2 = i1 + C, i3 = i2 + C;
+    const o0 = bt * OC, o1 = o0 + OC, o2 = o1 + OC, o3 = o2 + OC;
+    let oc = 0;
+    for (; oc + 4 <= OC; oc += 4) {
+      const w0 = oc * C, w1 = w0 + C, w2 = w1 + C, w3 = w2 + C;
+      let s00 = 0, s01 = 0, s02 = 0, s03 = 0, s10 = 0, s11 = 0, s12 = 0, s13 = 0;
+      let s20 = 0, s21 = 0, s22 = 0, s23 = 0, s30 = 0, s31 = 0, s32 = 0, s33 = 0;
+      for (let c = 0; c < C; c++) {
+        const a0 = inp[i0 + c], a1 = inp[i1 + c], a2 = inp[i2 + c], a3 = inp[i3 + c];
+        const x0 = w[w0 + c], x1 = w[w1 + c], x2 = w[w2 + c], x3 = w[w3 + c];
+        s00 += a0 * x0; s01 += a0 * x1; s02 += a0 * x2; s03 += a0 * x3;
+        s10 += a1 * x0; s11 += a1 * x1; s12 += a1 * x2; s13 += a1 * x3;
+        s20 += a2 * x0; s21 += a2 * x1; s22 += a2 * x2; s23 += a2 * x3;
+        s30 += a3 * x0; s31 += a3 * x1; s32 += a3 * x2; s33 += a3 * x3;
+      }
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+      if (bias) { b0 = bias[oc]; b1 = bias[oc + 1]; b2 = bias[oc + 2]; b3 = bias[oc + 3]; }
+      out[o0 + oc] = s00 + b0; out[o0 + oc + 1] = s01 + b1; out[o0 + oc + 2] = s02 + b2; out[o0 + oc + 3] = s03 + b3;
+      out[o1 + oc] = s10 + b0; out[o1 + oc + 1] = s11 + b1; out[o1 + oc + 2] = s12 + b2; out[o1 + oc + 3] = s13 + b3;
+      out[o2 + oc] = s20 + b0; out[o2 + oc + 1] = s21 + b1; out[o2 + oc + 2] = s22 + b2; out[o2 + oc + 3] = s23 + b3;
+      out[o3 + oc] = s30 + b0; out[o3 + oc + 1] = s31 + b1; out[o3 + oc + 2] = s32 + b2; out[o3 + oc + 3] = s33 + b3;
+    }
+    for (; oc < OC; oc++) {
+      const w0 = oc * C;
+      let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+      for (let c = 0; c < C; c++) {
+        const x = w[w0 + c];
+        s0 += inp[i0 + c] * x; s1 += inp[i1 + c] * x; s2 += inp[i2 + c] * x; s3 += inp[i3 + c] * x;
+      }
+      const b = bias ? bias[oc] : 0;
+      out[o0 + oc] = s0 + b; out[o1 + oc] = s1 + b; out[o2 + oc] = s2 + b; out[o3 + oc] = s3 + b;
+    }
+  }
+  for (; bt < BT; bt++) {
+    const i0 = bt * C, o0 = bt * OC;
+    for (let oc = 0; oc < OC; oc++) {
+      const w0 = oc * C;
+      let s = bias ? bias[oc] : 0;
+      for (let c = 0; c < C; c++) s += inp[i0 + c] * w[w0 + c];
+      out[o0 + oc] = s;
+    }
+  }
+}
+
+function matmulBwd(dinp, dw, db, dout, inp, w, BT, C, OC) {
+  // dinp[bt,c] += sum_oc dout[bt,oc] * w[oc,c]
+  for (let bt = 0; bt < BT; bt++) {
+    const di = bt * C, dob = bt * OC;
+    let oc = 0;
+    for (; oc + 4 <= OC; oc += 4) {
+      const d0 = dout[dob + oc], d1 = dout[dob + oc + 1], d2 = dout[dob + oc + 2], d3 = dout[dob + oc + 3];
+      const w0 = oc * C, w1 = w0 + C, w2 = w1 + C, w3 = w2 + C;
+      for (let c = 0; c < C; c++) dinp[di + c] += d0 * w[w0 + c] + d1 * w[w1 + c] + d2 * w[w2 + c] + d3 * w[w3 + c];
+    }
+    for (; oc < OC; oc++) {
+      const d = dout[dob + oc], w0 = oc * C;
+      for (let c = 0; c < C; c++) dinp[di + c] += d * w[w0 + c];
+    }
+  }
+  // dw[oc,c] += sum_bt dout[bt,oc] * inp[bt,c] ; db[oc] += sum_bt dout[bt,oc]
+  for (let oc = 0; oc < OC; oc++) {
+    const wo = oc * C;
+    let bsum = 0, bt = 0;
+    for (; bt + 4 <= BT; bt += 4) {
+      const d0 = dout[bt * OC + oc], d1 = dout[(bt + 1) * OC + oc], d2 = dout[(bt + 2) * OC + oc], d3 = dout[(bt + 3) * OC + oc];
+      bsum += d0 + d1 + d2 + d3;
+      const i0 = bt * C, i1 = i0 + C, i2 = i1 + C, i3 = i2 + C;
+      for (let c = 0; c < C; c++) dw[wo + c] += d0 * inp[i0 + c] + d1 * inp[i1 + c] + d2 * inp[i2 + c] + d3 * inp[i3 + c];
+    }
+    for (; bt < BT; bt++) {
+      const d = dout[bt * OC + oc], i0 = bt * C;
+      bsum += d;
+      for (let c = 0; c < C; c++) dw[wo + c] += d * inp[i0 + c];
+    }
+    if (db) db[oc] += bsum;
+  }
+}
+
+function lnFwd(out, mean, rstd, inp, w, b, N, C) {
+  for (let n = 0; n < N; n++) {
+    const o = n * C;
+    let m = 0;
+    for (let i = 0; i < C; i++) m += inp[o + i];
+    m /= C;
+    let v = 0;
+    for (let i = 0; i < C; i++) { const d = inp[o + i] - m; v += d * d; }
+    v /= C;
+    const s = 1 / Math.sqrt(v + 1e-5);
+    for (let i = 0; i < C; i++) out[o + i] = (inp[o + i] - m) * s * w[i] + b[i];
+    mean[n] = m; rstd[n] = s;
+  }
+}
+
+function lnBwd(dinp, dw, db, dout, inp, w, mean, rstd, N, C) {
+  for (let n = 0; n < N; n++) {
+    const o = n * C, m = mean[n], s = rstd[n];
+    let dmean = 0, dnm = 0;
+    for (let i = 0; i < C; i++) {
+      const norm = (inp[o + i] - m) * s;
+      const dn = w[i] * dout[o + i];
+      dmean += dn; dnm += dn * norm;
+    }
+    dmean /= C; dnm /= C;
+    for (let i = 0; i < C; i++) {
+      const norm = (inp[o + i] - m) * s;
+      const dn = w[i] * dout[o + i];
+      db[i] += dout[o + i];
+      dw[i] += norm * dout[o + i];
+      dinp[o + i] += (dn - dmean - norm * dnm) * s;
+    }
+  }
+}
+
+function attFwd(out, att, qkv, B, T, C, NH) {
+  const C3 = 3 * C, hs = C / NH, scale = 1 / Math.sqrt(hs);
+  for (let b = 0; b < B; b++) for (let t = 0; t < T; t++) for (let h = 0; h < NH; h++) {
+    const qo = b * T * C3 + t * C3 + h * hs;
+    const ao = ((b * NH + h) * T + t) * T;
+    let max = -Infinity;
+    for (let t2 = 0; t2 <= t; t2++) {
+      const ko = b * T * C3 + t2 * C3 + h * hs + C;
+      let d = 0;
+      for (let i = 0; i < hs; i++) d += qkv[qo + i] * qkv[ko + i];
+      d *= scale;
+      att[ao + t2] = d;
+      if (d > max) max = d;
+    }
+    let sum = 0;
+    for (let t2 = 0; t2 <= t; t2++) { const e = Math.exp(att[ao + t2] - max); att[ao + t2] = e; sum += e; }
+    const inv = 1 / sum;
+    for (let t2 = 0; t2 <= t; t2++) att[ao + t2] *= inv;
+    const oo = b * T * C + t * C + h * hs;
+    for (let i = 0; i < hs; i++) out[oo + i] = 0;
+    for (let t2 = 0; t2 <= t; t2++) {
+      const vo = b * T * C3 + t2 * C3 + h * hs + 2 * C, a = att[ao + t2];
+      for (let i = 0; i < hs; i++) out[oo + i] += a * qkv[vo + i];
+    }
+  }
+}
+
+function attBwd(dqkv, dout, qkv, att, B, T, C, NH, datt) {
+  const C3 = 3 * C, hs = C / NH, scale = 1 / Math.sqrt(hs);
+  for (let b = 0; b < B; b++) for (let t = 0; t < T; t++) for (let h = 0; h < NH; h++) {
+    const qo = b * T * C3 + t * C3 + h * hs;
+    const ao = ((b * NH + h) * T + t) * T;
+    const doo = b * T * C + t * C + h * hs;
+    // değer (value) toplamının geri yayılımı
+    for (let t2 = 0; t2 <= t; t2++) {
+      const vo = b * T * C3 + t2 * C3 + h * hs + 2 * C, a = att[ao + t2];
+      let s = 0;
+      for (let i = 0; i < hs; i++) { const g = dout[doo + i]; s += qkv[vo + i] * g; dqkv[vo + i] += a * g; }
+      datt[t2] = s;
+    }
+    // softmax geri: dpre = a * (datt - sum(a*datt))
+    let dot = 0;
+    for (let t2 = 0; t2 <= t; t2++) dot += att[ao + t2] * datt[t2];
+    for (let t2 = 0; t2 <= t; t2++) {
+      const dp = att[ao + t2] * (datt[t2] - dot) * scale;
+      if (dp === 0) continue;
+      const ko = b * T * C3 + t2 * C3 + h * hs + C;
+      for (let i = 0; i < hs; i++) {
+        dqkv[qo + i] += qkv[ko + i] * dp;
+        dqkv[ko + i] += qkv[qo + i] * dp;
+      }
+    }
+  }
+}
+
+const GELU_S = Math.sqrt(2 / Math.PI);
+function geluFwd(out, inp, N) {
+  for (let i = 0; i < N; i++) {
+    const x = inp[i];
+    out[i] = 0.5 * x * (1 + Math.tanh(GELU_S * (x + 0.044715 * x * x * x)));
+  }
+}
+function geluBwd(dinp, inp, dout, N) {
+  for (let i = 0; i < N; i++) {
+    const x = inp[i];
+    const th = Math.tanh(GELU_S * (x + 0.044715 * x * x * x));
+    const sech2 = 1 - th * th;
+    const g = 0.5 * (1 + th) + x * 0.5 * sech2 * GELU_S * (1 + 3 * 0.044715 * x * x);
+    dinp[i] += g * dout[i];
+  }
+}
+
+/* ---------------- Eğitim için GPT ---------------- */
+class GPTTrainer {
+  constructor(cfg, B) {
+    this.cfg = cfg; this.B = B;
+    const { V, T, C, L, NH } = cfg;
+    const BT = B * T;
+    this.n = countParams(cfg);
+    this.params = new Float32Array(this.n);
+    this.grads = new Float32Array(this.n);
+    this.P = makeViews(this.params, cfg);
+    this.G = makeViews(this.grads, cfg);
+    const F = (n) => new Float32Array(n);
+    const per = (n) => { const a = []; for (let l = 0; l < L; l++) a.push(F(n)); return a; };
+    this.inputs = new Int32Array(BT); this.targets = new Int32Array(BT);
+    this.encoded = F(BT * C);
+    this.ln1 = per(BT * C); this.ln1m = per(BT); this.ln1r = per(BT);
+    this.qkv = per(BT * 3 * C); this.atty = per(BT * C); this.att = per(B * NH * T * T);
+    this.res2 = per(BT * C);
+    this.ln2 = per(BT * C); this.ln2m = per(BT); this.ln2r = per(BT);
+    this.fch = per(BT * 4 * C); this.fchg = per(BT * 4 * C);
+    this.res3 = per(BT * C);
+    this.tmp = F(BT * C);
+    this.lnf = F(BT * C); this.lnfm = F(BT); this.lnfr = F(BT);
+    this.probs = F(BT * V);
+    // geri yayılım geçici tamponları (katmanlar arasında yeniden kullanılır)
+    this.dX = F(BT * C); this.dtmp = F(BT * C); this.datty = F(BT * C);
+    this.dqkv = F(BT * 3 * C); this.dfch = F(BT * 4 * C); this.dfchg = F(BT * 4 * C);
+    this.dlnf = F(BT * C); this.dattRow = F(T);
+  }
+
+  forward() {
+    const { V, T, C, L, NH } = this.cfg, B = this.B, BT = B * T, P = this.P;
+    const enc = this.encoded, inp = this.inputs;
+    for (let b = 0; b < B; b++) for (let t = 0; t < T; t++) {
+      const bt = b * T + t, ix = inp[bt], o = bt * C, wo = ix * C, po = t * C;
+      for (let i = 0; i < C; i++) enc[o + i] = P.wte[wo + i] + P.wpe[po + i];
+    }
+    let resid = enc;
+    for (let l = 0; l < L; l++) {
+      const lw = P.layers[l];
+      lnFwd(this.ln1[l], this.ln1m[l], this.ln1r[l], resid, lw.ln1w, lw.ln1b, BT, C);
+      matmulFwd(this.qkv[l], this.ln1[l], lw.qkvw, lw.qkvb, BT, C, 3 * C);
+      attFwd(this.atty[l], this.att[l], this.qkv[l], B, T, C, NH);
+      matmulFwd(this.tmp, this.atty[l], lw.attprojw, lw.attprojb, BT, C, C);
+      const r2 = this.res2[l];
+      for (let i = 0; i < BT * C; i++) r2[i] = resid[i] + this.tmp[i];
+      lnFwd(this.ln2[l], this.ln2m[l], this.ln2r[l], r2, lw.ln2w, lw.ln2b, BT, C);
+      matmulFwd(this.fch[l], this.ln2[l], lw.fcw, lw.fcb, BT, C, 4 * C);
+      geluFwd(this.fchg[l], this.fch[l], BT * 4 * C);
+      matmulFwd(this.tmp, this.fchg[l], lw.fcprojw, lw.fcprojb, BT, 4 * C, C);
+      const r3 = this.res3[l];
+      for (let i = 0; i < BT * C; i++) r3[i] = r2[i] + this.tmp[i];
+      resid = r3;
+    }
+    lnFwd(this.lnf, this.lnfm, this.lnfr, resid, P.lnfw, P.lnfb, BT, C);
+    const probs = this.probs;
+    matmulFwd(probs, this.lnf, P.wte, null, BT, C, V);
+    let loss = 0;
+    for (let bt = 0; bt < BT; bt++) {
+      const o = bt * V;
+      let max = -Infinity;
+      for (let i = 0; i < V; i++) if (probs[o + i] > max) max = probs[o + i];
+      let sum = 0;
+      for (let i = 0; i < V; i++) { const e = Math.exp(probs[o + i] - max); probs[o + i] = e; sum += e; }
+      const inv = 1 / sum;
+      for (let i = 0; i < V; i++) probs[o + i] *= inv;
+      loss -= Math.log(probs[o + this.targets[bt]] + 1e-12);
+    }
+    return loss / BT;
+  }
+
+  backward() {
+    const { V, T, C, L, NH } = this.cfg, B = this.B, BT = B * T, P = this.P, G = this.G;
+    this.grads.fill(0);
+    const dlog = this.probs; // olasılıklar yerinde gradyana çevrilir
+    const inv = 1 / BT;
+    for (let bt = 0; bt < BT; bt++) {
+      const o = bt * V;
+      for (let i = 0; i < V; i++) dlog[o + i] *= inv;
+      dlog[o + this.targets[bt]] -= inv;
+    }
+    this.dlnf.fill(0);
+    matmulBwd(this.dlnf, G.wte, null, dlog, this.lnf, P.wte, BT, C, V);
+    const dX = this.dX;
+    dX.fill(0);
+    lnBwd(dX, G.lnfw, G.lnfb, this.dlnf, this.res3[L - 1], P.lnfw, this.lnfm, this.lnfr, BT, C);
+    for (let l = L - 1; l >= 0; l--) {
+      const lw = P.layers[l], gl = G.layers[l];
+      const resid = l === 0 ? this.encoded : this.res3[l - 1];
+      this.dfchg.fill(0);
+      matmulBwd(this.dfchg, gl.fcprojw, gl.fcprojb, dX, this.fchg[l], lw.fcprojw, BT, 4 * C, C);
+      this.dfch.fill(0);
+      geluBwd(this.dfch, this.fch[l], this.dfchg, BT * 4 * C);
+      this.dtmp.fill(0);
+      matmulBwd(this.dtmp, gl.fcw, gl.fcb, this.dfch, this.ln2[l], lw.fcw, BT, C, 4 * C);
+      lnBwd(dX, gl.ln2w, gl.ln2b, this.dtmp, this.res2[l], lw.ln2w, this.ln2m[l], this.ln2r[l], BT, C);
+      this.datty.fill(0);
+      matmulBwd(this.datty, gl.attprojw, gl.attprojb, dX, this.atty[l], lw.attprojw, BT, C, C);
+      this.dqkv.fill(0);
+      attBwd(this.dqkv, this.datty, this.qkv[l], this.att[l], B, T, C, NH, this.dattRow);
+      this.dtmp.fill(0);
+      matmulBwd(this.dtmp, gl.qkvw, gl.qkvb, this.dqkv, this.ln1[l], lw.qkvw, BT, C, 3 * C);
+      lnBwd(dX, gl.ln1w, gl.ln1b, this.dtmp, resid, lw.ln1w, this.ln1m[l], this.ln1r[l], BT, C);
+    }
+    for (let b = 0; b < B; b++) for (let t = 0; t < T; t++) {
+      const bt = b * T + t, ix = this.inputs[bt], o = bt * C, wo = ix * C, po = t * C;
+      for (let i = 0; i < C; i++) { const g = dX[o + i]; G.wte[wo + i] += g; G.wpe[po + i] += g; }
+    }
+  }
+}
+
+/* ---------------- Çıkarım (sohbet) için GPT - KV önbellekli ---------------- */
+class GPTInfer {
+  constructor(cfg, params) {
+    this.cfg = cfg;
+    this.P = makeViews(params, cfg);
+    const { V, T, C, L } = cfg;
+    this.kc = new Float32Array(L * T * C); this.vc = new Float32Array(L * T * C);
+    this.x = new Float32Array(C); this.xn = new Float32Array(C); this.qkv = new Float32Array(3 * C);
+    this.y = new Float32Array(C); this.tmp = new Float32Array(C); this.h = new Float32Array(4 * C);
+    this.att = new Float32Array(T); this.logits = new Float32Array(V);
+    this.mean = new Float32Array(1); this.rstd = new Float32Array(1);
+    this.pos = 0;
+  }
+  static matvec(out, w, b, x, C, OC) {
+    for (let o = 0; o < OC; o++) {
+      const wo = o * C;
+      let s0 = 0, s1 = 0, c = 0;
+      for (; c + 1 < C; c += 2) { s0 += w[wo + c] * x[c]; s1 += w[wo + c + 1] * x[c + 1]; }
+      for (; c < C; c++) s0 += w[wo + c] * x[c];
+      out[o] = s0 + s1 + (b ? b[o] : 0);
+    }
+  }
+  step(tok) {
+    const { T, C, L, NH, V } = this.cfg, P = this.P;
+    const pos = this.pos, hs = C / NH, scale = 1 / Math.sqrt(hs);
+    const x = this.x, xn = this.xn, qkv = this.qkv, y = this.y, tmp = this.tmp, h = this.h, att = this.att;
+    for (let i = 0; i < C; i++) x[i] = P.wte[tok * C + i] + P.wpe[pos * C + i];
+    for (let l = 0; l < L; l++) {
+      const lw = P.layers[l];
+      lnFwd(xn, this.mean, this.rstd, x, lw.ln1w, lw.ln1b, 1, C);
+      GPTInfer.matvec(qkv, lw.qkvw, lw.qkvb, xn, C, 3 * C);
+      const base = l * T * C;
+      this.kc.set(qkv.subarray(C, 2 * C), base + pos * C);
+      this.vc.set(qkv.subarray(2 * C, 3 * C), base + pos * C);
+      for (let hd = 0; hd < NH; hd++) {
+        const qo = hd * hs;
+        let max = -Infinity;
+        for (let t2 = 0; t2 <= pos; t2++) {
+          const ko = base + t2 * C + qo;
+          let d = 0;
+          for (let i = 0; i < hs; i++) d += qkv[qo + i] * this.kc[ko + i];
+          d *= scale; att[t2] = d; if (d > max) max = d;
+        }
+        let sum = 0;
+        for (let t2 = 0; t2 <= pos; t2++) { const e = Math.exp(att[t2] - max); att[t2] = e; sum += e; }
+        for (let i = 0; i < hs; i++) y[qo + i] = 0;
+        for (let t2 = 0; t2 <= pos; t2++) {
+          const a = att[t2] / sum, vo = base + t2 * C + qo;
+          for (let i = 0; i < hs; i++) y[qo + i] += a * this.vc[vo + i];
+        }
+      }
+      GPTInfer.matvec(tmp, lw.attprojw, lw.attprojb, y, C, C);
+      for (let i = 0; i < C; i++) x[i] += tmp[i];
+      lnFwd(xn, this.mean, this.rstd, x, lw.ln2w, lw.ln2b, 1, C);
+      GPTInfer.matvec(h, lw.fcw, lw.fcb, xn, C, 4 * C);
+      geluFwd(h, h, 4 * C);
+      GPTInfer.matvec(tmp, lw.fcprojw, lw.fcprojb, h, 4 * C, C);
+      for (let i = 0; i < C; i++) x[i] += tmp[i];
+    }
+    lnFwd(xn, this.mean, this.rstd, x, P.lnfw, P.lnfb, 1, C);
+    GPTInfer.matvec(this.logits, P.wte, null, xn, C, V);
+    this.pos++;
+    return this.logits;
+  }
+}
+
+function sampleLogits(logits, opts, rng, recent) {
+  const V = logits.length;
+  const l = Float32Array.from(logits);
+  const pen = opts.repPenalty || 1;
+  if (pen !== 1 && recent) for (const id of recent) l[id] = l[id] > 0 ? l[id] / pen : l[id] * pen;
+  if (opts.ban) for (const id of opts.ban) l[id] = -Infinity;
+  const temp = opts.temperature;
+  if (!temp || temp <= 0.01) {
+    let best = 0;
+    for (let i = 1; i < V; i++) if (l[i] > l[best]) best = i;
+    return best;
+  }
+  const k = Math.min(opts.topK || 40, V);
+  const idx = new Int32Array(V);
+  for (let i = 0; i < V; i++) idx[i] = i;
+  const top = Array.from(idx).sort((a, b) => l[b] - l[a]).slice(0, k);
+  const max = l[top[0]];
+  let probs = top.map((i) => Math.exp((l[i] - max) / temp));
+  let sum = probs.reduce((a, b) => a + b, 0);
+  probs = probs.map((p) => p / sum);
+  const topP = opts.topP || 0.92;
+  let cum = 0, cut = probs.length;
+  for (let i = 0; i < probs.length; i++) { cum += probs[i]; if (cum >= topP) { cut = i + 1; break; } }
+  sum = 0; for (let i = 0; i < cut; i++) sum += probs[i];
+  let r = rng() * sum;
+  for (let i = 0; i < cut; i++) { r -= probs[i]; if (r <= 0) return top[i]; }
+  return top[cut - 1];
+}
+
+/* =====================================================================
+   WORKER MESAJ İŞLEYİCİ
+   ===================================================================== */
+const _isWorker = typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope;
+
+if (_isWorker) {
+  let trainer = null, data = null, tok = null, rng = makeRng(Date.now() & 0xffffffff);
+  let infer = null, inferCfg = null, inferTok = null;
+  const aborted = new Set();
+
+  const reply = (rid, payload, transfer) => self.postMessage(Object.assign({ rid }, payload), transfer || []);
+  const yieldNow = () => new Promise((r) => setTimeout(r, 0));
+
+  function tile(stream, starts, minLen) {
+    if (!stream || stream.length === 0) return { s: null, st: null };
+    if (stream.length >= minLen) return { s: stream, st: starts };
+    const reps = Math.ceil(minLen / stream.length) + 1;
+    const s = new Uint16Array(stream.length * reps);
+    const st = [];
+    for (let r = 0; r < reps; r++) {
+      s.set(stream, r * stream.length);
+      if (starts) for (const x of starts) st.push(x + r * stream.length);
+    }
+    return { s, st: starts ? Int32Array.from(st) : null };
+  }
+
+  function sampleBatch() {
+    const { T } = trainer.cfg, B = trainer.B;
+    for (let b = 0; b < B; b++) {
+      const useQA = data.qa && (!data.doc || rng() < data.pQA);
+      let stream, s;
+      if (useQA) {
+        stream = data.qa;
+        s = data.qaStarts[Math.floor(rng() * data.qaStarts.length)];
+        if (s + T + 1 > stream.length) s = stream.length - T - 1;
+      } else {
+        stream = data.doc;
+        s = Math.floor(rng() * (stream.length - T - 1));
+      }
+      for (let t = 0; t < T; t++) {
+        trainer.inputs[b * T + t] = stream[s + t];
+        trainer.targets[b * T + t] = stream[s + t + 1];
+      }
+    }
+  }
+
+  function buildPrompt(t, parts, T) {
+    const ids = [];
+    for (const p of parts) {
+      if (p.special !== undefined) ids.push(p.special);
+      else if (p.text) {
+        let e = t.encode(p.text);
+        if (p.max && e.length > p.max) e = p.keepEnd ? e.slice(e.length - p.max) : e.slice(0, p.max);
+        for (const x of e) ids.push(x);
+      }
+    }
+    const maxPrompt = Math.floor(T * 0.8);
+    return ids.length > maxPrompt ? ids.slice(ids.length - maxPrompt) : ids;
+  }
+
+  async function runGenerate(model, t, cfg, m, onText) {
+    const T = cfg.T;
+    const all = buildPrompt(t, m.parts, T);
+    if (all.length === 0) all.push(TOK_SON);
+    model.pos = 0;
+    let logits;
+    for (const id of all) logits = model.step(id);
+    const gen = [];
+    const stops = new Set(m.stop || [TOK_SON]);
+    const ban = [TOK_KUL, TOK_ASI, TOK_BEL].filter((x) => !stops.has(x));
+    const opts = { temperature: m.temperature, topK: m.topK || 40, topP: m.topP || 0.92, repPenalty: m.repPenalty || 1.15, ban };
+    let lastSent = 0;
+    for (let n = 0; n < (m.maxNew || 150); n++) {
+      if (m.rid !== undefined && aborted.has(m.rid)) break;
+      const recent = gen.slice(-48);
+      const next = sampleLogits(logits, opts, rng, recent);
+      if (stops.has(next)) break;
+      gen.push(next); all.push(next);
+      if (model.pos >= T) {
+        const keep = all.slice(all.length - Math.floor(T / 2));
+        model.pos = 0;
+        for (const id of keep) logits = model.step(id);
+      } else {
+        logits = model.step(next);
+      }
+      if (onText && gen.length - lastSent >= 3) {
+        lastSent = gen.length;
+        onText(t.decode(gen).replace(/�+$/, ''));
+        await yieldNow();
+      }
+    }
+    return t.decode(gen).replace(/�+$/, '');
+  }
+
+  self.onmessage = async (e) => {
+    const m = e.data;
+    try {
+      switch (m.type) {
+        case 'prep': {
+          const texts = [];
+          for (const d of m.docs) texts.push(d);
+          for (const p of m.qa) { texts.push(p.q); texts.push(p.a); }
+          reply(m.rid, { progress: true, phase: 'Sözlük (tokenizer) öğreniliyor...', frac: 0 });
+          let lastT = 0;
+          const merges = trainBPE(texts, m.vocabSize, (f) => {
+            const now = Date.now();
+            if (now - lastT > 250) { lastT = now; reply(m.rid, { progress: true, phase: 'Sözlük (tokenizer) öğreniliyor...', frac: f }); }
+          });
+          const t = new Tokenizer(merges);
+          reply(m.rid, { progress: true, phase: 'Metinler tokenlara çevriliyor...', frac: 0 });
+          const doc = [];
+          for (let i = 0; i < m.docs.length; i++) {
+            const ids = t.encode(m.docs[i]);
+            for (const x of ids) doc.push(x);
+            doc.push(TOK_SON);
+            if (i % 20 === 0) reply(m.rid, { progress: true, phase: 'Metinler tokenlara çevriliyor...', frac: i / Math.max(1, m.docs.length) });
+          }
+          const qa = [], starts = [];
+          const T = m.T;
+          const maxCtx = Math.floor(T * 0.4), maxQ = Math.floor(T * 0.25);
+          const enc = (s, mx) => { const e2 = t.encode(s); return e2.length > mx ? e2.slice(0, mx) : e2; };
+          for (const p of m.qa) {
+            const q = enc(p.q, maxQ), a = t.encode(p.a);
+            starts.push(qa.length);
+            qa.push(TOK_KUL, ...q, TOK_ASI, ...a, TOK_SON);
+            if (p.ctx) {
+              starts.push(qa.length);
+              qa.push(TOK_BEL, ...enc(p.ctx, maxCtx), TOK_KUL, ...q, TOK_ASI, ...a, TOK_SON);
+            }
+          }
+          const docTokens = Uint16Array.from(doc), qaTokens = Uint16Array.from(qa), qaStarts = Int32Array.from(starts);
+          reply(m.rid, { done: true, merges, docTokens, qaTokens, qaStarts }, [docTokens.buffer, qaTokens.buffer, qaStarts.buffer]);
+          break;
+        }
+        case 'initTrain': {
+          trainer = new GPTTrainer(m.cfg, m.B);
+          rng = makeRng(m.seed);
+          const T = m.cfg.T, minLen = (T + 2) * 2;
+          const d = tile(m.docTokens && m.docTokens.length ? m.docTokens : null, null, minLen);
+          const q = tile(m.qaTokens && m.qaTokens.length ? m.qaTokens : null, m.qaStarts, minLen);
+          data = { doc: d.s, qa: q.s, qaStarts: q.st, pQA: d.s && q.s ? 0.6 : 1 };
+          tok = new Tokenizer(m.merges);
+          reply(m.rid, { done: true });
+          break;
+        }
+        case 'step': {
+          trainer.params.set(m.params);
+          sampleBatch();
+          const loss = trainer.forward();
+          trainer.backward();
+          const grads = trainer.grads.slice();
+          reply(m.rid, { done: true, loss, grads }, [grads.buffer]);
+          break;
+        }
+        case 'sample': {
+          const model = new GPTInfer(m.cfg, m.params);
+          const text = await runGenerate(model, tok, m.cfg, m, null);
+          reply(m.rid, { done: true, text });
+          break;
+        }
+        case 'loadModel': {
+          inferCfg = m.cfg;
+          infer = new GPTInfer(m.cfg, m.params);
+          inferTok = new Tokenizer(m.merges);
+          reply(m.rid, { done: true });
+          break;
+        }
+        case 'gen': {
+          const text = await runGenerate(infer, inferTok, inferCfg, m, (partial) => reply(m.rid, { progress: true, text: partial }));
+          aborted.delete(m.rid);
+          reply(m.rid, { done: true, text });
+          break;
+        }
+        case 'abort': {
+          aborted.add(m.target);
+          break;
+        }
+        case 'tokenize': {
+          const t = new Tokenizer(m.merges);
+          reply(m.rid, { done: true, ids: t.encode(m.text) });
+          break;
+        }
+        default: reply(m.rid, { error: 'Bilinmeyen mesaj: ' + m.type });
+      }
+    } catch (err) {
+      reply(m.rid, { error: (err && err.stack) || String(err) });
+    }
+  };
+}
+</script>
+<script>'use strict';
+/* =====================================================================
+   YEREL YZ - UYGULAMA
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtNum = (n) => Math.round(n).toLocaleString('tr-TR');
+const fmtParams = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' milyon' : Math.round(n / 1e3) + ' bin';
+const fmtBytes = (n) => n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const fmtDur = (sec) => {
+  if (!isFinite(sec)) return '∞';
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+};
+const fmtDate = (t) => new Date(t).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+function toast(msg, kind = '') {
+  const d = document.createElement('div');
+  d.className = 'toast ' + kind;
+  d.textContent = msg;
+  $('#toasts').appendChild(d);
+  setTimeout(() => d.remove(), kind === 'err' ? 9000 : 4500);
+}
+
+/* ---------------- Model boyutları ---------------- */
+const PRESETS = {
+  hizli:   { label: 'Hızlı',   C: 128, L: 4, NH: 4, T: 128, vmax: 3000, B: 2, lr: 2e-3 },
+  dengeli: { label: 'Dengeli', C: 192, L: 5, NH: 6, T: 192, vmax: 4096, B: 2, lr: 1.5e-3 },
+  guclu:   { label: 'Güçlü',   C: 256, L: 6, NH: 8, T: 256, vmax: 6000, B: 2, lr: 1e-3 },
+};
+
+/* =====================================================================
+   YEREL DEPO (IndexedDB)
+   ===================================================================== */
+const DB = {
+  db: null, ok: true, memMeta: new Map(), memData: new Map(),
+  async open() {
+    try {
+      this.db = await new Promise((res, rej) => {
+        const r = indexedDB.open('yerel-yz', 1);
+        r.onupgradeneeded = () => {
+          r.result.createObjectStore('meta', { keyPath: 'id' });
+          r.result.createObjectStore('data', { keyPath: 'id' });
+        };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    } catch (e) {
+      this.ok = false;
+      console.warn('IndexedDB kullanılamıyor', e);
+    }
+  },
+  _req(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  _store(name, mode) { return this.db.transaction(name, mode).objectStore(name); },
+  async save(rec) {
+    const { meta, data } = splitRecord(rec);
+    if (!this.ok) { this.memMeta.set(meta.id, meta); this.memData.set(meta.id, data); return; }
+    await new Promise((res, rej) => {
+      const tx = this.db.transaction(['meta', 'data'], 'readwrite');
+      tx.objectStore('meta').put(meta);
+      tx.objectStore('data').put(data);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error('Kayıt iptal edildi (disk dolu olabilir)'));
+    });
+  },
+  async saveMeta(meta) {
+    if (!this.ok) { this.memMeta.set(meta.id, meta); return; }
+    await this._req(this._store('meta', 'readwrite').put(meta));
+  },
+  async listMeta() {
+    if (!this.ok) return Array.from(this.memMeta.values());
+    return await this._req(this._store('meta', 'readonly').getAll());
+  },
+  async getMeta(id) {
+    if (!this.ok) return this.memMeta.get(id);
+    return await this._req(this._store('meta', 'readonly').get(id));
+  },
+  async getFull(id) {
+    const meta = await this.getMeta(id);
+    if (!meta) return null;
+    const data = this.ok ? await this._req(this._store('data', 'readonly').get(id)) : this.memData.get(id);
+    return Object.assign({}, data, meta);
+  },
+  async del(id) {
+    if (!this.ok) { this.memMeta.delete(id); this.memData.delete(id); return; }
+    await new Promise((res, rej) => {
+      const tx = this.db.transaction(['meta', 'data'], 'readwrite');
+      tx.objectStore('meta').delete(id); tx.objectStore('data').delete(id);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  },
+};
+
+const DATA_KEYS = ['params', 'merges', 'docTokens', 'qaTokens', 'qaStarts', 'qa', 'chunks'];
+function splitRecord(rec) {
+  const data = { id: rec.id }, meta = {};
+  for (const k of Object.keys(rec)) (DATA_KEYS.includes(k) ? data : meta)[k] = rec[k];
+  meta.nParams = rec.params.length;
+  meta.nQA = rec.qa.length;
+  meta.nChunks = rec.chunks.length;
+  meta.bytes = rec.params.byteLength + rec.docTokens.byteLength + rec.qaTokens.byteLength + rec.qaStarts.byteLength;
+  return { meta, data };
+}
+
+/* =====================================================================
+   WORKER (paralel hesaplama)
+   ===================================================================== */
+const ENGINE_URL = URL.createObjectURL(new Blob([$('#engine-src').textContent], { type: 'text/javascript' }));
+class EngineWorker {
+  constructor() {
+    this.w = new Worker(ENGINE_URL);
+    this.pending = new Map();
+    this.next = 1;
+    this.w.onmessage = (e) => {
+      const m = e.data, p = this.pending.get(m.rid);
+      if (!p) return;
+      if (m.progress) { if (p.onProgress) p.onProgress(m); return; }
+      this.pending.delete(m.rid);
+      if (m.error) p.reject(new Error(m.error)); else p.resolve(m);
+    };
+    this.w.onerror = (e) => {
+      const err = new Error((e && e.message) || 'Hesaplama işçisi (worker) hatası');
+      for (const p of this.pending.values()) p.reject(err);
+      this.pending.clear();
+    };
+  }
+  call(msg, transfer, onProgress) {
+    const rid = this.next++;
+    msg.rid = rid;
+    const promise = new Promise((resolve, reject) => {
+      this.pending.set(rid, { resolve, reject, onProgress });
+      this.w.postMessage(msg, transfer || []);
+    });
+    return { rid, promise };
+  }
+  run(msg, transfer, onProgress) { return this.call(msg, transfer, onProgress).promise; }
+  post(msg) { this.w.postMessage(msg); }
+  terminate() { this.w.terminate(); for (const p of this.pending.values()) p.reject(new Error('Durduruldu')); this.pending.clear(); }
+}
+
+/* =====================================================================
+   DOSYA OKUMA / AYRIŞTIRMA
+   ===================================================================== */
+const BIN_EXT = new Set(('png jpg jpeg gif bmp webp ico tif tiff psd svg heic mp3 wav ogg flac m4a aac opus mp4 avi mkv mov webm wmv ' +
+  'zip rar 7z gz tgz bz2 xz tar exe msi dll so dylib bin iso img dmg apk woff woff2 ttf otf eot doc ppt xls ' +
+  'db sqlite sqlite3 class jar pyc o a lib obj yzm pkl pt pth onnx safetensors gguf npy npz h5 ds_store lnk').split(' '));
+
+function decodeText(buf) {
+  let u8 = new Uint8Array(buf);
+  if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(u8.subarray(2));
+  if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(u8.subarray(2));
+  if (u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) u8 = u8.subarray(3);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); }
+  catch (e) { return new TextDecoder('windows-1254').decode(u8); }
+}
+function looksBinary(buf) {
+  const u8 = new Uint8Array(buf, 0, Math.min(buf.byteLength, 8000));
+  let nul = 0;
+  for (let i = 0; i < u8.length; i++) if (u8[i] === 0) nul++;
+  return nul > 2;
+}
+function cleanText(t) {
+  return t.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim();
+}
+function textQuality(t) {
+  if (t.length < 20) return 0;
+  const s = t.slice(0, 30000);
+  const good = (s.match(/[\p{L}\p{N}\s.,;:!?'"()\-–—%/&+*=#@€$₺]/gu) || []).length;
+  return good / s.length;
+}
+function decodeEntities(s) {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (m, e) => {
+    const k = e.toLowerCase();
+    if (k[0] === '#') return String.fromCodePoint(k[1] === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+    return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }[k];
+  });
+}
+
+// --- ZIP (docx/odt/pptx) ---
+async function inflate(data, format) {
+  const ds = new DecompressionStream(format);
+  const stream = new Blob([data]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(buf, wanted) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('ZIP yapısı okunamadı');
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const out = new Map(), td = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + elen + clen;
+    if (!wanted(name)) continue;
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+    const raw = u8.subarray(start, start + csize);
+    out.set(name, method === 0 ? raw : await inflate(raw, 'deflate-raw'));
+  }
+  return out;
+}
+function xmlToText(xml, paraClose) {
+  return decodeEntities(xml.replace(/<w:tab\/>|<text:tab\/>/g, '\t').replace(/<w:br[^>]*\/>|<text:line-break\/>|<a:br\/>/g, '\n')
+    .replace(paraClose, '\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n');
+}
+async function officeText(buf, ext) {
+  const td = new TextDecoder();
+  if (ext === 'docx') {
+    const f = await unzip(buf, (n) => n === 'word/document.xml');
+    return xmlToText(td.decode(f.get('word/document.xml')), /<\/w:p>/g);
+  }
+  if (ext === 'odt' || ext === 'odp') {
+    const f = await unzip(buf, (n) => n === 'content.xml');
+    return xmlToText(td.decode(f.get('content.xml')), /<\/text:(p|h)>/g);
+  }
+  if (ext === 'pptx') {
+    const f = await unzip(buf, (n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+    const names = Array.from(f.keys()).sort((a, b) => parseInt(a.match(/\d+/)[0]) - parseInt(b.match(/\d+/)[0]));
+    return names.map((n) => xmlToText(td.decode(f.get(n)), /<\/a:p>/g)).join('\n\n');
+  }
+  return '';
+}
+
+// --- PDF (sınırlı destek: sıkıştırılmış metin akışları) ---
+async function pdfText(buf) {
+  const u8 = new Uint8Array(buf);
+  const s = new TextDecoder('latin1').decode(u8);
+  let out = '';
+  const re = /stream\r?\n/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const start = m.index + m[0].length;
+    const end = s.indexOf('endstream', start);
+    if (end < 0) break;
+    const dict = s.slice(Math.max(0, m.index - 400), m.index);
+    const dstart = dict.lastIndexOf('<<');
+    const d = dstart >= 0 ? dict.slice(dstart) : dict;
+    re.lastIndex = end;
+    if (/\/Subtype\s*\/Image|\/Type\s*\/XObject|\/Length1|\/FontFile|\/Type\s*\/XRef|\/Type\s*\/ObjStm/.test(d)) continue;
+    let content;
+    try {
+      if (/\/FlateDecode/.test(d)) content = new TextDecoder('latin1').decode(await inflate(u8.subarray(start, end), 'deflate'));
+      else if (!/\/Filter/.test(d)) content = s.slice(start, end);
+      else continue;
+    } catch (e) { continue; }
+    if (!/\bBT\b/.test(content)) continue;
+    out += pdfContentText(content) + '\n';
+  }
+  return out.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n');
+}
+function pdfContentText(c) {
+  let out = '', i = 0, lastNums = [];
+  const n = c.length;
+  while (i < n) {
+    const ch = c[i];
+    if (ch === '(') {
+      let depth = 1, j = i + 1, str = '';
+      while (j < n && depth > 0) {
+        const d = c[j];
+        if (d === '\\') {
+          const e = c[j + 1];
+          if (e === 'n') str += '\n'; else if (e === 't') str += ' '; else if (e === 'r' || e === '\n') { /* yok say */ }
+          else if (e >= '0' && e <= '7') {
+            let k = j + 1, oct = '';
+            while (k < n && oct.length < 3 && c[k] >= '0' && c[k] <= '7') oct += c[k++];
+            str += String.fromCharCode(parseInt(oct, 8)); j = k; continue;
+          } else str += e;
+          j += 2; continue;
+        }
+        if (d === '(') depth++;
+        else if (d === ')') { depth--; if (!depth) break; }
+        str += d; j++;
+      }
+      out += str; i = j + 1; continue;
+    }
+    if (ch === '<' && c[i + 1] !== '<') { const j = c.indexOf('>', i); i = j < 0 ? n : j + 1; continue; }
+    if (/[-\d.]/.test(ch)) {
+      let j = i; while (j < n && /[-\d.]/.test(c[j])) j++;
+      const v = parseFloat(c.slice(i, j));
+      lastNums.push(v); if (lastNums.length > 6) lastNums.shift();
+      if (v < -180 && c.lastIndexOf('[', i) > c.lastIndexOf(']', i)) out += ' ';
+      i = j; continue;
+    }
+    if (/[A-Za-z'"*]/.test(ch)) {
+      let j = i; while (j < n && /[A-Za-z'"*]/.test(c[j])) j++;
+      const op = c.slice(i, j);
+      if (op === 'T*' || op === "'" || op === '"' || op === 'ET') out += '\n';
+      else if (op === 'Td' || op === 'TD') out += (lastNums.length >= 2 && Math.abs(lastNums[lastNums.length - 1]) > 0.1) ? '\n' : ' ';
+      else if (op === 'Tm') out += ' ';
+      lastNums = [];
+      i = j; continue;
+    }
+    i++;
+  }
+  return out;
+}
+
+// --- Soru-cevap tanıma ---
+const Q_RE = /^\s*(?:[-*•>]\s*)?(?:\*\*)?(soru|s|q|question|kullan[ıi]c[ıi]|user|human|insan|m[üu][şs]teri|ben)(?:\s*\d+)?(?:\*\*)?\s*[:：](?!\\)\s*(?:\*\*)?\s*(.*)$/i;
+const A_RE = /^\s*(?:[-*•>]\s*)?(?:\*\*)?(cevap|yan[ıi]t|c|y|a|answer|asistan|assistant|bot|ai|yz|yapay zeka|model|sen)(?:\s*\d+)?(?:\*\*)?\s*[:：](?!\\)\s*(?:\*\*)?\s*(.*)$/i;
+
+function extractQA(text) {
+  const lines = text.split('\n');
+  const pairs = [], rest = [];
+  let q = null, a = null, mode = null, blank = 0;
+  const flush = () => {
+    if (q !== null && a !== null && q.trim() && a.trim()) pairs.push({ q: q.trim(), a: a.trim() });
+    else { if (q !== null) rest.push(q); if (a !== null) rest.push(a); }
+    q = null; a = null; mode = null;
+  };
+  for (const line of lines) {
+    let m;
+    if ((m = line.match(Q_RE))) { flush(); q = m[2]; mode = 'q'; blank = 0; continue; }
+    if (mode === 'q' && (m = line.match(A_RE))) { a = m[2]; mode = 'a'; blank = 0; continue; }
+    if (!line.trim()) {
+      blank++;
+      if (mode === 'a' && blank >= 2) flush();
+      else if (mode) (mode === 'q' ? (q += '\n') : (a += '\n'));
+      else rest.push(line);
+      continue;
+    }
+    blank = 0;
+    if (mode === 'q') q += '\n' + line;
+    else if (mode === 'a') a += '\n' + line;
+    else rest.push(line);
+  }
+  flush();
+  return { pairs, rest: rest.join('\n').trim() };
+}
+
+const QA_KEYS = [['soru', 'cevap'], ['soru', 'yanit'], ['soru', 'yanıt'], ['question', 'answer'], ['prompt', 'response'], ['prompt', 'completion'],
+  ['instruction', 'output'], ['input', 'output'], ['q', 'a'], ['user', 'assistant'], ['girdi', 'cikti'], ['girdi', 'çıktı'], ['query', 'answer'], ['kullanici', 'asistan']];
+function qaFromObj(o, out) {
+  const msgs = o.messages || o.conversations || o.mesajlar || o.conversation;
+  if (Array.isArray(msgs)) {
+    let q = null, any = false;
+    for (const mm of msgs) {
+      if (!mm || typeof mm !== 'object') continue;
+      const role = String(mm.role || mm.from || mm.rol || mm.speaker || '').toLowerCase();
+      const c = mm.content ?? mm.value ?? mm.text ?? mm.icerik ?? mm.mesaj;
+      if (typeof c !== 'string') continue;
+      if (/^(user|human|kullan|insan|ben|müşteri|musteri)/.test(role)) q = c;
+      else if (/^(assistant|gpt|bot|model|asistan|ai|yz)/.test(role) && q) { out.push({ q, a: c }); q = null; any = true; }
+    }
+    return any;
+  }
+  const lower = new Map(Object.keys(o).map((k) => [k.toLowerCase(), k]));
+  for (const [qk, ak] of QA_KEYS) {
+    if (!lower.has(qk) || !lower.has(ak)) continue;
+    let q = o[lower.get(qk)]; const a = o[lower.get(ak)];
+    if (typeof q !== 'string' || typeof a !== 'string') continue;
+    if (qk === 'instruction' && lower.has('input') && typeof o[lower.get('input')] === 'string' && o[lower.get('input')].trim()) q += '\n' + o[lower.get('input')];
+    out.push({ q, a });
+    return true;
+  }
+  return false;
+}
+function parseJSONish(text) {
+  let data;
+  try { data = JSON.parse(text); }
+  catch (e) {
+    data = [];
+    for (const line of text.split('\n')) { const l = line.trim(); if (!l) continue; try { data.push(JSON.parse(l)); } catch (e2) { return null; } }
+  }
+  const pairs = [], strings = [];
+  const walk = (x, depth) => {
+    if (depth > 12 || x == null) return;
+    if (typeof x === 'string') { if (x.trim().length > 1) strings.push(x); return; }
+    if (Array.isArray(x)) { for (const y of x) walk(y, depth + 1); return; }
+    if (typeof x === 'object') { if (qaFromObj(x, pairs)) return; for (const v of Object.values(x)) walk(v, depth + 1); }
+  };
+  walk(data, 0);
+  return { pairs, rest: strings.join('\n') };
+}
+function parseCSV(text) {
+  const first = text.split('\n', 1)[0];
+  const cnt = (ch) => first.split(ch).length - 1;
+  const delim = [',', ';', '\t'].sort((a, b) => cnt(b) - cnt(a))[0];
+  const rows = []; let row = [], cell = '', inq = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inq) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inq = false; }
+      else cell += c;
+    } else if (c === '"') inq = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  if (rows.length < 2) return { pairs: [], rest: text };
+  const head = rows[0].map((h) => normTr(h.trim()));
+  const qi = head.findIndex((h) => ['soru', 'question', 'q', 'prompt', 'girdi', 'input', 'instruction', 'user', 'kullanici', 'sorular'].includes(h));
+  const ai = head.findIndex((h) => ['cevap', 'yanit', 'answer', 'a', 'response', 'cikti', 'output', 'completion', 'assistant', 'asistan', 'cevaplar'].includes(h));
+  if (qi >= 0 && ai >= 0) {
+    const pairs = [];
+    for (const r of rows.slice(1)) if (r[qi] && r[ai] && r[qi].trim() && r[ai].trim()) pairs.push({ q: r[qi].trim(), a: r[ai].trim() });
+    return { pairs, rest: '' };
+  }
+  const lines = rows.slice(1).filter((r) => r.some((x) => x.trim())).map((r) => r.map((v, i) => (rows[0][i] ? rows[0][i].trim() + ': ' : '') + v.trim()).filter((x) => x.trim()).join(', ') + '.');
+  return { pairs: [], rest: lines.join('\n') };
+}
+function htmlToText(html) {
+  const pre = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|h[1-6]|li|tr|section|article|blockquote|pre|table)>/gi, '$&\n');
+  const doc = new DOMParser().parseFromString(pre, 'text/html');
+  doc.querySelectorAll('script,style,noscript,svg,head').forEach((e) => e.remove());
+  return (doc.body ? doc.body.textContent : doc.documentElement.textContent) || '';
+}
+function rtfToText(rtf) {
+  return rtf.replace(/\{\\\*[^{}]*\}/g, '').replace(/\\par[d]?/g, '\n').replace(/\\'([0-9a-f]{2})/gi, (m, h) => new TextDecoder('windows-1254').decode(new Uint8Array([parseInt(h, 16)])))
+    .replace(/\\u(-?\d+)\??/g, (m, d) => String.fromCharCode((+d + 65536) % 65536)).replace(/\\[a-z]+-?\d* ?/gi, '').replace(/[{}]/g, '');
+}
+
+async function parseFile(file) {
+  const name = file.webkitRelativePath || file.name;
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const info = { name, size: file.size, status: 'ok', kind: 'Metin', chars: 0, nQA: 0, note: '' };
+  const res = { info, docs: [], qa: [] };
+  if (name.split('/').some((p) => p.startsWith('.') && p.length > 1)) { info.status = 'skip'; info.note = 'Gizli dosya'; return res; }
+  if (BIN_EXT.has(ext)) { info.status = 'skip'; info.note = 'Metin dosyası değil'; return res; }
+  if (ext === 'xlsx') { info.status = 'skip'; info.note = 'Excel: CSV olarak kaydedin'; return res; }
+  if (file.size > 60 * 1048576) { info.status = 'skip'; info.note = 'Çok büyük (60 MB üstü)'; return res; }
+  if (file.size === 0) { info.status = 'skip'; info.note = 'Boş dosya'; return res; }
+  const buf = await file.arrayBuffer();
+  let text = '', pairs = [];
+  try {
+    if (['docx', 'odt', 'odp', 'pptx'].includes(ext)) { info.kind = ext.toUpperCase(); text = await officeText(buf, ext); }
+    else if (ext === 'pdf') { info.kind = 'PDF'; text = await pdfText(buf); }
+    else {
+      if (looksBinary(buf)) { info.status = 'skip'; info.note = 'İkili (binary) dosya'; return res; }
+      text = decodeText(buf);
+      if (['html', 'htm', 'xhtml'].includes(ext)) { info.kind = 'HTML'; text = htmlToText(text); }
+      else if (ext === 'xml') { info.kind = 'XML'; text = decodeEntities(text.replace(/<[^>]+>/g, ' ')); }
+      else if (ext === 'rtf') { info.kind = 'RTF'; text = rtfToText(text); }
+      else if (ext === 'json' || ext === 'jsonl' || ext === 'ndjson') {
+        const r = parseJSONish(text);
+        if (r) { info.kind = 'JSON'; pairs = r.pairs; text = r.rest; }
+      } else if (ext === 'csv' || ext === 'tsv') { info.kind = 'CSV'; const r = parseCSV(text); pairs = r.pairs; text = r.rest; }
+    }
+  } catch (e) {
+    info.status = 'skip'; info.note = 'Okunamadı: ' + e.message; return res;
+  }
+  text = cleanText(text);
+  if (text) {
+    const r = extractQA(text);
+    if (r.pairs.length) { pairs = pairs.concat(r.pairs); text = r.rest; }
+  }
+  pairs = pairs.map((p) => ({ q: cleanText(p.q), a: cleanText(p.a), src: name })).filter((p) => p.q && p.a);
+  if (text) {
+    const qual = textQuality(text);
+    if (qual < 0.8) {
+      if (!pairs.length) { info.status = 'skip'; info.note = info.kind === 'PDF' ? 'PDF metni çıkarılamadı (taranmış/şifreli olabilir) — .txt olarak kaydedin' : 'Metin bozuk görünüyor'; return res; }
+      text = '';
+    } else if (info.kind === 'PDF' && qual < 0.93) info.note = 'PDF kısmen okundu, bazı karakterler bozuk olabilir';
+  }
+  if (text.length >= 20) res.docs.push({ name, text });
+  res.qa = pairs;
+  info.chars = text.length + pairs.reduce((s, p) => s + p.q.length + p.a.length, 0);
+  info.nQA = pairs.length;
+  if (pairs.length) info.kind += ' · soru-cevap';
+  if (!info.chars) { info.status = 'skip'; info.note = info.note || 'İçerik bulunamadı'; }
+  return res;
+}
+
+async function readFiles(files, onProgress) {
+  const out = { files: [], docs: [], qa: [] };
+  const seen = new Set();
+  let i = 0;
+  for (const f of files) {
+    i++;
+    if (onProgress && (i % 5 === 0 || i === files.length)) onProgress(i, files.length);
+    const r = await parseFile(f);
+    out.files.push(r.info);
+    out.docs.push(...r.docs);
+    for (const p of r.qa) {
+      const k = p.q + '\u0000' + p.a;
+      if (!seen.has(k)) { seen.add(k); out.qa.push(p); }
+    }
+  }
+  out.chars = out.docs.reduce((s, d) => s + d.text.length, 0) + out.qa.reduce((s, p) => s + p.q.length + p.a.length, 0);
+  return out;
+}
+
+/* =====================================================================
+   ARAMA (TF-IDF) - verinde ilgili bilgiyi bulmak için
+   ===================================================================== */
+const TR_MAP = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+function normTr(s) { return s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => TR_MAP[c]); }
+const STOP = new Set(('ve veya ile bir bu şu o da de mi mı mu mü ne için gibi daha en çok ama ki ya ise hem olan olarak her ben sen biz siz ' +
+  'onlar bunu şunu onu bana sana ona beni seni nedir nasıl neden niye nerede nereye kim kime kaç hangi midir mıdır mudur müdür misin mısın ' +
+  'musun müsün miyim acaba lütfen söyle söyler anlat anlatır verir misiniz mısınız var yok mi demek demektir anlamı anlamına gelir ' +
+  'istiyorum istiyoruz the a an is are was were of to and in on for ' +
+  'what how why who which do does did can you me i it this that').split(' ').map(normTr));
+
+// soru ekleri: mi, misin, musunuz, midir, miyiz ... (normTr sonrası ı→i, ü→u)
+const Q_PARTICLE = /^m[iu](s[iu]n([iu]z)?|y[iu]m|y[iu]z|d[iu]r)?$/;
+function terms(text) {
+  const out = [];
+  for (const w of normTr(text).split(/[^\p{L}\p{N}]+/u)) {
+    if (!w || (w.length < 2 && !/\d/.test(w)) || STOP.has(w) || Q_PARTICLE.test(w)) continue;
+    out.push(w);
+    // Türkçe ekler için kök yaklaşımı (ilk 5 ve ilk 4 harf): kurucusu ~ kuruldu, fırının ~ fırın
+    if (w.length >= 5) { out.push('#' + w.slice(0, 5)); out.push('~' + w.slice(0, 4)); }
+    else if (w.length === 4 && !/\d/.test(w)) out.push('~' + w);
+  }
+  return out;
+}
+class TextIndex {
+  constructor(texts) {
+    this.N = texts.length;
+    this.df = new Map();
+    const tfs = texts.map((t) => {
+      const tf = new Map();
+      for (const w of terms(t)) tf.set(w, (tf.get(w) || 0) + 1);
+      for (const w of tf.keys()) this.df.set(w, (this.df.get(w) || 0) + 1);
+      return tf;
+    });
+    this.inv = new Map();
+    tfs.forEach((tf, i) => {
+      const v = this._weigh(tf);
+      for (const [w, x] of v) { let l = this.inv.get(w); if (!l) { l = []; this.inv.set(w, l); } l.push(i, x); }
+    });
+  }
+  idf(w) { return Math.log(1 + this.N / (this.df.get(w) || 0.5)); }
+  _weigh(tf) {
+    const v = new Map(); let norm = 0;
+    for (const [w, c] of tf) { const x = (1 + Math.log(c)) * this.idf(w); v.set(w, x); norm += x * x; }
+    norm = Math.sqrt(norm) || 1;
+    for (const [w, x] of v) v.set(w, x / norm);
+    return v;
+  }
+  vec(text) { const tf = new Map(); for (const w of terms(text)) tf.set(w, (tf.get(w) || 0) + 1); return this._weigh(tf); }
+  search(text, k = 5) {
+    const q = this.vec(text), sc = new Map();
+    for (const [w, x] of q) {
+      const l = this.inv.get(w); if (!l) continue;
+      for (let j = 0; j < l.length; j += 2) sc.set(l[j], (sc.get(l[j]) || 0) + x * l[j + 1]);
+    }
+    return Array.from(sc, ([i, s]) => ({ i, s })).sort((a, b) => b.s - a.s).slice(0, k);
+  }
+  sim(qv, text) { const v = this.vec(text); let s = 0; for (const [w, x] of qv) { const y = v.get(w); if (y) s += x * y; } return s; }
+}
+
+function splitSentences(t) {
+  return t.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d"'“(])|\n+/u).map((s) => s.trim()).filter((s) => s.length > 1);
+}
+function chunkDocs(docs) {
+  const chunks = [];
+  const MAX = 600, MIN = 250;
+  for (const d of docs) {
+    const paras = d.text.split(/\n\s*\n/).map((p) => p.replace(/[ \t]+/g, ' ').trim()).filter(Boolean);
+    let cur = '';
+    const push = () => { if (cur.trim()) chunks.push({ t: cur.trim(), s: d.name }); cur = ''; };
+    for (const p of paras) {
+      if (p.length > MAX) {
+        push();
+        for (const s of splitSentences(p)) {
+          if (cur.length + s.length > MAX && cur.length > 0) push();
+          cur += (cur ? ' ' : '') + s;
+        }
+        push();
+      } else {
+        if (cur.length + p.length > MAX) push();
+        cur += (cur ? '\n' : '') + p;
+        if (cur.length >= MIN) push();
+      }
+    }
+    push();
+  }
+  return chunks;
+}
+function extractiveAnswer(idx, chunks, query, hits) {
+  const qv = idx.vec(query);
+  const cands = [];
+  hits.slice(0, 3).forEach((h, rank) => {
+    const sents = splitSentences(chunks[h.i].t);
+    sents.forEach((s, pos) => {
+      const sc = idx.sim(qv, s) * (1 - 0.12 * rank) + h.s * 0.15;
+      cands.push({ s, sc, rank, pos, src: chunks[h.i].s, sents });
+    });
+  });
+  if (!cands.length) return null;
+  cands.sort((a, b) => b.sc - a.sc);
+  const best = cands[0];
+  let picked = cands.filter((c) => c.sc >= best.sc * 0.6).slice(0, 3);
+  // en iyi cümle çok kısaysa (ör. başlık) devamını da ekle
+  if (best.s.length < 70 && best.sents[best.pos + 1] && !picked.some((c) => c.rank === best.rank && c.pos === best.pos + 1)) {
+    picked.push({ s: best.sents[best.pos + 1], rank: best.rank, pos: best.pos + 1, src: best.src });
+  }
+  picked.sort((a, b) => a.rank - b.rank || a.pos - b.pos);
+  return { text: picked.map((c) => c.s).join(' '), sources: Array.from(new Set(picked.map((c) => c.src))) };
+}
+
+/* =====================================================================
+   EĞİTİM
+   ===================================================================== */
+const Train = { running: false, stopReq: false, pool: [], parsed: null, hist: [], wake: null, lastRecId: null };
+
+function qualityLabel(loss) {
+  if (loss == null || !isFinite(loss)) return '–';
+  if (loss > 5) return 'Başlangıç';
+  if (loss > 3.5) return 'Harfleri/kelimeleri öğreniyor';
+  if (loss > 2.5) return 'Kelime kuruyor';
+  if (loss > 1.6) return 'Cümle kuruyor';
+  if (loss > 0.8) return 'İyi öğrendi';
+  return 'Çok iyi (veriyi ezberliyor)';
+}
+function autoVocab(chars, preset) {
+  return Math.max(400, Math.min(preset.vmax, Math.round(Math.sqrt(chars) * 3.5)));
+}
+function samplePrompt(rec) {
+  if (rec.qa.length) {
+    const p = rec.qa[Math.floor(Math.random() * rec.qa.length)];
+    return { label: 'Soru: ' + p.q, parts: [{ special: TOK_KUL }, { text: p.q, max: 40 }, { special: TOK_ASI }], stop: [TOK_SON, TOK_KUL] };
+  }
+  const c = rec.chunks[Math.floor(Math.random() * rec.chunks.length)];
+  const start = c ? c.t.split(/\s+/).slice(0, 4).join(' ') : '';
+  return { label: 'Başlangıç: "' + start + '…"', parts: [{ text: start }], stop: [TOK_SON], prefix: start };
+}
+
+function setPhase(t) { $('#tr-phase').textContent = t; }
+function setBar(f) { $('#tr-bar').style.width = Math.max(0, Math.min(100, f * 100)).toFixed(1) + '%'; }
+
+function drawChart() {
+  const cv = $('#loss-chart');
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, w, h);
+  const H = Train.hist;
+  g.fillStyle = '#8b93a7'; g.font = '12px system-ui';
+  if (H.length < 2) { g.fillText('Kayıp grafiği eğitim başlayınca çizilir', 14, 24); return; }
+  // yumuşatılmış seri
+  const sm = []; let e = H[0];
+  for (const x of H) { e = 0.9 * e + 0.1 * x; sm.push(e); }
+  const maxV = Math.max(...sm.slice(Math.min(3, sm.length - 1))) * 1.05, minV = Math.max(0, Math.min(...sm) * 0.9);
+  const pad = 34, X = (i) => pad + (i / (sm.length - 1)) * (w - pad - 10), Y = (v) => 10 + (1 - (v - minV) / (maxV - minV || 1)) * (h - 30);
+  g.strokeStyle = '#2c3243'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const v = minV + (maxV - minV) * k / 4, y = Y(v);
+    g.beginPath(); g.moveTo(pad, y); g.lineTo(w - 10, y); g.stroke();
+    g.fillText(v.toFixed(1), 4, y + 4);
+  }
+  g.strokeStyle = '#3a3f55'; g.beginPath();
+  H.forEach((v, i) => { const y = Y(Math.min(maxV, v)); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
+  const grd = g.createLinearGradient(0, 0, w, 0); grd.addColorStop(0, '#7c6cff'); grd.addColorStop(1, '#22c3a6');
+  g.strokeStyle = grd; g.lineWidth = 2.2; g.beginPath();
+  sm.forEach((v, i) => { const y = Y(v); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
+  g.fillStyle = '#8b93a7'; g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
+}
+
+async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
+  const cfg = rec.cfg;
+  const pool = Train.pool = [];
+  setPhase(`${nWorkers} işlemci çekirdeği hazırlanıyor...`);
+  for (let i = 0; i < nWorkers; i++) pool.push(new EngineWorker());
+  await Promise.all(pool.map((w, i) => w.run({
+    type: 'initTrain', cfg, B: preset.B, docTokens: rec.docTokens, qaTokens: rec.qaTokens, qaStarts: rec.qaStarts,
+    merges: rec.merges, seed: (Date.now() + i * 7919) & 0x7fffffff,
+  })));
+  const n = rec.params.length;
+  const m = new Float32Array(n), v = new Float32Array(n), gsum = new Float32Array(n), ranges = decayRanges(cfg);
+  const budget = minutes > 0 ? minutes * 60000 : Infinity;
+  const peak = isContinue ? preset.lr * 0.5 : preset.lr, minLr = peak * 0.1;
+  const warm = isContinue ? 10 : 40;
+  const tokPerStep = nWorkers * preset.B * cfg.T;
+  let total = Infinity, step = 0, ema = null;
+  const t0 = performance.now();
+  let lastUi = 0, lastSample = t0, lastSave = t0;
+  Train.hist = rec.stats.lossHist ? rec.stats.lossHist.slice() : [];
+  setPhase('Eğitiliyor... Model metnindeki bir sonraki parçayı tahmin etmeyi öğreniyor.');
+
+  const doSample = async () => {
+    const sp = samplePrompt(rec);
+    try {
+      const r = await pool[0].run({ type: 'sample', cfg, params: rec.params, parts: sp.parts, stop: sp.stop, maxNew: 50, temperature: 0.5 });
+      $('#tr-sample').textContent = sp.label + '\n→ ' + (sp.prefix ? sp.prefix : '') + r.text;
+    } catch (e) { /* örnek üretimi hatası eğitimi durdurmaz */ }
+  };
+
+  while (!Train.stopReq) {
+    const el = performance.now() - t0;
+    if (step === 4 && budget !== Infinity) total = Math.max(step + 1, Math.floor(budget / (el / step)));
+    if (step > 0 && el >= budget) break;
+    if (step >= total) break;
+    let lr;
+    if (step < warm) lr = peak * (step + 1) / warm;
+    else if (total === Infinity) lr = peak;
+    else { const p = Math.min(1, (step - warm) / Math.max(1, total - warm)); lr = minLr + 0.5 * (peak - minLr) * (1 + Math.cos(Math.PI * p)); }
+
+    const res = await Promise.all(pool.map((w) => w.run({ type: 'step', params: rec.params })));
+    gsum.set(res[0].grads);
+    let loss = res[0].loss;
+    for (let k = 1; k < res.length; k++) { const g = res[k].grads; for (let i = 0; i < n; i++) gsum[i] += g[i]; loss += res[k].loss; }
+    loss /= res.length;
+    if (!isFinite(loss)) throw new Error('Eğitim kararsızlaştı (kayıp sonsuz). Daha küçük bir model seçmeyi deneyin.');
+    const inv = 1 / res.length;
+    let norm = 0;
+    for (let i = 0; i < n; i++) { gsum[i] *= inv; norm += gsum[i] * gsum[i]; }
+    norm = Math.sqrt(norm);
+    if (norm > 1) { const s = 1 / norm; for (let i = 0; i < n; i++) gsum[i] *= s; }
+    adamw(rec.params, gsum, m, v, lr, step + 1, ranges, 0.1);
+    step++;
+    rec.stats.steps++;
+    rec.stats.tokensSeen += tokPerStep;
+    ema = ema === null ? loss : 0.92 * ema + 0.08 * loss;
+    Train.hist.push(+loss.toFixed(4));
+    if (Train.hist.length > 4000) Train.hist = Train.hist.filter((_, i) => i % 2 === 0);
+
+    const now = performance.now();
+    if (now - lastUi > 400) {
+      lastUi = now;
+      const elapsed = (now - t0) / 1000;
+      $('#st-step').textContent = fmtNum(rec.stats.steps);
+      $('#st-loss').textContent = ema.toFixed(3);
+      $('#st-qual').textContent = qualityLabel(ema);
+      $('#st-speed').textContent = fmtNum(step * tokPerStep / elapsed) + ' tok/sn';
+      $('#st-elapsed').textContent = fmtDur(elapsed);
+      if (total !== Infinity) {
+        $('#st-eta').textContent = fmtDur((total - step) * elapsed / step);
+        setBar(step / total);
+      } else { $('#st-eta').textContent = budget === Infinity ? 'siz durdurana kadar' : 'hesaplanıyor'; setBar(0); }
+      drawChart();
+    }
+    if (now - lastSample > 40000 || step === 30) { lastSample = now; await doSample(); }
+    if (now - lastSave > 300000) {
+      lastSave = now;
+      rec.stats.loss = ema; rec.stats.lossHist = Train.hist.slice(-1500); rec.updated = Date.now();
+      try { await DB.save(rec); } catch (e) { console.warn(e); }
+    }
+  }
+  rec.stats.seconds += (performance.now() - t0) / 1000;
+  rec.stats.loss = ema;
+  rec.stats.lossHist = Train.hist.slice(-1500);
+  setBar(1);
+  drawChart();
+  if (step > 0) await doSample();
+}
+
+async function runTraining(job) {
+  if (Train.running) return;
+  Train.running = true; Train.stopReq = false; Train.hist = [];
+  $('#create-form').classList.add('hidden');
+  $('#train-panel').classList.remove('hidden');
+  $('#tr-done').classList.add('hidden');
+  $('#tr-done-msg').textContent = '✅ Model kaydedildi!';
+  $('#btn-done-chat').classList.remove('hidden');
+  $('#btn-stop').classList.remove('hidden');
+  $('#btn-stop').disabled = false;
+  $('#tr-sample').textContent = 'Henüz örnek yok...';
+  ['#st-step', '#st-loss', '#st-qual', '#st-speed', '#st-eta'].forEach((s) => ($(s).textContent = '–'));
+  setBar(0); drawChart();
+  try { if (navigator.wakeLock) Train.wake = await navigator.wakeLock.request('screen'); } catch (e) { /* desteklenmiyor */ }
+  let rec = null;
+  try {
+    const preset = PRESETS[job.preset];
+    if (job.continueId) {
+      rec = await DB.getFull(job.continueId);
+      if (!rec) throw new Error('Model bulunamadı');
+      $('#tr-title').textContent = 'Eğitime devam: ' + rec.name;
+    } else {
+      const parsed = job.parsed;
+      $('#tr-title').textContent = 'Eğitim: ' + job.name;
+      setPhase('Belgeler parçalara ayrılıyor ve arama dizini kuruluyor...');
+      await new Promise((r) => setTimeout(r, 30));
+      const chunks = chunkDocs(parsed.docs);
+      const cidx = chunks.length ? new TextIndex(chunks.map((c) => c.t)) : null;
+      const qa = parsed.qa.map((p) => {
+        let ctx = null;
+        if (cidx) { const h = cidx.search(p.q, 1)[0]; if (h && h.s >= 0.2) ctx = chunks[h.i].t; }
+        return { q: p.q, a: p.a, src: p.src, ctx };
+      });
+      const vocab = autoVocab(parsed.chars, preset);
+      const w0 = new EngineWorker();
+      Train.pool = [w0];
+      const prep = await w0.run({ type: 'prep', docs: parsed.docs.map((d) => d.text), qa, vocabSize: vocab, T: preset.T }, null, (pm) => { setPhase(pm.phase); setBar(pm.frac); });
+      w0.terminate();
+      if (Train.stopReq) throw new Error('İptal edildi');
+      const cfg = { V: TOK_BASE + prep.merges.length / 2, T: preset.T, C: preset.C, L: preset.L, NH: preset.NH };
+      rec = {
+        id: uid(), name: job.name, created: Date.now(), updated: Date.now(), preset: job.preset, cfg,
+        merges: prep.merges, params: initParams(cfg, (Date.now() & 0xffff) + 1),
+        docTokens: prep.docTokens, qaTokens: prep.qaTokens, qaStarts: prep.qaStarts,
+        qa: qa.map(({ q, a, src }) => ({ q, a, src })), chunks,
+        stats: { files: parsed.files.filter((f) => f.status === 'ok').length, chars: parsed.chars, tokens: prep.docTokens.length + prep.qaTokens.length, steps: 0, tokensSeen: 0, seconds: 0, loss: null, lossHist: [] },
+      };
+      setPhase(`Sözlük hazır: ${fmtNum(cfg.V)} token · Veri: ${fmtNum(rec.stats.tokens)} token · Model: ${fmtParams(countParams(cfg))} parametre`);
+    }
+    await trainModel(rec, PRESETS[rec.preset] || preset, job.minutes, job.cores, !!job.continueId);
+    setPhase('Kaydediliyor...');
+    rec.updated = Date.now();
+    await DB.save(rec);
+    Train.lastRecId = rec.id;
+    setPhase(`Tamamlandı. ${fmtNum(rec.stats.steps)} adım, son kayıp ${rec.stats.loss != null ? rec.stats.loss.toFixed(3) : '–'} (${qualityLabel(rec.stats.loss)})`);
+    $('#tr-done').classList.remove('hidden');
+    toast('Model kaydedildi: ' + rec.name, 'ok');
+  } catch (e) {
+    console.error(e);
+    if (rec && rec.stats && rec.stats.steps > 0) {
+      try { await DB.save(rec); Train.lastRecId = rec.id; $('#tr-done').classList.remove('hidden'); } catch (e2) { /* yok */ }
+    }
+    setPhase('Hata: ' + e.message.split('\n')[0]);
+    toast('Eğitim hatası: ' + e.message.split('\n')[0], 'err');
+    if (!rec || !rec.stats || !rec.stats.steps) {
+      $('#tr-done-msg').textContent = '❌ Eğitim tamamlanamadı, model kaydedilmedi.';
+      $('#btn-done-chat').classList.add('hidden');
+      $('#tr-done').classList.remove('hidden');
+    }
+  } finally {
+    for (const w of Train.pool) w.terminate();
+    Train.pool = [];
+    Train.running = false;
+    $('#btn-stop').classList.add('hidden');
+    if (Train.wake) { Train.wake.release().catch(() => {}); Train.wake = null; }
+  }
+}
+
+/* =====================================================================
+   İÇE / DIŞA AKTARMA (.yzm dosya biçimi)
+   [ 'YZM1' | uint32 başlık uzunluğu | JSON başlık | dolgu | ikili diziler ]
+   ===================================================================== */
+async function exportModel(id) {
+  const rec = await DB.getFull(id);
+  const arrays = [['params', rec.params], ['docTokens', rec.docTokens], ['qaTokens', rec.qaTokens], ['qaStarts', rec.qaStarts]];
+  const meta = {};
+  for (const k of Object.keys(rec)) if (!DATA_KEYS.includes(k)) meta[k] = rec[k];
+  const header = { format: 'yerel-yz-model', version: 1, meta, merges: rec.merges, qa: rec.qa, chunks: rec.chunks, arrays: [] };
+  let off = 0;
+  for (const [name, arr] of arrays) {
+    const type = arr instanceof Float32Array ? 'f32' : arr instanceof Uint16Array ? 'u16' : 'i32';
+    header.arrays.push({ name, type, length: arr.length, offset: off });
+    off += arr.byteLength; off += (4 - (off % 4)) % 4;
+  }
+  const hb = new TextEncoder().encode(JSON.stringify(header));
+  const pre = new Uint8Array(8);
+  pre.set([0x59, 0x5A, 0x4D, 0x31]); // YZM1
+  new DataView(pre.buffer).setUint32(4, hb.length, true);
+  const pad = (4 - ((8 + hb.length) % 4)) % 4;
+  const parts = [pre, hb, new Uint8Array(pad)];
+  for (const [, arr] of arrays) {
+    parts.push(new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength));
+    const p = (4 - (arr.byteLength % 4)) % 4; if (p) parts.push(new Uint8Array(p));
+  }
+  const blob = new Blob(parts, { type: 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = rec.name.replace(/[\\/:*?"<>|]+/g, '_') + '.yzm';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  toast(`Dışa aktarıldı: ${a.download} (${fmtBytes(blob.size)})`, 'ok');
+}
+
+async function importModelFile(file) {
+  const buf = await file.arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  if (!(u8[0] === 0x59 && u8[1] === 0x5A && u8[2] === 0x4D && u8[3] === 0x31)) throw new Error(file.name + ': geçerli bir .yzm model dosyası değil');
+  const hlen = new DataView(buf).getUint32(4, true);
+  const header = JSON.parse(new TextDecoder().decode(u8.subarray(8, 8 + hlen)));
+  if (header.format !== 'yerel-yz-model') throw new Error('Bilinmeyen model biçimi');
+  const base = 8 + hlen + ((4 - ((8 + hlen) % 4)) % 4);
+  const rec = Object.assign({}, header.meta, { merges: header.merges, qa: header.qa, chunks: header.chunks });
+  for (const a of header.arrays) {
+    const C = a.type === 'f32' ? Float32Array : a.type === 'u16' ? Uint16Array : Int32Array;
+    rec[a.name] = new C(buf.slice(base + a.offset, base + a.offset + a.length * C.BYTES_PER_ELEMENT));
+  }
+  if (rec.params.length !== countParams(rec.cfg)) throw new Error('Model dosyası bozuk (parametre sayısı uyuşmuyor)');
+  const existing = await DB.listMeta();
+  if (existing.some((m) => m.id === rec.id)) rec.id = uid();
+  if (existing.some((m) => m.name === rec.name)) rec.name += ' (içe aktarıldı)';
+  await DB.save(rec);
+  return rec;
+}
+
+/* =====================================================================
+   MODELLERİM EKRANI
+   ===================================================================== */
+async function renderModels() {
+  const list = (await DB.listMeta()).sort((a, b) => b.updated - a.updated);
+  const el = $('#model-list');
+  if (!DB.ok) $('#storage-note').innerHTML = '<span class="warn">⚠ Tarayıcı yerel depoya izin vermiyor. Modeller sayfa kapanınca silinir, lütfen dışa aktararak kaydedin.</span>';
+  if (!list.length) {
+    el.innerHTML = '<div class="empty">Henüz model yok.<br><br><button class="btn primary" data-go="create">🧠 İlk modelini oluştur</button> veya bir .yzm dosyasını içe aktar.</div>';
+    return;
+  }
+  el.innerHTML = list.map((m) => `
+    <div class="mcard" data-id="${esc(m.id)}">
+      <h3>${esc(m.name)}</h3>
+      <div class="mmeta">
+        <span>Boyut: <b>${esc((PRESETS[m.preset] || {}).label || '?')} · ${fmtParams(m.nParams)} parametre</b></span>
+        <span>Eğitim: <b>${fmtDur(m.stats.seconds)}</b> (${fmtNum(m.stats.steps)} adım)</span>
+        <span>Kayıp: <b>${m.stats.loss != null ? m.stats.loss.toFixed(3) : '–'}</b> · ${esc(qualityLabel(m.stats.loss))}</span>
+        <span>Veri: <b>${fmtNum(m.stats.files)} dosya, ${fmtNum(m.stats.chars)} karakter</b></span>
+        <span>Soru-cevap: <b>${fmtNum(m.nQA)}</b> · Belge parçası: <b>${fmtNum(m.nChunks)}</b></span>
+        <span>Dosya boyutu: <b>~${fmtBytes(m.bytes)}</b></span>
+        <span>Güncellendi: <b>${fmtDate(m.updated)}</b></span>
+      </div>
+      <div class="mbtns">
+        <button class="btn primary sm" data-act="chat">💬 Sohbet Et</button>
+        <button class="btn sm" data-act="export">⬇ Dışa Aktar</button>
+        <button class="btn sm" data-act="continue">⏩ Eğitime Devam Et</button>
+        <button class="btn sm" data-act="rename">✏️ Yeniden Adlandır</button>
+        <button class="btn danger sm" data-act="delete">🗑 Sil</button>
+      </div>
+    </div>`).join('');
+}
+
+/* =====================================================================
+   SOHBET
+   ===================================================================== */
+const Chat = { worker: null, id: null, rec: null, qaIdx: null, chunkIdx: null, busy: false, curRid: null, loading: null };
+
+async function refreshChatModels(selectId) {
+  const list = (await DB.listMeta()).sort((a, b) => b.updated - a.updated);
+  const sel = $('#chat-model');
+  sel.innerHTML = list.length ? list.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('') : '<option value="">(model yok)</option>';
+  const want = selectId || Chat.id || (list[0] && list[0].id);
+  if (want && list.some((m) => m.id === want)) sel.value = want;
+  if (!list.length) {
+    $('#chat-log').innerHTML = '';
+    addSys('Henüz bir modelin yok. Önce "Model Oluştur" bölümünden bir model eğit veya "İçe / Dışa Aktar" bölümünden bir .yzm dosyası yükle.');
+    Chat.id = null; Chat.rec = null;
+    return;
+  }
+  if (sel.value !== Chat.id) await loadChatModel(sel.value);
+}
+
+function loadChatModel(id) {
+  Chat.id = id; Chat.rec = null;
+  Chat.loading = _loadChatModel(id);
+  return Chat.loading;
+}
+async function _loadChatModel(id) {
+  $('#chat-log').innerHTML = '';
+  const sys = addSys('Model yükleniyor...');
+  try {
+    const rec = await DB.getFull(id);
+    if (!Chat.worker) Chat.worker = new EngineWorker();
+    await Chat.worker.run({ type: 'loadModel', cfg: rec.cfg, params: rec.params, merges: rec.merges });
+    Chat.qaIdx = rec.qa.length ? new TextIndex(rec.qa.map((p) => p.q)) : null;
+    Chat.chunkIdx = rec.chunks.length ? new TextIndex(rec.chunks.map((c) => c.t)) : null;
+    if (Chat.id !== id) return; // bu arada başka model seçildi
+    Chat.rec = rec;
+    sys.textContent = `"${rec.name}" hazır. ${fmtParams(rec.params.length)} parametre, ${fmtNum(rec.qa.length)} soru-cevap, ${fmtNum(rec.chunks.length)} belge parçası. ` +
+      `Eğitim kaybı: ${rec.stats.loss != null ? rec.stats.loss.toFixed(2) : '–'} (${qualityLabel(rec.stats.loss)}).` +
+      (rec.qa.length ? '' : '\nİpucu: Bu model yalnızca belgelerle eğitildi. Sorulara verindeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için eğitim verisine soru-cevap örnekleri ekle.');
+  } catch (e) {
+    sys.textContent = 'Model yüklenemedi: ' + e.message;
+  }
+}
+
+function addSys(text) {
+  const d = document.createElement('div');
+  d.className = 'msg sys'; d.textContent = text;
+  $('#chat-log').appendChild(d);
+  scrollChat();
+  return d;
+}
+function addMsg(role, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  d.innerHTML = role === 'bot' ? '<div class="badge"></div><div class="body"></div><div class="src"></div><div class="act"></div>' : '<div class="body"></div>';
+  $('.body', d).textContent = text;
+  $('#chat-log').appendChild(d);
+  scrollChat();
+  return d;
+}
+function scrollChat() { const l = $('#chat-log'); l.scrollTop = l.scrollHeight; }
+function setBadge(d, cls, text) { const b = $('.badge', d); b.className = 'badge ' + cls; b.textContent = text; }
+
+function tidyGenerated(t) {
+  t = t.trim();
+  if (!/[.!?…)"'»]$/.test(t)) {
+    const m = t.match(/^[\s\S]*[.!?…](?=\s|$)/);
+    if (m && m[0].length > t.length * 0.4) t = m[0];
+  }
+  return t;
+}
+
+async function generateInto(d, question, docHits, lowConf) {
+  const rec = Chat.rec, T = rec.cfg.T;
+  const temp = parseFloat($('#chat-temp').value), maxNew = parseInt($('#chat-len').value, 10);
+  const ctxHit = docHits[0] && docHits[0].s >= 0.2 ? rec.chunks[docHits[0].i] : null;
+  let parts, stop;
+  if (rec.qa.length) {
+    parts = [];
+    if (ctxHit) parts.push({ special: TOK_BEL }, { text: ctxHit.t, max: Math.floor(T * 0.4) });
+    parts.push({ special: TOK_KUL }, { text: question, max: Math.floor(T * 0.25), keepEnd: true }, { special: TOK_ASI });
+    stop = [TOK_SON, TOK_KUL];
+  } else {
+    parts = [];
+    if (ctxHit) parts.push({ text: ctxHit.t, max: Math.floor(T * 0.45) }, { special: TOK_SON });
+    parts.push({ text: question.trim() + '\n', max: Math.floor(T * 0.3), keepEnd: true });
+    stop = [TOK_SON];
+  }
+  setBadge(d, lowConf ? 'low' : 'gen', lowConf ? '✨ Model üretti · düşük güven (verinde bu konu az geçiyor)' : '✨ Model üretti');
+  const body = $('.body', d);
+  body.classList.add('typing');
+  body.textContent = '';
+  const { rid, promise } = Chat.worker.call({ type: 'gen', parts, stop, temperature: temp, maxNew, repPenalty: 1.15, topK: 40, topP: 0.92 }, null,
+    (m) => { body.textContent = m.text; scrollChat(); });
+  Chat.curRid = rid;
+  try {
+    const r = await promise;
+    const t = tidyGenerated(r.text);
+    body.textContent = t || '(Model bir cevap üretemedi. Daha uzun eğitim veya daha fazla veri gerekebilir.)';
+    if (ctxHit) $('.src', d).textContent = 'Kullanılan bağlam: ' + ctxHit.s;
+  } finally {
+    body.classList.remove('typing');
+    Chat.curRid = null;
+  }
+}
+
+async function sendChat() {
+  const ta = $('#chat-text');
+  const text = ta.value.trim();
+  if (!text || Chat.busy) return;
+  if (!Chat.rec && Chat.loading) await Chat.loading;
+  if (!Chat.rec) { toast('Önce bir model seç veya oluştur.', 'err'); return; }
+  ta.value = ''; autoGrow();
+  addMsg('user', text);
+  const d = addMsg('bot', '');
+  Chat.busy = true;
+  $('#chat-send').classList.add('hidden'); $('#chat-stop').classList.remove('hidden');
+  try {
+    await answer(d, text, $('#chat-mode').value);
+  } catch (e) {
+    $('.body', d).textContent = 'Hata: ' + e.message;
+  } finally {
+    Chat.busy = false;
+    $('#chat-send').classList.remove('hidden'); $('#chat-stop').classList.add('hidden');
+    scrollChat();
+  }
+}
+
+async function answer(d, text, mode) {
+  const rec = Chat.rec;
+  const qaHit = Chat.qaIdx ? Chat.qaIdx.search(text, 1)[0] : null;
+  const qaScore = qaHit ? qaHit.s : 0;
+  const docHits = Chat.chunkIdx ? Chat.chunkIdx.search(text, 3) : [];
+  const docScore = docHits[0] ? docHits[0].s : 0;
+  const showQA = () => {
+    const p = rec.qa[qaHit.i];
+    setBadge(d, 'exact', qaScore > 0.97 ? '📚 Eğitim verisinden (birebir eşleşme)' : `📚 Eğitim verisinden (benzer soru, %${Math.round(qaScore * 100)} eşleşme)`);
+    $('.body', d).textContent = p.a;
+    $('.src', d).textContent = (qaScore > 0.97 ? '' : 'Eşleşen soru: "' + p.q + '" · ') + 'Kaynak: ' + p.src;
+    addRegenButton(d, text, docHits);
+  };
+  const showDocs = (unsure) => {
+    const ans = extractiveAnswer(Chat.chunkIdx, rec.chunks, text, docHits);
+    if (!ans || !ans.text) return false;
+    if (unsure) setBadge(d, 'low', '🔎 Tam emin değilim, verindeki en yakın bilgi');
+    else setBadge(d, 'exact', '🔎 Belgelerinden bulundu');
+    $('.body', d).textContent = ans.text;
+    $('.src', d).textContent = 'Kaynak: ' + ans.sources.join(', ');
+    addRegenButton(d, text, docHits);
+    return true;
+  };
+  if (mode === 'gen') return generateInto(d, text, docHits, false);
+  if (mode === 'search') {
+    if (qaScore >= 0.3 && qaScore >= docScore) return showQA();
+    if (docScore >= 0.08 && showDocs()) return;
+    setBadge(d, 'low', '🔎 Bulunamadı');
+    $('.body', d).textContent = 'Verilerinde bu soruyla ilgili bir bilgi bulamadım.';
+    return;
+  }
+  // Akıllı (hibrit) mod: en güvenilir kaynağı seç
+  if (qaScore >= 0.35 && qaScore >= docScore * 0.9) return showQA();
+  if (docScore >= 0.12 && showDocs()) return;
+  if (qaScore >= 0.2) return generateInto(d, text, docHits, true);
+  if (docScore >= 0.05 && showDocs(true)) return;
+  // verinde ilgili hiçbir şey yok: uydurmak yerine dürüstçe söyle
+  setBadge(d, 'low', '🤔 Verinde bulunamadı');
+  $('.body', d).textContent = 'Eğitim verilerinde bu konuyla ilgili bir bilgi bulamadım. Ben yalnızca bana verdiğin verilerden öğrendiklerimi bilebilirim.';
+  const act = $('.act', d);
+  act.innerHTML = '<button class="btn sm">✨ Yine de model bir şey üretsin</button>';
+  $('button', act).onclick = async () => {
+    if (Chat.busy) return;
+    act.innerHTML = '';
+    const nd = addMsg('bot', '');
+    Chat.busy = true;
+    try { await generateInto(nd, text, docHits, true); } catch (e) { $('.body', nd).textContent = 'Hata: ' + e.message; } finally { Chat.busy = false; }
+  };
+}
+
+function addRegenButton(d, text, docHits) {
+  const act = $('.act', d);
+  act.innerHTML = '<button class="btn sm">✨ Bunu modelin kendisi üretsin</button>';
+  $('button', act).onclick = async () => {
+    if (Chat.busy) return;
+    act.innerHTML = '';
+    const nd = addMsg('bot', '');
+    Chat.busy = true;
+    $('#chat-send').classList.add('hidden'); $('#chat-stop').classList.remove('hidden');
+    try { await generateInto(nd, text, docHits, false); }
+    catch (e) { $('.body', nd).textContent = 'Hata: ' + e.message; }
+    finally { Chat.busy = false; $('#chat-send').classList.remove('hidden'); $('#chat-stop').classList.add('hidden'); }
+  };
+}
+
+function autoGrow() { const ta = $('#chat-text'); ta.style.height = 'auto'; ta.style.height = Math.min(180, ta.scrollHeight) + 'px'; }
+
+/* =====================================================================
+   OLUŞTUR EKRANI - klasör seçimi
+   ===================================================================== */
+async function onFilesChosen(fileList, label) {
+  const files = Array.from(fileList);
+  if (!files.length) return;
+  const sum = $('#file-summary');
+  sum.innerHTML = '<p class="muted">Dosyalar okunuyor...</p>';
+  $('#btn-start').disabled = true;
+  const parsed = await readFiles(files, (i, n) => { sum.innerHTML = `<p class="muted">Dosyalar okunuyor... ${i}/${n}</p>`; });
+  Train.parsed = parsed;
+  $('#folder-label').textContent = label;
+  if (!$('#in-name').value.trim()) $('#in-name').value = label.replace(/^📁\s*/, '').replace(/\s*\(.*$/, '');
+  const okFiles = parsed.files.filter((f) => f.status === 'ok');
+  const rows = parsed.files.slice().sort((a, b) => (a.status === 'ok' ? 0 : 1) - (b.status === 'ok' ? 0 : 1)).slice(0, 1000).map((f) => `
+    <tr><td>${esc(f.name)}</td><td>${esc(f.kind)}</td><td>${f.status === 'ok' ? fmtNum(f.chars) : ''}</td><td>${f.nQA ? fmtNum(f.nQA) : ''}</td>
+    <td class="${f.status === 'ok' ? (f.note ? 'warn' : 'ok') : 'bad'}">${f.status === 'ok' ? (f.note ? '⚠ ' + esc(f.note) : '✓ Kullanılacak') : '✗ ' + esc(f.note)}</td></tr>`).join('');
+  let notice = '';
+  if (!parsed.chars) notice = '<div class="notice">Kullanılabilir metin bulunamadı. Lütfen .txt, .md, .docx gibi metin dosyaları içeren bir klasör seç.</div>';
+  else if (parsed.chars < 5000) notice = '<div class="notice">Veri çok az (5.000 karakterden az). Model çalışır ama dil yeteneği sınırlı kalır. Daha fazla metin veya soru-cevap eklemen önerilir.</div>';
+  else if (!parsed.qa.length) notice = '<div class="notice">Soru-cevap verisi bulunamadı. Model belgelerinden dil öğrenir ve sorulara belgelerindeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için "Soru: / Cevap:" biçiminde bir dosya eklemen önerilir.</div>';
+  sum.innerHTML = `
+    <div class="sumgrid">
+      <div><span>Kullanılacak dosya</span><b>${fmtNum(okFiles.length)} / ${fmtNum(parsed.files.length)}</b></div>
+      <div><span>Toplam metin</span><b>${fmtNum(parsed.chars)} karakter</b></div>
+      <div><span>Soru-cevap çifti</span><b>${fmtNum(parsed.qa.length)}</b></div>
+      <div><span>Belge</span><b>${fmtNum(parsed.docs.length)}</b></div>
+    </div>
+    <div class="ftable"><table><thead><tr><th>Dosya</th><th>Tür</th><th>Karakter</th><th>S-C</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>${notice}`;
+  $('#btn-start').disabled = !parsed.chars;
+  updatePresetInfo();
+}
+
+function updatePresetInfo() {
+  const chars = Train.parsed ? Train.parsed.chars : 200000;
+  for (const el of $$('.pinfo')) {
+    const p = PRESETS[el.dataset.p];
+    const V = autoVocab(chars, p);
+    el.textContent = `${fmtParams(countParams({ V, T: p.T, C: p.C, L: p.L, NH: p.NH }))} parametre · ${p.L} katman · bağlam ${p.T} token`;
+  }
+}
+
+function defaultCores() { const hc = navigator.hardwareConcurrency || 4; return Math.max(1, Math.min(hc - 1, 8)); }
+
+/* =====================================================================
+   OLAYLAR / BAŞLANGIÇ
+   ===================================================================== */
+function show(name) {
+  $$('.screen').forEach((s) => s.classList.toggle('active', s.id === 'scr-' + name));
+  $$('nav button').forEach((b) => b.classList.toggle('active', b.dataset.go === name));
+  if (name === 'models') renderModels();
+  if (name === 'chat') refreshChatModels().then(() => $('#chat-text').focus());
+}
+
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) { show(go.dataset.go); return; }
+  const act = e.target.closest('[data-act]');
+  if (act) modelAction(act.closest('.mcard').dataset.id, act.dataset.act);
+});
+
+async function modelAction(id, act) {
+  const meta = await DB.getMeta(id);
+  if (!meta) return;
+  try {
+    if (act === 'chat') { show('chat'); await refreshChatModels(id); if (Chat.id !== id) { $('#chat-model').value = id; await loadChatModel(id); } }
+    else if (act === 'export') await exportModel(id);
+    else if (act === 'rename') {
+      const n = prompt('Yeni model adı:', meta.name);
+      if (n && n.trim()) { meta.name = n.trim().slice(0, 60); await DB.saveMeta(meta); renderModels(); if (Chat.id === id) Chat.id = null; }
+    } else if (act === 'delete') {
+      if (confirm(`"${meta.name}" modeli kalıcı olarak silinsin mi?\nDışa aktarmadıysan bu işlem geri alınamaz.`)) {
+        await DB.del(id); if (Chat.id === id) { Chat.id = null; Chat.rec = null; } renderModels(); toast('Model silindi');
+      }
+    } else if (act === 'continue') {
+      if (Train.running) { toast('Zaten bir eğitim sürüyor.', 'err'); return; }
+      const dlg = $('#dlg-continue');
+      $('#dlg-cont-name').textContent = `"${meta.name}" — şimdiye kadar ${fmtDur(meta.stats.seconds)} eğitildi, kayıp ${meta.stats.loss != null ? meta.stats.loss.toFixed(3) : '–'}. Aynı veriyle eğitmeye devam eder.`;
+      dlg.returnValue = '';
+      dlg.showModal();
+      dlg.onclose = () => {
+        if (dlg.returnValue !== 'ok') return;
+        show('create');
+        runTraining({ continueId: id, preset: meta.preset, minutes: parseInt($('#dlg-cont-min').value, 10), cores: parseInt($('#in-cores').value, 10) });
+      };
+    }
+  } catch (e) { toast('Hata: ' + e.message, 'err'); }
+}
+
+function init() {
+  // çekirdek seçimi
+  const hc = navigator.hardwareConcurrency || 4;
+  $('#in-cores').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}${i + 1 === defaultCores() ? ' (önerilen)' : ''}</option>`).join('');
+  $('#in-cores').value = defaultCores();
+  updatePresetInfo();
+
+  $('#btn-folder').onclick = () => $('#in-folder').click();
+  $('#btn-files').onclick = () => $('#in-files').click();
+  $('#in-folder').onchange = (e) => {
+    const f = e.target.files;
+    if (!f.length) return;
+    const root = (f[0].webkitRelativePath || '').split('/')[0] || 'Klasör';
+    onFilesChosen(f, '📁 ' + root + ` (${f.length} dosya)`);
+    e.target.value = '';
+  };
+  $('#in-files').onchange = (e) => {
+    const f = e.target.files;
+    if (!f.length) return;
+    onFilesChosen(f, f.length === 1 ? f[0].name.replace(/\.[^.]+$/, '') : `${f.length} dosya`);
+    e.target.value = '';
+  };
+  $('#btn-start').onclick = () => {
+    if (!Train.parsed || !Train.parsed.chars) return;
+    const name = $('#in-name').value.trim() || 'Modelim';
+    runTraining({
+      name, parsed: Train.parsed, preset: $('input[name=preset]:checked').value,
+      minutes: parseInt($('#in-minutes').value, 10), cores: parseInt($('#in-cores').value, 10),
+    });
+  };
+  $('#btn-stop').onclick = () => {
+    Train.stopReq = true;
+    $('#btn-stop').disabled = true;
+    setPhase('Durduruluyor... mevcut adım bitince kaydedilecek.');
+  };
+  $('#btn-done-chat').onclick = () => { show('chat'); refreshChatModels(Train.lastRecId).then(() => { if (Chat.id !== Train.lastRecId && Train.lastRecId) { $('#chat-model').value = Train.lastRecId; loadChatModel(Train.lastRecId); } }); };
+  $('#btn-done-models').onclick = () => show('models');
+  $('#btn-done-new').onclick = () => { $('#train-panel').classList.add('hidden'); $('#create-form').classList.remove('hidden'); };
+
+  $('#btn-import').onclick = () => $('#in-import').click();
+  $('#in-import').onchange = async (e) => {
+    for (const f of Array.from(e.target.files)) {
+      try { const rec = await importModelFile(f); toast('İçe aktarıldı: ' + rec.name, 'ok'); }
+      catch (err) { toast(err.message, 'err'); }
+    }
+    e.target.value = '';
+    renderModels();
+  };
+
+  $('#chat-model').onchange = (e) => { if (e.target.value) loadChatModel(e.target.value); };
+  $('#chat-send').onclick = sendChat;
+  $('#chat-stop').onclick = () => { if (Chat.curRid) Chat.worker.post({ type: 'abort', target: Chat.curRid }); };
+  $('#chat-clear').onclick = () => { if (Chat.id) loadChatModel(Chat.id); };
+  $('#chat-temp').oninput = (e) => { $('#chat-temp-v').textContent = (+e.target.value).toFixed(2); };
+  $('#chat-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
+  $('#chat-text').addEventListener('input', autoGrow);
+  $$('input[name=preset]').forEach((r) => r.addEventListener('change', updatePresetInfo));
+  window.addEventListener('resize', () => { if (!$('#train-panel').classList.contains('hidden')) drawChart(); });
+  window.addEventListener('beforeunload', (e) => { if (Train.running) { e.preventDefault(); e.returnValue = ''; } });
+  show('home');
+}
+
+DB.open().then(init);
+</script>
+</body>
+</html>

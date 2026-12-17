@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><body><pre id="o">çalışıyor...</pre>
+<script src="../src/engine.js"></script>
+<script>
+const out=[];const log=s=>{out.push(s);document.getElementById('o').textContent=out.join('\n');};
+function gradcheck(){
+  const cfg={V:300,T:8,C:8,L:2,NH:2};
+  const tr=new GPTTrainer(cfg,2);
+  const p=initParams(cfg,7); const r=makeRng(3);
+  for(let i=0;i<p.length;i++) p[i]+=r.normal()*0.3;
+  tr.params.set(p);
+  for(let i=0;i<16;i++){tr.inputs[i]=Math.floor(r()*300);tr.targets[i]=Math.floor(r()*300);}
+  tr.forward(); tr.backward(); const g=tr.grads.slice();
+  const shapes=paramShapes(cfg); let off=0, worst=0;
+  for(const [name,n] of shapes){
+    let w=0;
+    for(let k=0;k<4;k++){
+      const i=off+Math.floor(r()*n); const orig=tr.params[i]; const eps=1e-2;
+      tr.params[i]=orig+eps; const lp=tr.forward(); tr.params[i]=orig-eps; const lm=tr.forward(); tr.params[i]=orig;
+      const num=(lp-lm)/(2*eps); const err=Math.abs(num-g[i])/Math.max(1e-3,Math.abs(num)+Math.abs(g[i]));
+      w=Math.max(w,err);
+    }
+    log(name.padEnd(10)+' max göreli hata '+w.toExponential(2)); worst=Math.max(worst,w); off+=n;
+  }
+  log('EN KÖTÜ: '+worst.toExponential(2));
+}
+function bench(){
+  const cfg={V:3000,T:128,C:128,L:3,NH:4};
+  const tr=new GPTTrainer(cfg,4); tr.params.set(initParams(cfg,1));
+  for(let i=0;i<tr.inputs.length;i++){tr.inputs[i]=i%3000;tr.targets[i]=(i+1)%3000;}
+  tr.forward();tr.backward();
+  const t0=performance.now(); for(let k=0;k<2;k++){tr.forward();tr.backward();}
+  const dt=(performance.now()-t0)/2; const n=countParams(cfg);
+  log('Küçük model: '+n+' parametre, adım '+dt.toFixed(0)+' ms, '+(512/dt*1000).toFixed(0)+' token/sn/çekirdek, ~'+(6*n*512/dt/1e6).toFixed(2)+' GFLOP/s');
+}
+function overfit(){
+  const text='Merhaba dünya. Yapay zeka öğreniyor. '.repeat(30);
+  const merges=trainBPE([text],300); const tk=new Tokenizer(merges);
+  const ids=tk.encode(text); log('BPE: '+merges.length/2+' birleşim, '+text.length+' karakter -> '+ids.length+' token; geri çözüm doğru: '+(tk.decode(ids)===text));
+  const cfg={V:tk.vocabSize,T:32,C:32,L:2,NH:2}; const tr=new GPTTrainer(cfg,4);
+  const p=initParams(cfg,5), m=new Float32Array(p.length), v=new Float32Array(p.length), rg=decayRanges(cfg);
+  let loss;
+  for(let s=1;s<=150;s++){ tr.params.set(p);
+    for(let b=0;b<4;b++){const st=Math.floor(Math.random()*(ids.length-33));for(let t=0;t<32;t++){tr.inputs[b*32+t]=ids[st+t];tr.targets[b*32+t]=ids[st+t+1];}}
+    loss=tr.forward(); tr.backward(); adamw(p,tr.grads,m,v,3e-3,s,rg,0.0);
+    if(s===1||s%50===0) log('  adım '+s+' kayıp '+loss.toFixed(3));
+  }
+  const inf=new GPTInfer(cfg,p); const pr=tk.encode('Merhaba'); let lg; for(const x of pr) lg=inf.step(x);
+  const gen=[]; for(let i=0;i<20;i++){const nx=sampleLogits(lg,{temperature:0},null,null);gen.push(nx);lg=inf.step(nx);}
+  log('Üretim: "Merhaba'+tk.decode(gen)+'"');
+}
+setTimeout(()=>{try{gradcheck();overfit();bench();log('BİTTİ');}catch(e){log('HATA '+e.stack)}},50);
+</script>

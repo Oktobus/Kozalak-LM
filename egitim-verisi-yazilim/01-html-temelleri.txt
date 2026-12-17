@@ -1,0 +1,417 @@
+Soru: HTML nedir?
+Cevap: HTML (HyperText Markup Language), web sayfalarının iskeletini oluşturan işaretleme dilidir. Bir programlama dili değildir; sayfadaki başlık, paragraf, resim, bağlantı ve form gibi içerikleri etiketlerle tanımlar. Tarayıcı HTML kodunu okuyarak sayfayı ekrana çizer. Görünüm CSS ile, davranış ise JavaScript ile eklenir.
+
+Soru: HTML ne demek?
+Cevap: HTML, "HyperText Markup Language" yani "Hiper Metin İşaretleme Dili" demektir. Web sayfalarının yapısını ve içeriğini etiketlerle tanımlayan dildir.
+
+Soru: HTML bir programlama dili mi?
+Cevap: Hayır. HTML bir işaretleme dilidir. Değişken, döngü veya koşul gibi programlama yapıları yoktur. Sadece içeriğin yapısını ve anlamını tanımlar. Mantık ve etkileşim için JavaScript, sunucu tarafı işlemler için PHP gibi diller kullanılır.
+
+Soru: Temel bir HTML sayfası nasıl yazılır?
+Cevap: Her HTML sayfası şu iskeletle başlar:
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayfa Başlığı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Merhaba Dünya</h1>
+  <p>İlk web sayfam.</p>
+  <script src="app.js"></script>
+</body>
+</html>
+Head bölümü sayfa hakkındaki bilgileri, body bölümü ise ekranda görünen içeriği barındırır.
+
+Soru: HTML sayfa iskeleti nasıl olmalı?
+Cevap: Doğru bir iskelet sırasıyla şunları içerir: <!DOCTYPE html> bildirimi, lang özelliği verilmiş <html> etiketi, içinde meta charset, viewport, title ve CSS bağlantısı olan <head> bölümü, son olarak görünen içeriği taşıyan <body> bölümü. JavaScript dosyaları genellikle body kapanmadan hemen önce veya head içinde defer ile eklenir.
+
+Soru: <!DOCTYPE html> ne işe yarar?
+Cevap: <!DOCTYPE html> bildirimi tarayıcıya sayfanın HTML5 standardıyla yazıldığını söyler. Yazılmazsa tarayıcı "quirks mode" denilen eski uyumluluk moduna geçer ve CSS beklenmedik şekilde davranabilir. Her HTML dosyasının ilk satırı olmalıdır.
+
+Soru: head ve body arasındaki fark nedir?
+Cevap: <head> sayfa hakkındaki bilgileri içerir ve ekranda görünmez: başlık (title), karakter seti, meta açıklamalar, CSS ve JavaScript bağlantıları. <body> ise kullanıcının gördüğü tüm içeriği içerir: başlıklar, paragraflar, resimler, formlar ve menüler.
+
+Soru: meta charset UTF-8 neden önemlidir?
+Cevap: <meta charset="UTF-8"> sayfanın karakter kodlamasını belirtir. Yazılmazsa Türkçe karakterler (ç, ğ, ı, ö, ş, ü) bozuk görünebilir. Head bölümünün en başına yazılmalıdır.
+
+Soru: Türkçe karakterler bozuk görünüyor ne yapmalıyım?
+Cevap: Önce head içinde <meta charset="UTF-8"> olduğundan emin ol. Sonra dosyanı editöründe UTF-8 kodlamasıyla kaydet. PHP kullanıyorsan header('Content-Type: text/html; charset=utf-8'); ekle. Veritabanı kullanıyorsan bağlantıda charset=utf8mb4 kullan.
+
+Soru: viewport meta etiketi ne işe yarar?
+Cevap: <meta name="viewport" content="width=device-width, initial-scale=1.0"> etiketi sayfanın mobil cihazlarda ekran genişliğine göre gösterilmesini sağlar. Bu etiket olmadan telefonlar sayfayı masaüstü genişliğinde çizip küçültür ve media query'ler doğru çalışmaz. Duyarlı (responsive) her tasarımda zorunludur.
+
+Soru: Sitem mobilde çok küçük görünüyor neden?
+Cevap: Büyük ihtimalle head bölümünde viewport meta etiketi eksik. Şunu ekle:
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+Ayrıca sabit genişlikler (örneğin width: 1200px) yerine max-width ve yüzde gibi esnek değerler kullan.
+
+Soru: HTML etiketi nedir?
+Cevap: Etiket (tag), içeriğin ne olduğunu belirten ve köşeli parantezle yazılan işarettir. Çoğu etiketin açılış ve kapanış hali vardır: <p>Metin</p>. Bazı etiketler kendiliğinden kapanır ve içerik almaz: <img>, <br>, <hr>, <input>, <meta>, <link>.
+
+Soru: HTML özelliği (attribute) nedir?
+Cevap: Özellikler etiketlere ek bilgi verir ve açılış etiketinin içine ad="değer" biçiminde yazılır. Örneğin:
+<a href="iletisim.html" target="_blank">İletişim</a>
+<img src="logo.png" alt="Şirket logosu" width="120">
+Burada href, target, src, alt ve width birer özelliktir.
+
+Soru: Başlık etiketleri nelerdir?
+Cevap: HTML'de altı seviye başlık vardır: <h1> en önemli, <h6> en az önemli başlıktır. Her sayfada genellikle tek bir <h1> olmalıdır. Başlıklar sırayla kullanılmalı, h2'den h4'e atlanmamalıdır. Bu hem SEO hem de ekran okuyucular için önemlidir. Başlıkları yazıyı büyütmek için değil, içeriğin hiyerarşisini belirtmek için kullan. Boyutu CSS ile ayarla.
+
+Soru: Paragraf nasıl yazılır?
+Cevap: Paragraflar <p> etiketiyle yazılır:
+<p>Bu bir paragraftır.</p>
+HTML'de kodda bıraktığın boşluklar ve satır sonları ekranda tek boşluğa dönüşür. Satır atlatmak için <br>, yeni paragraf için yeni bir <p> kullanılır.
+
+Soru: HTML'de alt satıra nasıl geçilir?
+Cevap: Paragraf içinde satır atlatmak için <br> etiketi kullanılır: Adres satırı 1<br>Adres satırı 2. Ancak boşluk vermek için art arda <br> kullanmak yanlıştır; aralıkları CSS'teki margin ve padding ile ayarla.
+
+Soru: Bağlantı (link) nasıl oluşturulur?
+Cevap: Bağlantılar <a> etiketi ve href özelliğiyle oluşturulur:
+<a href="https://ornek.com">Siteye git</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a href="#iletisim">Sayfadaki iletişim bölümüne git</a>
+<a href="mailto:info@ornek.com">E-posta gönder</a>
+<a href="tel:+905551234567">Bizi arayın</a>
+
+Soru: Bağlantıyı yeni sekmede nasıl açarım?
+Cevap: target="_blank" özelliğini kullan. Güvenlik için rel="noopener noreferrer" eklemek iyi bir alışkanlıktır:
+<a href="https://ornek.com" target="_blank" rel="noopener noreferrer">Yeni sekmede aç</a>
+
+Soru: Sayfa içinde bir bölüme nasıl link verilir?
+Cevap: Hedef bölüme bir id ver, bağlantıda # ile o id'yi yaz:
+<a href="#hizmetler">Hizmetlerimiz</a>
+...
+<section id="hizmetler">...</section>
+Kaydırmanın yumuşak olması için CSS'e html { scroll-behavior: smooth; } ekleyebilirsin.
+
+Soru: Resim nasıl eklenir?
+Cevap: Resimler <img> etiketiyle eklenir:
+<img src="resimler/manzara.jpg" alt="Gün batımında deniz manzarası" width="800" height="450">
+src resmin yolu, alt ise resim yüklenemezse görünen ve ekran okuyucuların okuduğu açıklamadır. width ve height yazmak, resim yüklenirken sayfanın kaymasını önler. Uzun sayfalarda loading="lazy" ekleyerek resimlerin gerektiğinde yüklenmesini sağlayabilirsin.
+
+Soru: alt özelliği neden önemlidir?
+Cevap: alt metni üç işe yarar: görme engelli kullanıcıların ekran okuyucusu resmi bu metinle tanıtır, resim yüklenemezse yerine bu metin görünür, arama motorları resmin içeriğini bu metinden anlar. Süs amaçlı resimlerde alt="" boş bırakılır.
+
+Soru: Resim görünmüyor neden?
+Cevap: En sık nedenler şunlardır: dosya yolu yanlıştır (klasör adı, büyük-küçük harf veya uzantı hatası), resim dosyası o klasörde değildir ya da yol HTML dosyasının konumuna göre yazılmamıştır. Örneğin HTML dosyası ana klasördeyse ve resim "img" klasöründeyse src="img/resim.jpg" yazılır. Tarayıcıda F12 ile Network sekmesine bakarsan 404 hatası alan dosyayı görürsün.
+
+Soru: Göreli ve mutlak yol arasındaki fark nedir?
+Cevap: Mutlak yol tam adres içerir: https://site.com/img/logo.png. Göreli yol ise mevcut dosyanın konumuna göre yazılır: img/logo.png (aynı seviyedeki img klasörü), ../img/logo.png (bir üst klasördeki img klasörü), /img/logo.png (sitenin kök dizinindeki img klasörü). Kendi sitenin dosyaları için göreli yol tercih edilir.
+
+Soru: Liste nasıl yapılır?
+Cevap: Sırasız liste <ul>, sıralı (numaralı) liste <ol> ile yapılır. Her eleman <li> içine yazılır:
+<ul>
+  <li>Elma</li>
+  <li>Armut</li>
+</ul>
+<ol>
+  <li>Kaydol</li>
+  <li>Giriş yap</li>
+</ol>
+Menüler de genellikle <nav> içinde bir <ul> listesi olarak yazılır.
+
+Soru: Liste başındaki noktaları nasıl kaldırırım?
+Cevap: CSS ile list-style özelliğini kapat:
+ul { list-style: none; padding: 0; margin: 0; }
+Menülerde bu kural neredeyse her zaman kullanılır.
+
+Soru: Tablo nasıl oluşturulur?
+Cevap: Tablolar <table>, satırlar <tr>, başlık hücreleri <th>, veri hücreleri <td> ile yapılır:
+<table>
+  <thead>
+    <tr><th>Ürün</th><th>Fiyat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Kalem</td><td>15 TL</td></tr>
+    <tr><td>Defter</td><td>40 TL</td></tr>
+  </tbody>
+</table>
+Tablolar yalnızca tablo halindeki veriler için kullanılmalı, sayfa düzeni için kullanılmamalıdır.
+
+Soru: Tabloda hücre birleştirme nasıl yapılır?
+Cevap: Yatayda birleştirmek için colspan, dikeyde birleştirmek için rowspan kullanılır:
+<td colspan="2">İki sütunu kaplar</td>
+<td rowspan="3">Üç satırı kaplar</td>
+
+Soru: Tablo kenarlıklarını nasıl güzelleştiririm?
+Cevap: CSS ile:
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+th { background: #f4f4f4; }
+tr:nth-child(even) { background: #fafafa; }
+border-collapse: collapse çift kenarlıkları tek çizgiye indirir.
+
+Soru: Form nasıl oluşturulur?
+Cevap: Formlar <form> etiketiyle oluşturulur. action verinin gönderileceği adresi, method ise gönderim yöntemini belirtir:
+<form action="kaydet.php" method="post">
+  <label for="ad">Adınız</label>
+  <input type="text" id="ad" name="ad" required>
+  <label for="eposta">E-posta</label>
+  <input type="email" id="eposta" name="eposta" required>
+  <button type="submit">Gönder</button>
+</form>
+name özelliği önemlidir; sunucu tarafında veri bu adla alınır, örneğin PHP'de $_POST['ad'].
+
+Soru: İletişim formu nasıl yapılır?
+Cevap: Basit bir iletişim formu:
+<form action="iletisim.php" method="post" class="form">
+  <label for="ad">Ad Soyad</label>
+  <input type="text" id="ad" name="ad" required>
+  <label for="eposta">E-posta</label>
+  <input type="email" id="eposta" name="eposta" required>
+  <label for="mesaj">Mesajınız</label>
+  <textarea id="mesaj" name="mesaj" rows="5" required></textarea>
+  <button type="submit">Gönder</button>
+</form>
+Verileri iletisim.php dosyasında $_POST ile alıp doğruladıktan sonra e-posta olarak gönderebilir veya veritabanına kaydedebilirsin.
+
+Soru: GET ve POST arasındaki fark nedir?
+Cevap: GET verileri adres çubuğunda (URL'de) gönderir: arama.php?kelime=html. Arama ve filtreleme gibi işlemler için uygundur, sayfa yer imlerine eklenebilir. POST ise verileri isteğin gövdesinde gönderir ve URL'de görünmez. Şifre, kayıt ve sipariş gibi veri değiştiren işlemler için POST kullanılır. Hassas veriler asla GET ile gönderilmemelidir.
+
+Soru: label etiketi neden kullanılır?
+Cevap: <label> form alanının ne olduğunu açıklar. for özelliği input'un id'siyle eşleşirse etikete tıklamak alanı seçer. Bu, özellikle küçük checkbox ve radio butonlarında kullanımı kolaylaştırır. Ekran okuyucular da alanı bu etiketle tanıtır. Sadece placeholder kullanmak label'ın yerini tutmaz.
+
+Soru: input türleri nelerdir?
+Cevap: Sık kullanılan input türleri: text (metin), email (e-posta, otomatik doğrulama), password (gizli şifre), number (sayı), tel (telefon, mobilde sayı klavyesi), url, search, date (tarih seçici), time, datetime-local, color (renk seçici), range (kaydırıcı), checkbox (çoklu seçim), radio (tekli seçim), file (dosya yükleme), hidden (gizli değer), submit ve reset. Doğru türü seçmek mobil klavyeyi ve tarayıcı doğrulamasını otomatik ayarlar.
+
+Soru: Checkbox ve radio arasındaki fark nedir?
+Cevap: Checkbox birden fazla seçeneğin işaretlenmesine izin verir. Radio butonlarında ise aynı name değerine sahip gruptan yalnızca biri seçilebilir:
+<input type="radio" name="cinsiyet" id="k" value="kadin"><label for="k">Kadın</label>
+<input type="radio" name="cinsiyet" id="e" value="erkek"><label for="e">Erkek</label>
+<input type="checkbox" name="ilgi[]" value="html" id="i1"><label for="i1">HTML</label>
+PHP'de çoklu checkbox değerlerini dizi olarak almak için name sonuna [] eklenir.
+
+Soru: Açılır liste (select) nasıl yapılır?
+Cevap: <select> ve <option> etiketleriyle:
+<label for="sehir">Şehir</label>
+<select id="sehir" name="sehir">
+  <option value="">Seçiniz</option>
+  <option value="ist">İstanbul</option>
+  <option value="ank" selected>Ankara</option>
+</select>
+selected özelliği varsayılan seçimi belirler. Gruplamak için <optgroup label="..."> kullanılabilir.
+
+Soru: textarea nedir?
+Cevap: <textarea> çok satırlı metin girişi alanıdır. Mesaj ve açıklama gibi uzun metinler için kullanılır: <textarea name="mesaj" rows="5" cols="40"></textarea>. input'tan farklı olarak varsayılan değeri value özelliğine değil, açılış ve kapanış etiketlerinin arasına yazılır. Kullanıcının boyutunu değiştirmesini engellemek için CSS'te resize: none; veya resize: vertical; kullanılır.
+
+Soru: Form doğrulama HTML ile nasıl yapılır?
+Cevap: HTML5 doğrulama özellikleri: required (zorunlu alan), minlength ve maxlength (karakter sınırı), min ve max (sayı ve tarih sınırı), pattern (düzenli ifade), type="email" ve type="url" (biçim kontrolü). Örnek:
+<input type="text" name="tc" pattern="[0-9]{11}" title="11 haneli olmalı" required>
+Önemli: Tarayıcı doğrulaması kolayca atlatılabilir. Veriyi mutlaka sunucu tarafında (PHP) da doğrula.
+
+Soru: placeholder nedir?
+Cevap: placeholder, alan boşken içinde soluk renkte görünen ipucu metnidir: <input type="email" placeholder="ornek@mail.com">. Kullanıcı yazmaya başlayınca kaybolur. Bu yüzden label yerine kullanılmamalıdır, sadece örnek göstermek için kullanılmalıdır.
+
+Soru: button etiketinin type özelliği neden önemli?
+Cevap: Form içindeki <button> varsayılan olarak type="submit" davranır ve formu gönderir. Sadece JavaScript ile bir işlem yapacak butonlara type="button" yazmazsan, tıklanınca form gönderilir ve sayfa yenilenir. Formu sıfırlayan butonlar için type="reset" kullanılır.
+
+Soru: Dosya yükleme formu nasıl yapılır?
+Cevap: Dosya yüklemek için form method="post" olmalı ve enctype="multipart/form-data" eklenmelidir:
+<form action="yukle.php" method="post" enctype="multipart/form-data">
+  <input type="file" name="dosya" accept="image/*">
+  <button type="submit">Yükle</button>
+</form>
+accept özelliği seçilebilecek dosya türlerini sınırlar. PHP tarafında dosyaya $_FILES['dosya'] ile ulaşılır.
+
+Soru: Semantik HTML nedir?
+Cevap: Semantik HTML, içeriğin anlamını belirten etiketleri kullanmaktır. Her şeyi <div> ile yapmak yerine <header>, <nav>, <main>, <section>, <article>, <aside> ve <footer> kullanılır. Faydaları: arama motorları sayfayı daha iyi anlar (SEO), ekran okuyucular kullanıcıyı doğru yönlendirir (erişilebilirlik) ve kod daha okunur olur.
+
+Soru: Semantik etiketler nelerdir?
+Cevap: <header>: sayfanın veya bölümün üst kısmı (logo, menü). <nav>: ana gezinme bağlantıları. <main>: sayfanın ana içeriği, sayfada bir tane olur. <section>: başlığı olan tematik bölüm. <article>: kendi başına anlamlı içerik (blog yazısı, haber, ürün kartı). <aside>: yan içerik (kenar çubuğu, reklam). <footer>: alt bilgi. <figure> ve <figcaption>: açıklamalı görsel. <time>: tarih ve saat.
+
+Soru: Semantik bir sayfa yapısı örneği verir misin?
+Cevap: Örnek yapı:
+<header class="site-header">
+  <a href="/" class="logo">Logo</a>
+  <nav>
+    <ul>
+      <li><a href="/">Ana Sayfa</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="hero"><h1>Başlık</h1></section>
+  <article><h2>Yazı başlığı</h2><p>İçerik...</p></article>
+</main>
+<aside>Popüler yazılar</aside>
+<footer>© 2025 Şirket Adı</footer>
+
+Soru: section ve div arasındaki fark nedir?
+Cevap: <div> hiçbir anlam taşımayan genel bir kutudur ve sadece stil veya gruplama için kullanılır. <section> ise kendi başlığı olan, anlam taşıyan bir bölümü ifade eder. Bir alanın başlığı varsa ve içerik açısından bir bütün oluşturuyorsa <section>, yalnızca CSS için sarmalayıcıya ihtiyacın varsa <div> kullan.
+
+Soru: article ve section arasındaki fark nedir?
+Cevap: <article> tek başına alınıp başka yerde yayınlansa da anlamlı olan içeriktir: blog yazısı, haber, yorum, ürün kartı. <section> ise bir bütünün tematik parçasıdır: "Hizmetlerimiz" bölümü veya bir makalenin "Giriş" bölümü gibi. Bir article içinde section'lar, bir section içinde article'lar olabilir.
+
+Soru: div ve span arasındaki fark nedir?
+Cevap: <div> blok seviyesinde bir kutudur: yeni satırda başlar ve bulunduğu alanın tüm genişliğini kaplar. <span> ise satır içi (inline) bir kutudur: metnin akışını bozmaz ve sadece içeriği kadar yer kaplar. Bir paragrafın içindeki bir kelimeyi renklendirmek için <span>, sayfa bölümlerini gruplamak için <div> kullanılır.
+
+Soru: Blok ve satır içi elemanlar arasındaki fark nedir?
+Cevap: Blok elemanlar (div, p, h1-h6, ul, li, section, form) yeni satırda başlar, tüm genişliği kaplar, width, height, margin ve padding tam uygulanır. Satır içi elemanlar (span, a, strong, em, img, label) metnin içinde akar; width ve height uygulanmaz, dikey margin etkisizdir. CSS'te display: inline-block ile ikisinin özelliklerini birleştirebilirsin.
+
+Soru: id ve class arasındaki fark nedir?
+Cevap: id benzersizdir ve bir sayfada yalnızca bir elemana verilir: <div id="ana-menu">. class ise birçok elemana verilebilir ve bir elemanın birden fazla sınıfı olabilir: <div class="kart kart-buyuk">. CSS'te id için #, class için . kullanılır. Stil vermek için genellikle class tercih edilir; id'ler sayfa içi bağlantı, JavaScript ve form label eşleştirmesi için kullanılır.
+
+Soru: Bir elemana birden fazla class verilebilir mi?
+Cevap: Evet, sınıflar boşlukla ayrılarak yazılır: <button class="btn btn-birincil btn-buyuk">Kaydet</button>. CSS'te her sınıfa ayrı kurallar yazıp bunları birleştirerek kullanabilirsin. Bootstrap ve Tailwind gibi çerçeveler de bu yöntemle çalışır.
+
+Soru: HTML'de yorum satırı nasıl yazılır?
+Cevap: Yorumlar <!-- ve --> arasına yazılır: <!-- Bu bir yorumdur -->. Tarayıcı yorumları göstermez ama sayfa kaynağında görünürler. Bu yüzden yorumlara şifre veya gizli bilgi yazılmamalıdır.
+
+Soru: strong ve b arasındaki fark nedir?
+Cevap: İkisi de metni kalın gösterir ama anlamları farklıdır. <strong> içeriğin önemli olduğunu belirtir ve ekran okuyucular bunu vurgulayabilir. <b> ise anlam katmadan sadece görsel kalınlık verir. Benzer şekilde <em> anlamsal vurgu, <i> ise anlam katmayan eğik yazıdır. Genellikle <strong> ve <em> tercih edilir.
+
+Soru: HTML özel karakterler nasıl yazılır?
+Cevap: HTML'de özel anlamı olan karakterler entity olarak yazılır: &lt; (<), &gt; (>), &amp; (&), &quot; ("), &nbsp; (bölünmez boşluk), &copy; (©), &reg; (®), &euro; (€). Örneğin sayfada kod göstermek için <p> yerine &lt;p&gt; yazılır.
+
+Soru: Sayfada kod nasıl gösterilir?
+Cevap: Satır içi kod için <code>, çok satırlı ve boşlukları korunacak kod için <pre><code> kullanılır:
+<pre><code>&lt;h1&gt;Merhaba&lt;/h1&gt;</code></pre>
+< ve > karakterlerini &lt; ve &gt; olarak yazmayı unutma, yoksa tarayıcı onları etiket olarak yorumlar.
+
+Soru: Video nasıl eklenir?
+Cevap: <video> etiketiyle:
+<video src="tanitim.mp4" controls width="640" poster="kapak.jpg">
+  Tarayıcınız videoyu desteklemiyor.
+</video>
+controls oynatma düğmelerini gösterir. autoplay için çoğu tarayıcıda muted da gerekir: <video autoplay muted loop playsinline>. Ses için <audio src="muzik.mp3" controls></audio> kullanılır.
+
+Soru: YouTube videosu sayfaya nasıl eklenir?
+Cevap: YouTube'daki "Paylaş > Yerleştir" seçeneğinden alınan <iframe> kodu kullanılır. iframe başka bir sayfayı kendi sayfanın içinde gösterir. Duyarlı olması için CSS'te aspect-ratio kullanılabilir:
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
+Soru: favicon nasıl eklenir?
+Cevap: Head bölümüne şu satır eklenir:
+<link rel="icon" href="favicon.png" type="image/png">
+SVG favicon için type="image/svg+xml" kullanılır. Apple cihazlar için <link rel="apple-touch-icon" href="apple-touch-icon.png"> da eklenebilir.
+
+Soru: SEO için hangi meta etiketleri kullanılır?
+Cevap: En önemlileri şunlardır:
+<title>Sayfaya özel, 50-60 karakterlik başlık</title>
+<meta name="description" content="Sayfayı özetleyen 150-160 karakterlik açıklama">
+<link rel="canonical" href="https://site.com/sayfa">
+Sosyal medya paylaşımları için Open Graph etiketleri:
+<meta property="og:title" content="Başlık">
+<meta property="og:description" content="Açıklama">
+<meta property="og:image" content="https://site.com/kapak.jpg">
+Ayrıca tek bir h1 kullanmak, semantik etiketler, resimlerde alt metni ve hızlı yüklenme de SEO'yu etkiler.
+
+Soru: Erişilebilirlik (accessibility) nedir?
+Cevap: Erişilebilirlik, sitenin engelli kullanıcılar dahil herkes tarafından kullanılabilmesidir. Temel kurallar: resimlere alt metni yaz, form alanlarına label ekle, semantik etiketler kullan, yeterli renk kontrastı sağla, sitenin klavyeyle (Tab tuşu) gezilebildiğinden emin ol, odak çerçevesini (outline) tamamen kaldırma ve sayfaya lang="tr" ekle. Gerektiğinde aria-label gibi ARIA özelliklerini kullan.
+
+Soru: aria-label ne işe yarar?
+Cevap: aria-label, görünür metni olmayan elemanlara ekran okuyucular için bir ad verir. Örneğin sadece ikon içeren bir buton:
+<button aria-label="Menüyü aç"><svg>...</svg></button>
+Kural şudur: Önce doğru HTML etiketini kullan; ARIA'yı yalnızca HTML'in yetmediği yerlerde ekle.
+
+Soru: data özellikleri (data-*) nedir?
+Cevap: data- ile başlayan özellikler, elemanlarda özel veri saklamak için kullanılır:
+<button data-urun-id="42" data-fiyat="99.90">Sepete ekle</button>
+JavaScript'te element.dataset.urunId ve element.dataset.fiyat ile okunur. Tire içeren adlar camelCase'e dönüşür. CSS'te de [data-durum="aktif"] seçicisiyle kullanılabilir.
+
+Soru: script etiketinde defer ve async farkı nedir?
+Cevap: Normal <script> HTML'in işlenmesini durdurur, dosyayı indirip çalıştırır. defer ile script arka planda indirilir ve HTML tamamen işlendikten sonra, sırasıyla çalışır; DOM'a erişen kodlar için en iyi seçenektir. async ile de arka planda indirilir ama hazır olduğu anda, sıra gözetmeden çalışır; analitik gibi bağımsız kodlar için uygundur. Örnek: <script src="app.js" defer></script>
+
+Soru: CSS dosyası HTML'e nasıl bağlanır?
+Cevap: Head bölümüne link etiketi eklenir:
+<link rel="stylesheet" href="css/style.css">
+Yol, HTML dosyasının konumuna göre yazılır. Birden fazla CSS dosyası eklenebilir; sonradan eklenen dosyadaki kurallar aynı özgüllükteki önceki kuralları ezer.
+
+Soru: JavaScript dosyası HTML'e nasıl bağlanır?
+Cevap: <script src="js/app.js" defer></script> satırı head içine eklenir veya defer olmadan body kapanmadan hemen önce yazılır. Böylece JavaScript çalıştığında HTML elemanları hazır olur. Küçük kodlar doğrudan <script> ... </script> arasına da yazılabilir.
+
+Soru: picture ve srcset ne işe yarar?
+Cevap: Farklı ekranlara farklı boyutta resim göndermek için kullanılır. Böylece mobil kullanıcılar büyük resim indirmez:
+<img src="kucuk.jpg"
+     srcset="kucuk.jpg 480w, orta.jpg 960w, buyuk.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 50vw" alt="Ürün">
+<picture> ise biçim veya sanat yönetimi için kullanılır:
+<picture>
+  <source srcset="foto.avif" type="image/avif">
+  <source srcset="foto.webp" type="image/webp">
+  <img src="foto.jpg" alt="Fotoğraf">
+</picture>
+
+Soru: figure ve figcaption nedir?
+Cevap: <figure> bir görseli, grafiği veya kod örneğini; <figcaption> ise onun açıklamasını kapsar:
+<figure>
+  <img src="grafik.png" alt="2024 satış grafiği">
+  <figcaption>Şekil 1: 2024 yılı aylık satışlar</figcaption>
+</figure>
+
+Soru: details ve summary nedir?
+Cevap: JavaScript yazmadan açılıp kapanan bir bölüm (akordiyon) oluşturur:
+<details>
+  <summary>Kargo ne zaman gelir?</summary>
+  <p>Siparişler 2-3 iş günü içinde teslim edilir.</p>
+</details>
+Varsayılan olarak açık olması için open özelliği eklenir. SSS sayfaları için idealdir.
+
+Soru: dialog etiketi nedir?
+Cevap: <dialog> yerleşik bir açılır pencere (modal) elemanıdır:
+<dialog id="pencere">
+  <p>Emin misiniz?</p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
+<button onclick="document.getElementById('pencere').showModal()">Aç</button>
+showModal() arka planı karartır ve Esc tuşuyla kapanır. Arka planı CSS'te dialog::backdrop ile biçimlendirebilirsin.
+
+Soru: HTML5 ile neler geldi?
+Cevap: HTML5 ile gelen başlıca yenilikler: semantik etiketler (header, nav, main, section, article, aside, footer), yerleşik <video> ve <audio>, <canvas> ile çizim, yeni input türleri (email, date, color, range, number), form doğrulama özellikleri (required, pattern), data-* özellikleri, localStorage ve sessionStorage, coğrafi konum API'si ve basitleşmiş <!DOCTYPE html> bildirimi.
+
+Soru: canvas nedir?
+Cevap: <canvas>, JavaScript ile piksel tabanlı çizim yapılan bir alandır. Grafikler, oyunlar ve resim düzenleme için kullanılır:
+<canvas id="tuval" width="300" height="150"></canvas>
+<script>
+  const ctx = document.getElementById('tuval').getContext('2d');
+  ctx.fillStyle = 'tomato';
+  ctx.fillRect(20, 20, 100, 60);
+</script>
+
+Soru: SVG nedir?
+Cevap: SVG (Scalable Vector Graphics), XML tabanlı vektörel bir görsel biçimidir. Ne kadar büyütülürse büyütülsün bozulmaz ve dosya boyutu küçüktür. İkon ve logolar için idealdir. HTML içine doğrudan yazılabilir ve CSS ile rengi değiştirilebilir (fill: currentColor;).
+
+Soru: Navbar (menü) HTML yapısı nasıl olmalı?
+Cevap: Önerilen yapı:
+<header class="navbar">
+  <a href="/" class="logo">MarkaAdı</a>
+  <button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+  <nav class="menu">
+    <ul>
+      <li><a href="/" class="aktif">Ana Sayfa</a></li>
+      <li><a href="/hizmetler">Hizmetler</a></li>
+      <li><a href="/iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+</header>
+Yan yana dizmek ve mobilde gizlemek CSS'in işidir; butonla açıp kapatmak için birkaç satır JavaScript yeterlidir.
+
+Soru: Kart (card) yapısı HTML'de nasıl yazılır?
+Cevap: Bir ürün veya blog kartı için:
+<article class="kart">
+  <img src="urun.jpg" alt="Ürün adı" class="kart-resim">
+  <div class="kart-icerik">
+    <h3 class="kart-baslik">Ürün Adı</h3>
+    <p class="kart-metin">Kısa açıklama metni.</p>
+    <a href="/urun/1" class="btn">İncele</a>
+  </div>
+</article>
+Kartları yan yana dizmek için kapsayıcıya CSS Grid uygulanır.
+
+Soru: inline style kullanmak doğru mu?
+Cevap: style="color: red" gibi satır içi stiller çalışır ama önerilmez. Stiller HTML'e dağılır, tekrar kullanılamaz, bakımı zorlaşır ve özgüllükleri çok yüksek olduğu için ezilmeleri zordur. Stilleri harici bir CSS dosyasında sınıflarla yazmak en doğrusudur. İstisna olarak JavaScript ile dinamik değer vermek gerekebilir.
+
+Soru: HTML kodumun doğru olduğunu nasıl kontrol ederim?
+Cevap: W3C doğrulayıcısı (validator.w3.org) HTML hatalarını listeler. İnternetsiz ortamda tarayıcının geliştirici araçlarında (F12) Elements sekmesinden yapıyı inceleyebilir, Console sekmesinde hataları görebilirsin. Sık hatalar: kapatılmamış etiketler, yanlış iç içe geçme (<p> içinde <div> gibi), aynı id'nin iki kez kullanılması ve tırnak işareti unutulması.
+
+Soru: Hangi etiketler iç içe kullanılamaz?
+Cevap: Bazı kurallar: <p> içine blok elemanlar (<div>, <ul>, <h1>, başka bir <p>) konmaz. <a> içine başka bir <a> veya <button> konmaz. <button> içine etkileşimli eleman konmaz. <ul> ve <ol> içine doğrudan sadece <li> konur. <table> içinde satırlar <tr>, hücreler <td> veya <th> olmalıdır. Etiketler açıldıkları sırayla kapatılmalıdır: <b><i>metin</i></b> doğrudur.
+
+Soru: Neden sayfam tarayıcıda değişmiyor?
+Cevap: Genellikle önbellek (cache) yüzündendir. Ctrl+F5 veya Ctrl+Shift+R ile önbelleği atlayarak yenile. Ayrıca dosyayı kaydettiğinden ve doğru dosyayı düzenlediğinden emin ol. CSS dosyası için bağlantıya sürüm ekleyebilirsin: style.css?v=2.
+
+Soru: HTML öğrenmeye nereden başlamalıyım?
+Cevap: Şu sırayı öneririm: 1) Sayfa iskeleti, başlık, paragraf, link, resim ve liste. 2) Tablolar ve formlar. 3) Semantik etiketler. 4) CSS ile renk, yazı tipi ve kutu modeli. 5) Flexbox ve Grid ile sayfa düzeni. 6) Duyarlı (responsive) tasarım. Her adımda küçük bir sayfa yap: kişisel kartvizit sayfası, menü listesi, iletişim formu ve sonunda tam bir tanıtım sitesi.

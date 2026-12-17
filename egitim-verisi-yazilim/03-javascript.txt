@@ -1,0 +1,420 @@
+Soru: JavaScript nedir?
+Cevap: JavaScript, web sayfalarına etkileşim ve dinamik davranış kazandıran programlama dilidir. Butona tıklanınca bir şey olması, formun gönderilmeden kontrol edilmesi, menünün açılıp kapanması ve sunucudan veri çekilmesi JavaScript ile yapılır. Tarayıcıda çalışır. Node.js ile sunucu tarafında da kullanılabilir.
+
+Soru: JavaScript ile Java aynı şey mi?
+Cevap: Hayır, tamamen farklı dillerdir. İsim benzerliği 1995'teki pazarlama kararından gelir. Java derlenen, genellikle masaüstü, Android ve kurumsal uygulamalarda kullanılan bir dildir. JavaScript ise tarayıcıda yorumlanan, web için tasarlanmış bir dildir.
+
+Soru: JavaScript sayfaya nasıl eklenir?
+Cevap: Harici dosya olarak eklemek önerilir:
+<script src="app.js" defer></script>
+defer sayesinde kod HTML tamamen yüklendikten sonra çalışır ve elemanlara erişebilir. Küçük kodlar sayfa içine de yazılabilir:
+<script>
+  console.log('Merhaba');
+</script>
+
+Soru: var, let ve const arasındaki fark nedir?
+Cevap: const yeniden atanamayan bir değişken tanımlar. Varsayılan olarak bunu kullan. let değeri değişecek değişkenler içindir (sayaç, döngü değişkeni). İkisi de blok kapsamlıdır, yani sadece tanımlandıkları { } içinde geçerlidir. var eski yöntemdir; fonksiyon kapsamlıdır ve hoisting yüzünden hatalara yol açabilir, modern kodda kullanılmaz. Not: const ile tanımlanmış bir dizinin veya nesnenin içeriği değiştirilebilir, sadece değişkenin kendisi başka bir değere atanamaz.
+
+Soru: JavaScript veri türleri nelerdir?
+Cevap: İlkel (primitive) türler: string (metin), number (sayı), boolean (true veya false), undefined (değer atanmamış), null (bilinçli olarak boş), bigint (çok büyük tam sayılar) ve symbol. Bunların dışındakiler object türündedir: nesneler, diziler, fonksiyonlar, tarihler. Türü öğrenmek için typeof kullanılır: typeof 'merhaba' sonucu 'string' olur.
+
+Soru: == ve === arasındaki fark nedir?
+Cevap: == karşılaştırmadan önce türleri dönüştürür: '5' == 5 true döner, 0 == '' de true döner. === ise hem değeri hem türü karşılaştırır: '5' === 5 false döner. Beklenmedik hatalardan kaçınmak için her zaman === ve !== kullan.
+
+Soru: null ve undefined farkı nedir?
+Cevap: undefined, bir değişkene henüz değer atanmadığını gösterir; JavaScript bunu otomatik verir. null ise programcının bilinçli olarak "değer yok" demesidir. let a; yazınca a undefined olur. let b = null; yazınca b'yi bilerek boş bırakmış olursun.
+
+Soru: Fonksiyon nasıl yazılır?
+Cevap: Üç yaygın yol vardır:
+function topla(a, b) { return a + b; }
+const carp = function (a, b) { return a * b; };
+const kare = (x) => x * x;
+Son örnek ok (arrow) fonksiyondur; tek ifadeli fonksiyonlarda return ve süslü parantez gerekmez. Varsayılan parametre de verilebilir: function selam(ad = 'Misafir') { return 'Merhaba ' + ad; }
+
+Soru: Arrow fonksiyon nedir?
+Cevap: Ok fonksiyonları daha kısa yazılan fonksiyonlardır:
+const topla = (a, b) => a + b;
+const selam = ad => `Merhaba ${ad}`;
+const nesneDondur = () => ({ ad: 'Ali' });
+Normal fonksiyonlardan önemli farkı, kendi this değerinin olmamasıdır; bulundukları yerin this değerini kullanırlar. Bu yüzden nesne metotlarında dikkatli kullanılmalıdır.
+
+Soru: Template literal (şablon metin) nedir?
+Cevap: Ters tırnak (`) ile yazılan metinlerdir. İçine ${} ile değişken ve ifade yerleştirilebilir ve birden fazla satıra yazılabilir:
+const ad = 'Ayşe';
+const mesaj = `Merhaba ${ad}, sepetinde ${2 + 3} ürün var.`;
+HTML üretmek için de çok kullanılır.
+
+Soru: Koşul (if else) nasıl yazılır?
+Cevap: Örnek:
+const not = 72;
+if (not >= 85) {
+  console.log('Pekiyi');
+} else if (not >= 50) {
+  console.log('Geçti');
+} else {
+  console.log('Kaldı');
+}
+Kısa koşullar için üçlü operatör kullanılabilir: const durum = not >= 50 ? 'Geçti' : 'Kaldı';
+
+Soru: switch nasıl kullanılır?
+Cevap: Bir değeri birçok seçenekle karşılaştırmak için:
+switch (gun) {
+  case 'cumartesi':
+  case 'pazar':
+    console.log('Hafta sonu');
+    break;
+  default:
+    console.log('Hafta içi');
+}
+Her case sonunda break unutulursa kod bir sonraki case'e geçer.
+
+Soru: Döngüler nasıl yazılır?
+Cevap: Sık kullanılan döngüler:
+for (let i = 0; i < 5; i++) { console.log(i); }
+for (const meyve of meyveler) { console.log(meyve); }  dizi elemanları
+for (const anahtar in nesne) { console.log(anahtar, nesne[anahtar]); }  nesne anahtarları
+while (sayac < 10) { sayac++; }
+meyveler.forEach((m, i) => console.log(i, m));
+Döngüden çıkmak için break, o turu atlamak için continue kullanılır.
+
+Soru: Dizi (array) nasıl kullanılır?
+Cevap: Diziler sıralı değer listeleridir:
+const renkler = ['kırmızı', 'yeşil', 'mavi'];
+renkler[0]  ilk eleman, 'kırmızı'
+renkler.length  eleman sayısı, 3
+renkler.push('sarı')  sona ekler
+renkler.pop()  sondan çıkarır
+renkler.includes('mavi')  var mı, true
+renkler.indexOf('yeşil')  konumu, 1
+Dönüştürme metotları: map, filter, reduce, find, some, every, sort.
+
+Soru: map, filter ve reduce nedir?
+Cevap: Diziyi döngü yazmadan işleyen metotlardır:
+const sayilar = [1, 2, 3, 4, 5];
+const kareler = sayilar.map(x => x * x);  [1, 4, 9, 16, 25]
+const ciftler = sayilar.filter(x => x % 2 === 0);  [2, 4]
+const toplam = sayilar.reduce((acc, x) => acc + x, 0);  15
+map her elemanı dönüştürüp yeni dizi döndürür. filter koşulu sağlayanları döndürür. reduce diziyi tek bir değere indirger. Hiçbiri orijinal diziyi değiştirmez.
+
+Soru: Nesne (object) nasıl kullanılır?
+Cevap: Nesneler anahtar-değer çiftleridir:
+const urun = {
+  ad: 'Klavye',
+  fiyat: 750,
+  stokta: true,
+  indirimliFiyat() { return this.fiyat * 0.9; }
+};
+urun.ad  'Klavye'
+urun['fiyat']  750
+urun.renk = 'siyah';  yeni özellik ekleme
+delete urun.stokta;  özellik silme
+Object.keys(urun), Object.values(urun), Object.entries(urun) ile anahtarlar ve değerler dizi olarak alınır.
+
+Soru: Destructuring (yapı bozma) nedir?
+Cevap: Dizi veya nesneden değerleri tek satırda değişkenlere almaktır:
+const { ad, fiyat } = urun;
+const [ilk, ikinci] = renkler;
+const { ad: urunAdi, stok = 0 } = urun;  yeniden adlandırma ve varsayılan değer
+Fonksiyon parametrelerinde de kullanılır: function goster({ ad, fiyat }) { ... }
+
+Soru: Spread operatörü (...) nedir?
+Cevap: Üç nokta, dizi veya nesneyi açıp elemanlarını yayar:
+const a = [1, 2]; const b = [...a, 3, 4];  [1, 2, 3, 4]
+const kopya = { ...urun, fiyat: 800 };  kopyalayıp fiyatı değiştirir
+Math.max(...sayilar)  diziyi argümanlara açar
+Fonksiyon parametresinde ise rest olarak kalan argümanları toplar: function topla(...sayilar) { return sayilar.reduce((a, b) => a + b, 0); }
+
+Soru: DOM nedir?
+Cevap: DOM (Document Object Model), tarayıcının HTML sayfasını bellekte bir ağaç yapısı olarak temsil etmesidir. JavaScript bu ağaç üzerinden elemanları bulur, içeriklerini değiştirir, yeni eleman ekler, siler ve olayları dinler. document nesnesi bu ağacın girişidir.
+
+Soru: JavaScript ile HTML elemanı nasıl seçilir?
+Cevap: En çok kullanılan yöntemler:
+document.querySelector('.kart')  CSS seçicisine uyan ilk eleman
+document.querySelectorAll('.kart')  uyan tüm elemanlar (NodeList)
+document.getElementById('baslik')  id ile
+querySelectorAll sonucunda forEach kullanılabilir:
+document.querySelectorAll('.kart').forEach(k => k.classList.add('gorunur'));
+Eleman bulunamazsa querySelector null döner; bu yüzden "Cannot read properties of null" hatası genellikle yanlış seçiciden veya kodun HTML'den önce çalışmasından kaynaklanır.
+
+Soru: Cannot read properties of null hatası neden olur?
+Cevap: Bu hata, null olan bir şeyin özelliğine erişmeye çalıştığında oluşur. Genellikle document.querySelector bir eleman bulamamıştır. Nedenleri: seçici yanlış yazılmıştır (nokta veya # unutulmuş, harf hatası), eleman sayfada yoktur ya da script HTML'den önce çalışmıştır. Çözüm: seçiciyi kontrol et ve script etiketine defer ekle veya kodu body'nin sonuna taşı.
+
+Soru: Olay dinleyici (addEventListener) nasıl kullanılır?
+Cevap: Bir elemanda olay gerçekleşince fonksiyon çalıştırır:
+const btn = document.querySelector('#kaydet');
+btn.addEventListener('click', () => {
+  alert('Kaydedildi!');
+});
+Sık olaylar: click, input (her tuşta), change (değer değişip odak çıkınca), submit (form gönderimi), keydown, mouseover, scroll, load ve DOMContentLoaded. HTML'de onclick="..." yazmak yerine addEventListener kullanmak daha düzenlidir.
+
+Soru: Butona tıklanınca yazı nasıl değiştirilir?
+Cevap: Örnek:
+<p id="mesaj">Merhaba</p>
+<button id="degistir">Değiştir</button>
+<script>
+  document.querySelector('#degistir').addEventListener('click', () => {
+    document.querySelector('#mesaj').textContent = 'Butona tıklandı!';
+  });
+</script>
+
+Soru: innerHTML ve textContent farkı nedir?
+Cevap: textContent sadece düz metin yazar ve okur; içindeki < > karakterleri etiket olarak yorumlanmaz. innerHTML ise HTML olarak yorumlar ve etiket oluşturur. Kullanıcıdan gelen bir veriyi innerHTML ile sayfaya yazmak XSS güvenlik açığına yol açar, çünkü kötü niyetli kod çalışabilir. Kullanıcı verisi için her zaman textContent kullan.
+
+Soru: classList nasıl kullanılır?
+Cevap: Elemanın CSS sınıflarını yönetir:
+el.classList.add('aktif')  ekler
+el.classList.remove('aktif')  kaldırır
+el.classList.toggle('acik')  varsa kaldırır, yoksa ekler
+el.classList.contains('aktif')  var mı kontrol eder
+Görünümü JavaScript'te style ile değiştirmek yerine sınıf eklemek ve stilleri CSS'te tanımlamak en temiz yöntemdir.
+
+Soru: JavaScript ile CSS nasıl değiştirilir?
+Cevap: Tek tek stil vermek için style kullanılır: el.style.backgroundColor = 'red'; (CSS'teki tireli adlar camelCase yazılır). Ama daha iyi yol sınıf eklemektir: el.classList.add('vurgulu'). CSS değişkenini değiştirmek için: document.documentElement.style.setProperty('--renk-ana', '#e11d48'); Hesaplanmış stili okumak için getComputedStyle(el).width kullanılır.
+
+Soru: Yeni HTML elemanı nasıl oluşturulur?
+Cevap: createElement ve append ile:
+const li = document.createElement('li');
+li.textContent = 'Yeni görev';
+li.classList.add('gorev');
+document.querySelector('#liste').append(li);
+Silmek için: li.remove(). Birden fazla eleman eklemek için insertAdjacentHTML de kullanılabilir ama içerik kullanıcıdan geliyorsa güvenlik riskine dikkat et.
+
+Soru: Basit bir yapılacaklar listesi (todo) nasıl yapılır?
+Cevap: HTML:
+<form id="form"><input id="girdi" required><button>Ekle</button></form>
+<ul id="liste"></ul>
+JavaScript:
+const form = document.querySelector('#form');
+const girdi = document.querySelector('#girdi');
+const liste = document.querySelector('#liste');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const li = document.createElement('li');
+  li.textContent = girdi.value;
+  li.addEventListener('click', () => li.classList.toggle('bitti'));
+  liste.append(li);
+  girdi.value = '';
+});
+CSS: .bitti { text-decoration: line-through; opacity: .6; }
+
+Soru: preventDefault ne işe yarar?
+Cevap: Bir olayın tarayıcıdaki varsayılan davranışını engeller. Form gönderiminde sayfanın yenilenmesini, bağlantıya tıklanınca sayfa değişmesini durdurmak için kullanılır:
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  // veriyi JavaScript ile işle veya fetch ile gönder
+});
+
+Soru: Form JavaScript ile nasıl doğrulanır?
+Cevap: Örnek:
+form.addEventListener('submit', (e) => {
+  const eposta = form.eposta.value.trim();
+  const sifre = form.sifre.value;
+  const hatalar = [];
+  if (!eposta.includes('@')) hatalar.push('Geçerli bir e-posta girin.');
+  if (sifre.length < 8) hatalar.push('Şifre en az 8 karakter olmalı.');
+  if (hatalar.length) {
+    e.preventDefault();
+    document.querySelector('#hatalar').textContent = hatalar.join(' ');
+  }
+});
+İstemci tarafı doğrulama kullanıcı deneyimi içindir; güvenlik için sunucu tarafında (PHP) da doğrulama şarttır.
+
+Soru: Event delegation (olay devri) nedir?
+Cevap: Çok sayıda elemana ayrı ayrı dinleyici eklemek yerine, ortak üst elemana tek bir dinleyici eklemektir. Sonradan eklenen elemanlar için de çalışır:
+document.querySelector('#liste').addEventListener('click', (e) => {
+  const sil = e.target.closest('.sil-btn');
+  if (sil) sil.closest('li').remove();
+});
+e.target tıklanan asıl eleman, closest ise en yakın eşleşen üst elemandır.
+
+Soru: setTimeout ve setInterval nedir?
+Cevap: setTimeout bir fonksiyonu belirli süre sonra bir kez çalıştırır: setTimeout(() => alert('3 saniye geçti'), 3000);. setInterval ise belirli aralıklarla tekrar tekrar çalıştırır: const id = setInterval(saatiGuncelle, 1000);. Durdurmak için clearTimeout(id) ve clearInterval(id) kullanılır. Süreler milisaniye cinsindendir.
+
+Soru: Promise nedir?
+Cevap: Promise, ileride tamamlanacak bir işlemin (sunucu isteği, dosya okuma gibi) sonucunu temsil eden nesnedir. Üç durumu vardır: pending (bekliyor), fulfilled (başarılı) ve rejected (hatalı). Sonuç then ile, hata catch ile yakalanır:
+fetch('/api/urunler')
+  .then(cevap => cevap.json())
+  .then(veri => console.log(veri))
+  .catch(hata => console.error(hata));
+
+Soru: async await nasıl kullanılır?
+Cevap: async/await, Promise'lerle çalışmayı senkron kod gibi okunur hale getirir:
+async function urunleriGetir() {
+  try {
+    const cevap = await fetch('/api/urunler');
+    if (!cevap.ok) throw new Error('Sunucu hatası: ' + cevap.status);
+    const urunler = await cevap.json();
+    console.log(urunler);
+  } catch (hata) {
+    console.error('Veri alınamadı:', hata.message);
+  }
+}
+await yalnızca async fonksiyonların içinde (veya modüllerin en üst seviyesinde) kullanılabilir.
+
+Soru: fetch ile veri nasıl çekilir?
+Cevap: GET isteği:
+const cevap = await fetch('veriler.json');
+const veri = await cevap.json();
+POST ile JSON göndermek:
+const cevap = await fetch('kaydet.php', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ ad: 'Ali', yas: 30 })
+});
+const sonuc = await cevap.json();
+Form verisi göndermek için body: new FormData(formElemani) kullanılabilir; bu durumda Content-Type başlığı yazılmaz.
+
+Soru: AJAX nedir?
+Cevap: AJAX, sayfayı yenilemeden arka planda sunucuyla veri alışverişi yapma tekniğidir. Eskiden XMLHttpRequest ile yapılırdı; bugün fetch API kullanılır. Canlı arama, sepete ekleme, sonsuz kaydırma ve form gönderimi gibi işlemler AJAX ile yapılır.
+
+Soru: JSON nedir?
+Cevap: JSON (JavaScript Object Notation), veri alışverişi için kullanılan metin biçimidir:
+{ "ad": "Ali", "yas": 30, "diller": ["PHP", "JS"], "aktif": true }
+Anahtarlar çift tırnaklı olmalıdır, sonda virgül olamaz ve yorum yazılamaz. JavaScript'te JSON.stringify(nesne) nesneyi metne, JSON.parse(metin) metni nesneye çevirir. PHP'de karşılıkları json_encode ve json_decode'dur.
+
+Soru: localStorage nasıl kullanılır?
+Cevap: Tarayıcıda kalıcı olarak küçük veriler saklar (sayfa kapansa da silinmez):
+localStorage.setItem('tema', 'koyu');
+const tema = localStorage.getItem('tema');
+localStorage.removeItem('tema');
+Yalnızca metin saklar; nesne için JSON kullanılır:
+localStorage.setItem('sepet', JSON.stringify(sepet));
+const sepet = JSON.parse(localStorage.getItem('sepet')) || [];
+sessionStorage aynı şekilde çalışır ama sekme kapanınca silinir. Şifre gibi hassas verileri burada saklama.
+
+Soru: try catch nedir?
+Cevap: Hata oluşabilecek kodu güvenle çalıştırmayı sağlar:
+try {
+  const veri = JSON.parse(metin);
+} catch (hata) {
+  console.error('Geçersiz JSON:', hata.message);
+} finally {
+  console.log('Her durumda çalışır');
+}
+Kendi hatanı fırlatmak için throw new Error('Açıklama'); kullanılır.
+
+Soru: Scope (kapsam) nedir?
+Cevap: Kapsam, bir değişkene nereden erişilebileceğini belirler. Global değişkenlere her yerden erişilir. Fonksiyon içinde tanımlananlara sadece o fonksiyonda, let ve const ile süslü parantez içinde tanımlananlara sadece o blokta erişilir. Değişkenleri ihtiyaç duyulan en dar kapsamda tanımlamak hataları azaltır.
+
+Soru: Closure nedir?
+Cevap: Closure, bir fonksiyonun tanımlandığı ortamdaki değişkenleri, o ortam sona erse bile hatırlamasıdır:
+function sayacOlustur() {
+  let sayi = 0;
+  return () => ++sayi;
+}
+const say = sayacOlustur();
+say(); say();  // 2
+sayi değişkenine dışarıdan erişilemez ama döndürülen fonksiyon onu kullanmaya devam eder. Veri gizleme ve fabrika fonksiyonlarında kullanılır.
+
+Soru: this nedir?
+Cevap: this, fonksiyonun nasıl çağrıldığına bağlı olan bir referanstır. Nesne metodunda o nesneyi gösterir: urun.goster() içinde this, urun'dür. Olay dinleyicide normal fonksiyon kullanılırsa olayın gerçekleştiği elemanı gösterir. Arrow fonksiyonların kendi this'i yoktur, dışarıdakini kullanır. Sınıflarda this oluşturulan nesneyi gösterir.
+
+Soru: JavaScript'te sınıf (class) nasıl yazılır?
+Cevap: Örnek:
+class Urun {
+  constructor(ad, fiyat) {
+    this.ad = ad;
+    this.fiyat = fiyat;
+  }
+  kdvli() { return this.fiyat * 1.2; }
+}
+class Kitap extends Urun {
+  constructor(ad, fiyat, yazar) {
+    super(ad, fiyat);
+    this.yazar = yazar;
+  }
+}
+const k = new Kitap('Sefiller', 250, 'Victor Hugo');
+k.kdvli();  // 300
+
+Soru: JavaScript modülleri (import export) nedir?
+Cevap: Kodu dosyalara bölmeyi sağlar. matematik.js:
+export function topla(a, b) { return a + b; }
+export default function carp(a, b) { return a * b; }
+app.js:
+import carp, { topla } from './matematik.js';
+HTML'de script'e type="module" eklenmelidir: <script type="module" src="app.js"></script>. Modüller dosyadan (file://) açılınca çalışmayabilir; yerel bir sunucu gerekir.
+
+Soru: Hoisting nedir?
+Cevap: Hoisting, fonksiyon ve var tanımlarının kod çalışmadan önce kapsamın en üstüne taşınmış gibi davranmasıdır. function ile tanımlanan fonksiyonlar tanımlanmadan önce çağrılabilir. var değişkenleri tanımlanmadan önce undefined döner. let ve const ise tanımlanmadan önce kullanılırsa hata verir; bu daha güvenlidir.
+
+Soru: console.log ile hata ayıklama nasıl yapılır?
+Cevap: F12 ile Console sekmesini aç. Kodda console.log('değer:', degisken); yazarak değerleri görürsün. console.table(dizi) diziyi tablo olarak gösterir. console.error kırmızı hata mesajı yazar. Kodun belirli bir noktasında durmak için debugger; yaz veya Sources sekmesinde satıra kesme noktası koy. Konsoldaki kırmızı hata mesajlarını oku; hatanın hangi dosya ve satırda olduğunu yazar.
+
+Soru: Debounce nedir?
+Cevap: Debounce, sık tetiklenen bir olayda (yazma, pencere boyutlandırma) işlemi kullanıcı durduktan belirli süre sonra bir kez çalıştırmaktır:
+function debounce(fn, ms = 300) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+arama.addEventListener('input', debounce(e => ara(e.target.value), 300));
+Canlı aramada her tuşta sunucuya istek atılmasını önler.
+
+Soru: Modal (açılır pencere) JavaScript ile nasıl yapılır?
+Cevap: En kolay yol yerleşik <dialog> elemanıdır:
+<dialog id="modal"><p>İçerik</p><button id="kapat">Kapat</button></dialog>
+<button id="ac">Aç</button>
+<script>
+  const modal = document.querySelector('#modal');
+  document.querySelector('#ac').addEventListener('click', () => modal.showModal());
+  document.querySelector('#kapat').addEventListener('click', () => modal.close());
+</script>
+Esc tuşu ve odak yönetimi otomatik çalışır.
+
+Soru: Sekme (tab) bileşeni nasıl yapılır?
+Cevap: HTML:
+<div class="sekmeler">
+  <button class="sekme aktif" data-hedef="p1">Açıklama</button>
+  <button class="sekme" data-hedef="p2">Yorumlar</button>
+</div>
+<div id="p1" class="panel aktif">...</div>
+<div id="p2" class="panel">...</div>
+JavaScript:
+document.querySelectorAll('.sekme').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.sekme, .panel').forEach(el => el.classList.remove('aktif'));
+  btn.classList.add('aktif');
+  document.getElementById(btn.dataset.hedef).classList.add('aktif');
+}));
+CSS: .panel { display: none; } .panel.aktif { display: block; }
+
+Soru: Sayfa kaydırılınca elemanların görünmesi nasıl yapılır?
+Cevap: IntersectionObserver ile:
+const gozlemci = new IntersectionObserver(girisler => {
+  girisler.forEach(g => { if (g.isIntersecting) g.target.classList.add('goster'); });
+}, { threshold: 0.2 });
+document.querySelectorAll('.animasyonlu').forEach(el => gozlemci.observe(el));
+CSS:
+.animasyonlu { opacity: 0; transform: translateY(30px); transition: .6s; }
+.animasyonlu.goster { opacity: 1; transform: none; }
+scroll olayını dinlemekten çok daha performanslıdır.
+
+Soru: Tarih ve saat JavaScript'te nasıl gösterilir?
+Cevap: Date nesnesiyle:
+const simdi = new Date();
+simdi.toLocaleDateString('tr-TR')  örneğin 17.12.2025
+simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+simdi.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+Aylar 0'dan başlar: getMonth() Ocak için 0 döner.
+
+Soru: Sayıyı para birimi olarak nasıl biçimlendiririm?
+Cevap: Intl.NumberFormat ile:
+new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(1234.5)
+Sonuç: ₺1.234,50. Ondalık hassasiyet için sayı.toFixed(2) de kullanılabilir. Not: 0.1 + 0.2 kayan nokta yüzünden 0.30000000000000004 çıkar; para hesaplarını kuruş cinsinden tam sayıyla yapmak daha güvenlidir.
+
+Soru: Metni sayıya nasıl çeviririm?
+Cevap: Number('42') sonucu 42 olur. parseInt('42px') sonucu 42, parseFloat('3.14') sonucu 3.14 olur. Input değerleri her zaman metin gelir; toplamadan önce çevirmen gerekir, yoksa '5' + '3' işlemi '53' sonucunu verir. Geçerliliği kontrol etmek için Number.isNaN(sayi) kullanılır.
+
+Soru: Strict mode nedir?
+Cevap: 'use strict'; dosyanın veya fonksiyonun başına yazılınca JavaScript daha katı kurallarla çalışır: tanımlanmamış değişkene atama hata verir ve bazı sessiz hatalar görünür olur. Modüller (type="module") ve sınıflar otomatik olarak strict mode'da çalışır.
+
+Soru: jQuery nedir, hâlâ gerekli mi?
+Cevap: jQuery, eski tarayıcı farklılıklarını gideren ve DOM işlemlerini kısaltan bir kütüphanedir: $('.kart').hide();. Günümüzde querySelector, classList, fetch ve addEventListener gibi yerleşik API'ler aynı işleri yapabildiği için yeni projelerde genellikle gerekmez. Eski projelerde ve bazı WordPress temalarında hâlâ yaygın olarak kullanılır.
+
+Soru: React, Vue ve Angular nedir?
+Cevap: Hepsi karmaşık ve etkileşimli arayüzler geliştirmek için kullanılan JavaScript kütüphane ve çerçeveleridir. React (Meta) bileşen tabanlı bir kütüphanedir ve JSX sözdizimi kullanır. Vue öğrenmesi kolay, aşamalı olarak benimsenebilen bir çerçevedir. Angular (Google) TypeScript ile çalışan, kapsamlı bir çerçevedir. Bunlara geçmeden önce saf JavaScript'i (DOM, olaylar, fetch, diziler, nesneler) iyi öğrenmek önemlidir.
+
+Soru: TypeScript nedir?
+Cevap: TypeScript, JavaScript'e tür sistemi ekleyen bir dildir: function topla(a: number, b: number): number { return a + b; }. Hatalar kod çalışmadan, yazarken yakalanır ve editörün otomatik tamamlaması gelişir. Tarayıcı TypeScript'i doğrudan çalıştırmaz; derlenerek JavaScript'e çevrilir. Büyük projelerde çok yaygındır.
+
+Soru: Node.js nedir?
+Cevap: Node.js, JavaScript'i tarayıcı dışında, örneğin sunucuda ve bilgisayarda çalıştıran bir ortamdır. Web sunucuları, API'ler, komut satırı araçları ve derleme araçları Node.js ile yazılır. npm, Node.js'in paket yöneticisidir ve hazır kütüphaneleri kurmayı sağlar: npm install paket-adi.

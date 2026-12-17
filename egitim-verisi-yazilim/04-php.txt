@@ -1,0 +1,384 @@
+Soru: PHP nedir?
+Cevap: PHP, sunucu tarafında çalışan bir programlama dilidir. Kullanıcı bir PHP sayfasını istediğinde kod sunucuda çalışır ve tarayıcıya sadece üretilen HTML gönderilir. Form işleme, veritabanı işlemleri, üye girişi, e-posta gönderme ve dinamik sayfalar PHP ile yapılır. WordPress, Laravel ve birçok büyük site PHP kullanır.
+
+Soru: PHP nasıl çalıştırılır?
+Cevap: PHP dosyaları (.php) doğrudan çift tıklayarak açılmaz, bir sunucu üzerinden çalıştırılmalıdır. Seçenekler: 1) XAMPP, Laragon veya MAMP kurup dosyaları htdocs veya www klasörüne koymak ve tarayıcıda http://localhost/dosya.php adresini açmak. 2) PHP kuruluysa proje klasöründe terminalden php -S localhost:8000 komutunu çalıştırıp http://localhost:8000 adresini açmak. Linux'ta PHP sudo apt install php komutuyla kurulabilir.
+
+Soru: PHP kodu nasıl yazılır?
+Cevap: PHP kodu <?php ile başlar. Sadece PHP içeren dosyalarda kapanış ?> yazılmaması önerilir. HTML ile karışık kullanılabilir:
+<!DOCTYPE html>
+<html>
+<body>
+  <h1><?php echo "Merhaba Dünya"; ?></h1>
+  <p>Bugün: <?= date('d.m.Y') ?></p>
+</body>
+</html>
+<?= ifadesi <?php echo kısaltmasıdır. Her komut noktalı virgülle biter.
+
+Soru: PHP'de değişken nasıl tanımlanır?
+Cevap: Değişkenler $ işaretiyle başlar ve tür belirtmeye gerek yoktur:
+$ad = "Ayşe";
+$yas = 28;
+$fiyat = 19.90;
+$aktif = true;
+Değişken adları büyük-küçük harfe duyarlıdır: $ad ile $Ad farklıdır. Harf veya alt çizgiyle başlamalıdır.
+
+Soru: echo ve print farkı nedir?
+Cevap: İkisi de ekrana çıktı verir. echo biraz daha hızlıdır, değer döndürmez ve virgülle birden fazla parametre alabilir: echo "a", "b";. print tek parametre alır ve 1 döndürür. Pratikte echo kullanılır. Hata ayıklamada değişkenin içeriğini görmek için var_dump($degisken) veya print_r($dizi) kullanılır.
+
+Soru: PHP'de metin birleştirme nasıl yapılır?
+Cevap: Nokta (.) operatörüyle:
+$ad = "Ali";
+echo "Merhaba " . $ad . "!";
+Çift tırnak içinde değişkenler doğrudan yazılabilir: echo "Merhaba $ad!";. Dizi elemanı veya nesne özelliği için süslü parantez kullanılır: echo "Toplam: {$sepet['toplam']} TL";. Üzerine eklemek için .= kullanılır: $html .= "<li>Öğe</li>";
+
+Soru: Tek tırnak ve çift tırnak farkı nedir?
+Cevap: Çift tırnak içindeki değişkenler ve \n gibi kaçış karakterleri yorumlanır: "Merhaba $ad\n". Tek tırnak içinde her şey olduğu gibi yazılır: 'Merhaba $ad' ekrana aynen $ad yazar. Değişken içermeyen metinlerde tek tırnak kullanmak yaygın bir alışkanlıktır.
+
+Soru: PHP'de dizi nasıl kullanılır?
+Cevap: İndisli dizi:
+$renkler = ["kırmızı", "yeşil", "mavi"];
+echo $renkler[0];
+$renkler[] = "sarı";  sona ekler
+İlişkisel dizi (anahtar-değer):
+$urun = ["ad" => "Klavye", "fiyat" => 750];
+echo $urun["ad"];
+Eleman sayısı count($dizi) ile, bir değerin varlığı in_array("mavi", $renkler) ile, anahtarın varlığı isset($urun["fiyat"]) veya array_key_exists ile kontrol edilir.
+
+Soru: foreach nasıl kullanılır?
+Cevap: Dizilerde dolaşmak için:
+$urunler = [
+  ["ad" => "Kalem", "fiyat" => 15],
+  ["ad" => "Defter", "fiyat" => 40],
+];
+foreach ($urunler as $urun) {
+  echo "<li>{$urun['ad']} - {$urun['fiyat']} TL</li>";
+}
+Anahtarla birlikte: foreach ($dizi as $anahtar => $deger) { ... }
+
+Soru: PHP'de döngüler nelerdir?
+Cevap: for ($i = 1; $i <= 10; $i++) { echo $i; }
+while ($kosul) { ... }
+do { ... } while ($kosul);
+foreach ($dizi as $eleman) { ... }
+Döngüden çıkmak için break, o turu atlamak için continue kullanılır.
+
+Soru: PHP'de koşul nasıl yazılır?
+Cevap: Örnek:
+if ($not >= 85) {
+  echo "Pekiyi";
+} elseif ($not >= 50) {
+  echo "Geçti";
+} else {
+  echo "Kaldı";
+}
+Üçlü operatör: $durum = $not >= 50 ? "Geçti" : "Kaldı";
+PHP 8 ile gelen match ifadesi:
+$mesaj = match ($kod) { 200 => "Tamam", 404 => "Bulunamadı", default => "Bilinmiyor" };
+
+Soru: PHP'de fonksiyon nasıl yazılır?
+Cevap: Örnek:
+function kdvEkle(float $fiyat, float $oran = 0.20): float {
+  return $fiyat * (1 + $oran);
+}
+echo kdvEkle(100);  // 120
+Parametre ve dönüş türleri yazmak isteğe bağlıdır ama hataları erken yakalar. Kısa fonksiyonlar için arrow function: $kare = fn($x) => $x * $x;
+
+Soru: include ve require farkı nedir?
+Cevap: İkisi de başka bir PHP dosyasını sayfaya dahil eder; header.php ve footer.php gibi tekrar eden parçalar için kullanılır. include dosya bulunamazsa uyarı verip devam eder. require ise ölümcül hata verip durur. _once sürümleri (require_once, include_once) dosyanın yalnızca bir kez dahil edilmesini sağlar. Veritabanı bağlantısı gibi kritik dosyalar için require_once kullanılır:
+<?php require_once __DIR__ . '/inc/db.php'; ?>
+
+Soru: Header ve footer'ı tüm sayfalarda nasıl ortak kullanırım?
+Cevap: Ortak kısımları ayrı dosyalara koy:
+inc/header.php: <!DOCTYPE html> ... <header>menü</header><main>
+inc/footer.php: </main><footer>...</footer></body></html>
+Her sayfada:
+<?php $sayfaBasligi = "Hakkımızda"; require __DIR__ . '/inc/header.php'; ?>
+<h1>Hakkımızda</h1>
+<?php require __DIR__ . '/inc/footer.php'; ?>
+header.php içinde <title><?= htmlspecialchars($sayfaBasligi ?? 'Sitem') ?></title> kullanarak her sayfaya farklı başlık verebilirsin.
+
+Soru: Süper global değişkenler nelerdir?
+Cevap: Her yerden erişilebilen hazır dizilerdir: $_GET (URL parametreleri), $_POST (POST ile gönderilen form verileri), $_REQUEST (ikisi birden, önerilmez), $_SERVER (sunucu ve istek bilgileri, örneğin $_SERVER['REQUEST_METHOD']), $_SESSION (oturum verileri), $_COOKIE (çerezler), $_FILES (yüklenen dosyalar) ve $_ENV (ortam değişkenleri).
+
+Soru: PHP ile form verisi nasıl alınır?
+Cevap: Formdaki name değeriyle alınır. Örnek iletisim.php:
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $ad = trim($_POST['ad'] ?? '');
+  $eposta = trim($_POST['eposta'] ?? '');
+  $hatalar = [];
+  if ($ad === '') $hatalar[] = 'Ad boş olamaz.';
+  if (!filter_var($eposta, FILTER_VALIDATE_EMAIL)) $hatalar[] = 'E-posta geçersiz.';
+  if (!$hatalar) {
+    echo 'Teşekkürler, ' . htmlspecialchars($ad);
+  }
+}
+?? operatörü alan gönderilmemişse varsayılan değer verir ve "Undefined index" uyarısını önler.
+
+Soru: htmlspecialchars neden kullanılır?
+Cevap: Kullanıcıdan gelen veriyi sayfaya yazarken < > & " ' karakterlerini HTML entity'lerine çevirir. Böylece kullanıcının yazdığı <script> kodu çalışmaz, sadece metin olarak görünür. Bu XSS (Cross-Site Scripting) saldırısını önler. Kural basittir: Kullanıcıdan veya veritabanından gelen her veriyi ekrana basarken htmlspecialchars($veri, ENT_QUOTES, 'UTF-8') kullan. Kısaltmak için yardımcı bir fonksiyon yazılabilir:
+function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+
+Soru: XSS nedir ve nasıl önlenir?
+Cevap: XSS (Cross-Site Scripting), saldırganın sayfaya kendi JavaScript kodunu enjekte etmesidir. Örneğin bir yorum alanına <script> ile çerez çalan kod yazılırsa, yorumu görüntüleyen herkesin tarayıcısında çalışır. Önlemek için: PHP'de çıktıları htmlspecialchars ile kaçır, JavaScript'te kullanıcı verisini innerHTML yerine textContent ile yaz, çerezlere HttpOnly bayrağı ekle ve mümkünse Content-Security-Policy başlığı kullan.
+
+Soru: SQL injection nedir ve nasıl önlenir?
+Cevap: SQL injection, kullanıcının girdiği verinin SQL sorgusunun parçası olarak çalıştırılmasıdır. Örneğin "SELECT * FROM uyeler WHERE eposta = '$eposta'" sorgusuna ' OR '1'='1 yazılırsa tüm kayıtlar döner. Önlemenin tek doğru yolu hazırlanmış ifadeler (prepared statements) kullanmaktır:
+$stmt = $pdo->prepare('SELECT * FROM uyeler WHERE eposta = ?');
+$stmt->execute([$eposta]);
+Kullanıcı verisini asla sorgu metnine doğrudan birleştirme.
+
+Soru: PHP ile MySQL veritabanına nasıl bağlanılır?
+Cevap: PDO ile bağlanmak önerilir. inc/db.php dosyası:
+<?php
+$dsn = 'mysql:host=localhost;dbname=sitem;charset=utf8mb4';
+try {
+  $pdo = new PDO($dsn, 'kullanici_adi', 'sifre', [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+  ]);
+} catch (PDOException $e) {
+  error_log($e->getMessage());
+  exit('Veritabanına bağlanılamadı.');
+}
+Diğer dosyalarda require_once 'inc/db.php'; ile kullanılır. Gerçek hata mesajını kullanıcıya gösterme, sadece kayıt dosyasına yaz.
+
+Soru: PDO ile veri nasıl çekilir?
+Cevap: Örnek:
+$stmt = $pdo->prepare('SELECT id, ad, fiyat FROM urunler WHERE kategori = ? ORDER BY ad');
+$stmt->execute([$kategori]);
+$urunler = $stmt->fetchAll();
+foreach ($urunler as $u) {
+  echo '<li>' . htmlspecialchars($u['ad']) . ' - ' . $u['fiyat'] . ' TL</li>';
+}
+Tek kayıt için fetch(), tek bir değer için fetchColumn() kullanılır.
+
+Soru: PDO ile veri nasıl eklenir?
+Cevap: İsimli parametrelerle:
+$stmt = $pdo->prepare('INSERT INTO mesajlar (ad, eposta, mesaj) VALUES (:ad, :eposta, :mesaj)');
+$stmt->execute([':ad' => $ad, ':eposta' => $eposta, ':mesaj' => $mesaj]);
+$yeniId = $pdo->lastInsertId();
+
+Soru: PDO ile güncelleme ve silme nasıl yapılır?
+Cevap: Güncelleme:
+$stmt = $pdo->prepare('UPDATE urunler SET fiyat = ? WHERE id = ?');
+$stmt->execute([$yeniFiyat, $id]);
+Silme:
+$stmt = $pdo->prepare('DELETE FROM urunler WHERE id = ?');
+$stmt->execute([$id]);
+$stmt->rowCount() etkilenen satır sayısını verir. WHERE koşulunu unutmak tablodaki tüm kayıtları değiştirir veya siler; dikkatli ol.
+
+Soru: CRUD nedir?
+Cevap: CRUD, veri üzerindeki dört temel işlemin baş harfleridir: Create (oluştur, INSERT), Read (oku, SELECT), Update (güncelle, UPDATE) ve Delete (sil, DELETE). Yönetim panelleri, blog ve ürün yönetimi gibi uygulamaların çoğu bu dört işlem üzerine kuruludur.
+
+Soru: PHP'de oturum (session) nasıl kullanılır?
+Cevap: Oturumlar kullanıcıya ait verileri sayfalar arasında sunucuda saklar. Her sayfanın en başında, herhangi bir çıktıdan önce session_start() çağrılır:
+<?php
+session_start();
+$_SESSION['uye_id'] = 42;
+echo $_SESSION['uye_id'] ?? 'Giriş yapılmamış';
+Çıkış yaparken:
+session_start();
+$_SESSION = [];
+session_destroy();
+
+Soru: Üye girişi (login) sistemi nasıl yapılır?
+Cevap: Temel akış:
+<?php
+session_start();
+require 'inc/db.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $stmt = $pdo->prepare('SELECT id, sifre_hash FROM uyeler WHERE eposta = ?');
+  $stmt->execute([$_POST['eposta'] ?? '']);
+  $uye = $stmt->fetch();
+  if ($uye && password_verify($_POST['sifre'] ?? '', $uye['sifre_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['uye_id'] = $uye['id'];
+    header('Location: panel.php');
+    exit;
+  }
+  $hata = 'E-posta veya şifre hatalı.';
+}
+Korunan sayfaların başında: if (empty($_SESSION['uye_id'])) { header('Location: giris.php'); exit; }
+
+Soru: Şifreler veritabanında nasıl saklanmalı?
+Cevap: Şifreler asla düz metin olarak veya md5 ve sha1 ile saklanmamalıdır. PHP'nin yerleşik fonksiyonları kullanılmalıdır:
+Kayıt sırasında: $hash = password_hash($sifre, PASSWORD_DEFAULT);
+Girişte: if (password_verify($girilenSifre, $hash)) { ... }
+password_hash her seferinde rastgele tuz (salt) ekler ve güvenli bir algoritma kullanır. Veritabanında sütunu VARCHAR(255) yap.
+
+Soru: Kayıt (register) formu PHP ile nasıl yapılır?
+Cevap: Örnek işleme kodu:
+<?php
+require 'inc/db.php';
+$eposta = trim($_POST['eposta'] ?? '');
+$sifre = $_POST['sifre'] ?? '';
+if (!filter_var($eposta, FILTER_VALIDATE_EMAIL) || strlen($sifre) < 8) {
+  exit('Geçerli bir e-posta ve en az 8 karakterlik şifre girin.');
+}
+$var = $pdo->prepare('SELECT 1 FROM uyeler WHERE eposta = ?');
+$var->execute([$eposta]);
+if ($var->fetchColumn()) exit('Bu e-posta zaten kayıtlı.');
+$stmt = $pdo->prepare('INSERT INTO uyeler (eposta, sifre_hash) VALUES (?, ?)');
+$stmt->execute([$eposta, password_hash($sifre, PASSWORD_DEFAULT)]);
+header('Location: giris.php?kayit=ok');
+exit;
+
+Soru: CSRF nedir ve nasıl önlenir?
+Cevap: CSRF (Cross-Site Request Forgery), giriş yapmış bir kullanıcının haberi olmadan başka bir siteden onun adına istek gönderilmesidir. Önlemek için formlara rastgele bir token eklenir:
+Form oluştururken:
+if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+İşlerken:
+if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) exit('Geçersiz istek');
+Ayrıca oturum çerezlerinde SameSite=Lax kullanmak ek koruma sağlar.
+
+Soru: PHP ile yönlendirme nasıl yapılır?
+Cevap: header fonksiyonuyla:
+header('Location: tesekkurler.php');
+exit;
+header çağrısından önce hiçbir çıktı (echo, HTML, hatta boşluk veya BOM) gönderilmemelidir; yoksa "headers already sent" hatası alınır. exit yazmak, yönlendirmeden sonra kodun çalışmaya devam etmesini engeller.
+
+Soru: Headers already sent hatası neden olur?
+Cevap: header(), session_start() veya setcookie() çağrılmadan önce tarayıcıya çıktı gönderilmiştir. Sık nedenler: <?php etiketinden önce boşluk veya boş satır, dosyanın UTF-8 BOM ile kaydedilmesi, önceden yapılmış bir echo veya dahil edilen bir dosyanın sonundaki ?> etiketinden sonra kalan boşluk. Çözüm: bu fonksiyonları sayfanın en başında çağır, dosyaları BOM'suz UTF-8 kaydet ve saf PHP dosyalarında kapanış ?> etiketini yazma. Hata mesajı çıktının hangi dosya ve satırda başladığını söyler.
+
+Soru: PHP ile dosya yükleme nasıl yapılır?
+Cevap: Güvenli bir örnek:
+<?php
+if (isset($_FILES['resim']) && $_FILES['resim']['error'] === UPLOAD_ERR_OK) {
+  $izinli = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+  $tur = mime_content_type($_FILES['resim']['tmp_name']);
+  if (!isset($izinli[$tur])) exit('Sadece JPG, PNG veya WEBP yükleyebilirsiniz.');
+  if ($_FILES['resim']['size'] > 2 * 1024 * 1024) exit('Dosya en fazla 2 MB olabilir.');
+  $yeniAd = bin2hex(random_bytes(16)) . '.' . $izinli[$tur];
+  move_uploaded_file($_FILES['resim']['tmp_name'], __DIR__ . '/uploads/' . $yeniAd);
+}
+Kullanıcının verdiği dosya adına ve uzantısına güvenme. Dosyaya rastgele bir ad ver ve uploads klasöründe PHP çalıştırılmasını engelle.
+
+Soru: Çerez (cookie) nasıl kullanılır?
+Cevap: Çerezler kullanıcının tarayıcısında saklanır:
+setcookie('tema', 'koyu', [
+  'expires' => time() + 60 * 60 * 24 * 30,
+  'path' => '/',
+  'httponly' => true,
+  'samesite' => 'Lax',
+]);
+echo $_COOKIE['tema'] ?? 'acik';
+Silmek için geçmiş bir tarih verilir: setcookie('tema', '', time() - 3600, '/');. Kullanıcı çerezleri değiştirebildiği için kimlik bilgisi gibi kritik veriler çerezde değil oturumda saklanmalıdır.
+
+Soru: Session ve cookie farkı nedir?
+Cevap: Cookie verisi kullanıcının tarayıcısında saklanır ve kullanıcı tarafından görülüp değiştirilebilir. Session verisi ise sunucuda saklanır; tarayıcıda sadece oturum kimliğini tutan küçük bir çerez bulunur. Giriş bilgisi gibi güvenilmesi gereken veriler session'da, tema tercihi gibi önemsiz tercihler cookie'de tutulur.
+
+Soru: PHP'de hata mesajlarını nasıl görürüm?
+Cevap: Geliştirme ortamında dosyanın başına şunu ekle:
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+Canlı sitede ise hatalar ekranda gösterilmemeli, kayıt dosyasına yazılmalıdır: display_errors=Off ve log_errors=On. Beyaz ekran (boş sayfa) görüyorsan büyük ihtimalle bir ölümcül hata vardır ve hata gösterimi kapalıdır.
+
+Soru: Undefined index veya undefined array key hatası nasıl düzeltilir?
+Cevap: Bu uyarı var olmayan bir dizi anahtarına erişildiğinde çıkar, genellikle form gönderilmeden $_POST['ad'] okunduğunda. Çözümler: null birleştirme operatörü $ad = $_POST['ad'] ?? ''; veya önce kontrol if (isset($_POST['ad'])) { ... }. Formun işlenmesini if ($_SERVER['REQUEST_METHOD'] === 'POST') bloğuna almak da sorunu çözer.
+
+Soru: ?? operatörü nedir?
+Cevap: Null birleştirme (null coalescing) operatörüdür. Sol taraf tanımlı ve null değilse onu, değilse sağ tarafı döndürür:
+$sayfa = $_GET['sayfa'] ?? 1;
+Atama sürümü: $ayarlar['dil'] ??= 'tr'; (değer yoksa atar). isset ile yazılan uzun üçlü ifadelerin kısa halidir.
+
+Soru: PHP ile JSON API nasıl yazılır?
+Cevap: Örnek api/urunler.php:
+<?php
+header('Content-Type: application/json; charset=utf-8');
+require __DIR__ . '/../inc/db.php';
+$urunler = $pdo->query('SELECT id, ad, fiyat FROM urunler')->fetchAll();
+echo json_encode($urunler, JSON_UNESCAPED_UNICODE);
+JavaScript'ten JSON olarak gönderilen veriyi okumak için:
+$veri = json_decode(file_get_contents('php://input'), true);
+JSON_UNESCAPED_UNICODE, Türkçe karakterlerin ş gibi kodlanmasını önler.
+
+Soru: PHP'de tarih nasıl gösterilir?
+Cevap: date fonksiyonuyla: echo date('d.m.Y H:i'); çıktısı 17.12.2025 14:30 gibi olur. Biçim harfleri: d gün, m ay, Y dört haneli yıl, H saat (24), i dakika, s saniye. Saat dilimi için başta date_default_timezone_set('Europe/Istanbul'); çağrılır. Daha gelişmiş işlemler için DateTime sınıfı kullanılır: (new DateTime('+7 days'))->format('d.m.Y').
+
+Soru: PHP ile e-posta nasıl gönderilir?
+Cevap: Yerleşik mail() fonksiyonu sunucuda e-posta servisi ayarlı olmasını gerektirir ve çoğu zaman spam klasörüne düşer:
+mail($alici, $konu, $mesaj, 'From: site@alanadi.com');
+Güvenilir gönderim için SMTP üzerinden çalışan PHPMailer kütüphanesi önerilir. Kullanıcıdan gelen verileri e-posta başlıklarına yazmadan önce mutlaka doğrula.
+
+Soru: PHP'de sınıf ve nesne nasıl oluşturulur?
+Cevap: Örnek:
+<?php
+class Urun {
+  public function __construct(
+    public string $ad,
+    private float $fiyat
+  ) {}
+  public function kdvli(): float {
+    return $this->fiyat * 1.20;
+  }
+}
+$u = new Urun('Klavye', 750);
+echo $u->ad . ': ' . $u->kdvli() . ' TL';
+PHP 8'deki yapıcı özellik yükseltme (constructor property promotion) sayesinde özellikler doğrudan yapıcıda tanımlanabilir. public her yerden, private sadece sınıf içinden, protected sınıf ve alt sınıflardan erişilebilirdir.
+
+Soru: Kalıtım (inheritance) PHP'de nasıl yapılır?
+Cevap: extends ile:
+class Hayvan {
+  public function __construct(protected string $ad) {}
+  public function ses(): string { return '...'; }
+}
+class Kedi extends Hayvan {
+  public function ses(): string { return $this->ad . ': Miyav'; }
+}
+echo (new Kedi('Tekir'))->ses();
+Arayüz (interface) ile bir sınıfın hangi metotları içermesi gerektiği tanımlanır, sınıf implements ile bunu uygular.
+
+Soru: Namespace ve Composer nedir?
+Cevap: Namespace, sınıfları isim çakışması olmadan gruplamayı sağlar: namespace App\Models;. Composer ise PHP'nin paket yöneticisidir; hazır kütüphaneleri kurar ve sınıfları otomatik yükler (autoload). composer require phpmailer/phpmailer ile paket kurulur, kodda require 'vendor/autoload.php'; ile tüm paketler kullanılabilir hale gelir.
+
+Soru: Laravel nedir?
+Cevap: Laravel, en popüler PHP çerçevesidir. Yönlendirme (routing), veritabanı için Eloquent ORM, Blade şablon motoru, kimlik doğrulama, kuyruklar ve hazır güvenlik önlemleri sunar. MVC mimarisini kullanır. Büyük projelerde geliştirmeyi hızlandırır. Laravel'e geçmeden önce saf PHP'yi, OOP'yi ve PDO'yu öğrenmek önerilir.
+
+Soru: MVC nedir?
+Cevap: MVC (Model-View-Controller), kodu üç katmana ayıran bir mimaridir. Model veriyi ve veritabanı işlemlerini yönetir. View kullanıcıya gösterilen HTML şablonudur. Controller isteği karşılar, Model'den veriyi alır ve View'a gönderir. Bu ayrım kodun düzenli, test edilebilir ve ekip çalışmasına uygun olmasını sağlar. Laravel ve Symfony bu yapıyı kullanır.
+
+Soru: PHP'de string fonksiyonları nelerdir?
+Cevap: Sık kullanılanlar: strlen (uzunluk, Türkçe için mb_strlen), strtolower ve strtoupper (Türkçe için mb_strtolower ve mb_strtoupper), trim (baştaki ve sondaki boşlukları siler), str_replace (değiştirir), str_contains (içeriyor mu, PHP 8), explode (metni diziye böler), implode (diziyi metne birleştirir), substr (parça alır), ucfirst (ilk harfi büyütür), number_format (sayı biçimler). Türkçe karakterlerle çalışırken mb_ ile başlayan fonksiyonları kullan.
+
+Soru: Fiyat nasıl biçimlendirilir PHP?
+Cevap: number_format($fiyat, 2, ',', '.') sonucu 1.234,50 olur. Parametreler: sayı, ondalık basamak, ondalık ayırıcı, binlik ayırıcı. Örnek: echo number_format(1234.5, 2, ',', '.') . ' TL';
+
+Soru: Sayfalama (pagination) PHP ile nasıl yapılır?
+Cevap: Örnek:
+$sayfaBasi = 10;
+$sayfa = max(1, (int)($_GET['sayfa'] ?? 1));
+$offset = ($sayfa - 1) * $sayfaBasi;
+$toplam = (int)$pdo->query('SELECT COUNT(*) FROM yazilar')->fetchColumn();
+$stmt = $pdo->prepare('SELECT * FROM yazilar ORDER BY id DESC LIMIT :l OFFSET :o');
+$stmt->bindValue(':l', $sayfaBasi, PDO::PARAM_INT);
+$stmt->bindValue(':o', $offset, PDO::PARAM_INT);
+$stmt->execute();
+$toplamSayfa = (int)ceil($toplam / $sayfaBasi);
+Sonra 1'den $toplamSayfa'ya kadar ?sayfa=N bağlantıları oluşturulur.
+
+Soru: PHP ile arama nasıl yapılır?
+Cevap: LIKE ve hazırlanmış ifade ile:
+$q = trim($_GET['q'] ?? '');
+$stmt = $pdo->prepare('SELECT * FROM urunler WHERE ad LIKE ? LIMIT 50');
+$stmt->execute(['%' . $q . '%']);
+$sonuclar = $stmt->fetchAll();
+Arama kutusunda kullanıcının yazdığını geri gösterirken htmlspecialchars kullanmayı unutma: value="<?= htmlspecialchars($q) ?>".
+
+Soru: PHP 8 ile gelen yenilikler nelerdir?
+Cevap: PHP 8 ve sonrasının öne çıkan özellikleri: match ifadesi, isimli argümanlar (fonksiyon(ad: 'Ali')), yapıcı özellik yükseltme, nullsafe operatörü ($kullanici?->adres?->sehir), birleşim türleri (int|string), str_contains, str_starts_with ve str_ends_with fonksiyonları, enum'lar (8.1), readonly özellikler (8.1) ve JIT derleyici. Daha hızlı ve daha güvenli kod yazmayı sağlar.
+
+Soru: .htaccess nedir?
+Cevap: .htaccess, Apache sunucularında klasör bazında ayar yapmayı sağlayan dosyadır. Temiz URL'ler (urun.php?id=5 yerine /urun/5), HTTPS'e yönlendirme, özel hata sayfaları ve dosya erişimini engelleme gibi işlerde kullanılır. Örnek HTTPS yönlendirmesi:
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+Nginx sunucular .htaccess kullanmaz; ayarlar sunucu yapılandırma dosyasına yazılır.
+
+Soru: PHP güvenliği için nelere dikkat etmeliyim?
+Cevap: Kontrol listesi: 1) SQL sorgularında her zaman hazırlanmış ifadeler kullan. 2) Çıktılarda htmlspecialchars kullan. 3) Şifreleri password_hash ile sakla. 4) Formlarda CSRF token kullan. 5) Dosya yüklemelerinde tür ve boyutu sunucu tarafında doğrula. 6) Canlı sitede hata gösterimini kapat. 7) Girişten sonra session_regenerate_id kullan. 8) Veritabanı şifresi gibi gizli bilgileri herkese açık klasörlerde tutma. 9) PHP sürümünü güncel tut. 10) Kullanıcıdan gelen hiçbir veriye güvenme.
+
+Soru: PHP öğrenmeye nasıl başlamalıyım?
+Cevap: Önerilen sıra: 1) Yerel sunucu kurulumu (XAMPP veya php -S). 2) Değişkenler, diziler, koşullar, döngüler ve fonksiyonlar. 3) include ile sayfa parçalama. 4) Formlar, $_GET ve $_POST, doğrulama ve htmlspecialchars. 5) Oturumlar ve basit giriş sistemi. 6) MySQL ve PDO ile CRUD işlemleri. 7) Güvenlik (SQL injection, XSS, CSRF). 8) OOP ve Composer. 9) Laravel. Pratik proje olarak bir blog veya ürün kataloğu yapmak tüm bu konuları kapsar.

@@ -1,0 +1,183 @@
+Soru: Web siteleri nasıl çalışır?
+Cevap: Tarayıcına bir adres yazdığında önce DNS, alan adını sunucunun IP adresine çevirir. Tarayıcı bu sunucuya bir HTTP isteği gönderir. Sunucu isteği işler; gerekirse PHP gibi bir dille veritabanından veri alıp sayfayı üretir ve HTML olarak geri gönderir. Tarayıcı HTML'i okur, bağlı CSS, JavaScript ve resimleri ayrıca indirir ve sayfayı ekrana çizer.
+
+Soru: Frontend ve backend nedir?
+Cevap: Frontend (ön yüz), kullanıcının tarayıcıda gördüğü ve etkileşime girdiği kısımdır: HTML, CSS ve JavaScript. Backend (arka yüz), sunucuda çalışan kısımdır: iş mantığı, veritabanı, kimlik doğrulama ve API'ler; PHP, Node.js, Python veya Java ile yazılır. İkisini birden yapan geliştiriciye full-stack geliştirici denir.
+
+Soru: Full-stack geliştirici olmak için ne öğrenmeliyim?
+Cevap: Frontend için HTML, CSS (Flexbox, Grid, duyarlı tasarım), JavaScript (DOM, fetch, async) ve isteğe bağlı olarak React veya Vue. Backend için bir sunucu dili (PHP veya Node.js), SQL ve bir veritabanı (MySQL veya PostgreSQL), REST API tasarımı ve kimlik doğrulama. Araçlar olarak Git, terminal, tarayıcı geliştirici araçları ve temel sunucu yönetimi. En önemlisi gerçek projeler yapmaktır.
+
+Soru: HTTP nedir?
+Cevap: HTTP (HyperText Transfer Protocol), tarayıcı ile sunucu arasındaki iletişim kurallarıdır. İstemci bir istek (request) gönderir: yöntem (GET, POST...), adres, başlıklar ve isteğe bağlı gövde. Sunucu bir yanıt (response) döner: durum kodu, başlıklar ve gövde (HTML, JSON, resim). HTTPS ise bu iletişimin TLS ile şifrelenmiş halidir; günümüzde her site HTTPS kullanmalıdır.
+
+Soru: HTTP metotları nelerdir?
+Cevap: GET veri okur (sayfa görüntüleme, arama). POST yeni veri oluşturur veya form gönderir. PUT bir kaydı tamamen günceller. PATCH bir kaydı kısmen günceller. DELETE bir kaydı siler. REST API'lerde bu metotlar CRUD işlemlerine karşılık gelir: GET /urunler listeler, POST /urunler ekler, PUT /urunler/5 günceller, DELETE /urunler/5 siler.
+
+Soru: HTTP durum kodları nelerdir?
+Cevap: 2xx başarılıdır: 200 OK, 201 Created (oluşturuldu), 204 No Content. 3xx yönlendirmedir: 301 kalıcı, 302 geçici yönlendirme, 304 değişmedi (önbellek). 4xx istemci hatasıdır: 400 hatalı istek, 401 kimlik doğrulama gerekli, 403 yasak, 404 bulunamadı, 422 doğrulama hatası, 429 çok fazla istek. 5xx sunucu hatasıdır: 500 iç sunucu hatası, 502 hatalı ağ geçidi, 503 hizmet kullanılamıyor.
+
+Soru: 404 hatası ne demek?
+Cevap: 404 Not Found, istenen sayfanın veya dosyanın sunucuda bulunamadığı anlamına gelir. Sık nedenler: yanlış yazılmış adres, silinmiş veya taşınmış dosya, büyük-küçük harf farkı (Linux sunucular harfe duyarlıdır) ve yanlış göreli yol. Tarayıcıda F12 > Network sekmesinde hangi dosyanın 404 verdiği görülebilir.
+
+Soru: 500 hatası ne demek?
+Cevap: 500 Internal Server Error, sunucu tarafında bir hata oluştuğu anlamına gelir; genellikle PHP kodunda ölümcül bir hata veya .htaccess dosyasında yanlış bir satır vardır. Sunucunun hata kayıtlarına (error.log) bak veya geliştirme ortamında PHP hata gösterimini aç. Hata mesajı genellikle sorunlu dosyayı ve satırı söyler.
+
+Soru: URL'nin parçaları nelerdir?
+Cevap: https://www.ornek.com:443/blog/yazi.php?id=5&dil=tr#yorumlar adresinde: https protokol, www.ornek.com alan adı (host), 443 port, /blog/yazi.php yol (path), ?id=5&dil=tr sorgu dizesi (query string; PHP'de $_GET ile okunur) ve #yorumlar parça (fragment; sayfa içi konum, sunucuya gönderilmez).
+
+Soru: DNS nedir?
+Cevap: DNS (Domain Name System), internetin telefon rehberidir. ornek.com gibi alan adlarını sunucuların IP adreslerine (örneğin 93.184.216.34) çevirir. Bir alan adı satın aldığında DNS ayarlarından A kaydıyla alan adını hosting sunucunun IP'sine yönlendirirsin. DNS değişikliklerinin yayılması birkaç dakika ile 48 saat arasında sürebilir.
+
+Soru: Alan adı (domain) ve hosting farkı nedir?
+Cevap: Alan adı sitenin adresidir (ornek.com); yıllık kiralanır. Hosting ise sitenin dosyalarının ve veritabanının durduğu, internete sürekli bağlı sunucu alanıdır. Ev adresi ile ev arasındaki ilişkiye benzer. Paylaşımlı hosting küçük siteler için ucuzdur. VPS daha fazla kontrol ve güç verir.
+
+Soru: Siteyi internete nasıl yüklerim?
+Cevap: Genel adımlar: 1) Bir hosting ve alan adı edin. 2) Dosyaları FTP veya SFTP ile (örneğin FileZilla) ya da hosting panelinin dosya yöneticisiyle public_html klasörüne yükle. 3) Veritabanı kullanıyorsan panelden yeni bir veritabanı oluştur, yerel veritabanını dışa aktarıp (export) içe aktar (import) ve bağlantı bilgilerini güncelle. 4) Alan adının DNS'ini hostinge yönlendir. 5) SSL sertifikasını (genellikle ücretsiz Let's Encrypt) etkinleştir. Statik HTML ve CSS siteleri için GitHub Pages veya Netlify gibi ücretsiz seçenekler de vardır.
+
+Soru: SQL nedir?
+Cevap: SQL (Structured Query Language), ilişkisel veritabanlarında veri sorgulamak ve yönetmek için kullanılan dildir. Veriler satır ve sütunlardan oluşan tablolarda tutulur. Temel komutlar: SELECT (okuma), INSERT (ekleme), UPDATE (güncelleme), DELETE (silme), CREATE TABLE (tablo oluşturma). MySQL, MariaDB, PostgreSQL ve SQLite SQL kullanan veritabanlarıdır.
+
+Soru: Veritabanında tablo nasıl oluşturulur?
+Cevap: Örnek MySQL tablosu:
+CREATE TABLE uyeler (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ad VARCHAR(100) NOT NULL,
+  eposta VARCHAR(255) NOT NULL UNIQUE,
+  sifre_hash VARCHAR(255) NOT NULL,
+  olusturma DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+PRIMARY KEY her satırı benzersiz tanımlar. AUTO_INCREMENT numarayı otomatik artırır. UNIQUE aynı e-postanın iki kez kaydedilmesini engeller. Türkçe karakterler ve emoji için utf8mb4 kullanılır.
+
+Soru: SELECT sorgusu nasıl yazılır?
+Cevap: Örnekler:
+SELECT * FROM urunler;  tüm sütunlar
+SELECT ad, fiyat FROM urunler WHERE fiyat < 100;  koşullu
+SELECT * FROM urunler ORDER BY fiyat DESC LIMIT 10;  sıralı, ilk 10
+SELECT * FROM urunler WHERE ad LIKE '%kalem%';  içinde geçen
+SELECT kategori, COUNT(*) AS adet FROM urunler GROUP BY kategori;  gruplama
+SELECT AVG(fiyat), MAX(fiyat), MIN(fiyat) FROM urunler;  toplu fonksiyonlar
+Gerçek uygulamada * yerine ihtiyaç duyulan sütunları yazmak daha verimlidir.
+
+Soru: INSERT, UPDATE ve DELETE nasıl yazılır?
+Cevap: Ekleme: INSERT INTO urunler (ad, fiyat) VALUES ('Kalem', 15);
+Güncelleme: UPDATE urunler SET fiyat = 18 WHERE id = 3;
+Silme: DELETE FROM urunler WHERE id = 3;
+UPDATE ve DELETE'te WHERE koşulunu unutmak tüm tabloyu etkiler. Önce aynı WHERE ile bir SELECT çalıştırıp hangi satırların etkileneceğini kontrol etmek iyi bir alışkanlıktır.
+
+Soru: JOIN nedir?
+Cevap: JOIN, ilişkili tabloları birleştirerek sorgulamayı sağlar. Örneğin siparişleri müşteri adlarıyla listelemek için:
+SELECT s.id, m.ad, s.tutar
+FROM siparisler s
+INNER JOIN musteriler m ON m.id = s.musteri_id;
+INNER JOIN iki tabloda da eşleşen satırları getirir. LEFT JOIN soldaki tablonun tüm satırlarını getirir, eşleşme yoksa sağ taraf NULL olur. Bu yüzden "hiç siparişi olmayan müşteriler" gibi sorgularda LEFT JOIN kullanılır.
+
+Soru: Primary key ve foreign key nedir?
+Cevap: Primary key (birincil anahtar), tablodaki her satırı benzersiz tanımlayan sütundur, genellikle id. Foreign key (yabancı anahtar), başka bir tablonun birincil anahtarına başvuran sütundur; örneğin siparisler tablosundaki musteri_id, musteriler tablosundaki id'ye bağlanır. Foreign key kısıtlaması, var olmayan bir müşteriye sipariş eklenmesini engeller ve veri tutarlılığını sağlar.
+
+Soru: Veritabanı indeksi nedir?
+Cevap: İndeks, kitaplardaki dizin gibi, belirli bir sütunda aramayı hızlandıran veri yapısıdır. WHERE, JOIN ve ORDER BY'da sık kullanılan sütunlara indeks eklenir: CREATE INDEX idx_eposta ON uyeler (eposta);. İndeksler okumayı hızlandırır ama yazmayı biraz yavaşlatır ve yer kaplar; bu yüzden her sütuna eklenmez.
+
+Soru: phpMyAdmin nedir?
+Cevap: phpMyAdmin, MySQL ve MariaDB veritabanlarını tarayıcıdan yönetmeyi sağlayan bir araçtır. Tablo oluşturma, veri ekleme ve düzenleme, SQL sorgusu çalıştırma, veritabanını dışa ve içe aktarma (yedekleme) işlemleri görsel olarak yapılabilir. XAMPP ile gelir; http://localhost/phpmyadmin adresinden açılır.
+
+Soru: Git nedir?
+Cevap: Git, kodundaki değişikliklerin geçmişini tutan bir sürüm kontrol sistemidir. Her önemli adımda kaydedilen anlık görüntüye commit denir. Git sayesinde eski bir sürüme dönebilir, neyin ne zaman değiştiğini görebilir, dallar (branch) ile güvenle deneme yapabilir ve ekip halinde aynı proje üzerinde çalışabilirsin. GitHub ve GitLab, Git depolarını internette barındıran servislerdir.
+
+Soru: Temel Git komutları nelerdir?
+Cevap: git init  klasörü Git deposu yapar
+git status  değişen dosyaları gösterir
+git add .  tüm değişiklikleri hazırlık alanına ekler
+git commit -m "Menü eklendi"  değişiklikleri kaydeder
+git log --oneline  geçmişi gösterir
+git diff  kaydedilmemiş farkları gösterir
+git branch yeni-ozellik  yeni dal oluşturur
+git switch yeni-ozellik  dala geçer
+git merge yeni-ozellik  dalı birleştirir
+git clone adres  uzak depoyu indirir
+git pull  uzaktaki değişiklikleri alır
+git push  kendi commit'lerini uzak depoya gönderir
+
+Soru: .gitignore nedir?
+Cevap: .gitignore, Git'in takip etmemesi gereken dosya ve klasörlerin listesidir. Örneğin:
+node_modules/
+vendor/
+.env
+*.log
+.DS_Store
+Şifre ve API anahtarı içeren .env gibi dosyaları ve yeniden kurulabilen bağımlılık klasörlerini mutlaka buraya ekle.
+
+Soru: İyi bir commit mesajı nasıl yazılır?
+Cevap: Kısa, emir kipinde ve ne yaptığını anlatan bir mesaj yaz: "İletişim formuna e-posta doğrulaması ekle", "Mobil menünün taşma sorununu düzelt". "düzeltme", "asdf" veya "son hali" gibi mesajlardan kaçın. Her commit tek bir mantıklı değişikliği içermelidir.
+
+Soru: API nedir?
+Cevap: API (Application Programming Interface), iki yazılımın birbiriyle konuşma kurallarıdır. Web'de genellikle bir sunucunun belirli adreslerine istek atıp JSON veri alınan REST API'ler kastedilir. Örneğin GET /api/hava?sehir=izmir isteği hava durumunu JSON olarak döndürür. Frontend'in backend'den veri alması da bir API aracılığıyla olur.
+
+Soru: REST API nedir?
+Cevap: REST, kaynak odaklı bir API tasarım tarzıdır. Her kaynağın bir adresi vardır (/urunler, /urunler/5) ve işlem HTTP metoduyla belirtilir (GET, POST, PUT, DELETE). Yanıtlar genellikle JSON olur ve uygun durum kodlarıyla döner (200, 201, 404, 422). REST API'ler durumsuzdur (stateless): her istek gereken tüm bilgiyi, örneğin kimlik doğrulama token'ını kendisi taşır.
+
+Soru: Önbellek (cache) nedir?
+Cevap: Önbellek, sık kullanılan verilerin tekrar üretilmemesi veya indirilmemesi için geçici olarak saklanmasıdır. Tarayıcı CSS, JS ve resimleri önbelleğe alır. Sunucu, ağır sorgu sonuçlarını önbelleğe alabilir. CDN, dosyaları kullanıcıya yakın sunuculardan sunar. Geliştirme sırasında değişikliklerin görünmemesinin nedeni çoğu zaman tarayıcı önbelleğidir; Ctrl+F5 ile yenile.
+
+Soru: Site hızını nasıl artırırım?
+Cevap: Öneriler: resimleri sıkıştır ve WebP veya AVIF kullan, uygun boyutta resim sun (srcset), ekranda görünmeyen resimlere loading="lazy" ekle, CSS ve JS dosyalarını küçült (minify), JavaScript'i defer ile yükle, kullanılmayan kodu kaldır, az sayıda font kullan, sunucuda gzip veya brotli sıkıştırmayı ve önbellek başlıklarını aç, veritabanı sorgularını indeksle. Ölçmek için tarayıcıdaki Lighthouse aracını kullanabilirsin.
+
+Soru: Lighthouse nedir?
+Cevap: Lighthouse, Chrome geliştirici araçlarında (F12 > Lighthouse) bulunan, sayfayı performans, erişilebilirlik, en iyi uygulamalar ve SEO açısından puanlayan bir araçtır. Her sorun için açıklama ve çözüm önerisi verir. Mobil ve masaüstü için ayrı test yapılabilir.
+
+Soru: Tarayıcı geliştirici araçları nelerdir?
+Cevap: F12 ile açılan araçlardır. Elements sekmesi HTML ve CSS'i inceleyip canlı düzenlemeyi sağlar. Console sekmesi JavaScript hatalarını gösterir ve kod çalıştırır. Network sekmesi tüm istekleri, sürelerini ve hataları (404, 500) gösterir. Sources sekmesinde kesme noktası koyarak JavaScript hata ayıklaması yapılır. Application sekmesi çerezleri ve localStorage'ı gösterir. Cihaz modu (Ctrl+Shift+M) mobil görünümü test eder. Web geliştiricinin en önemli aracıdır.
+
+Soru: Kodumda hata var, nasıl bulurum?
+Cevap: Sistematik ilerle: 1) Hata mesajını dikkatle oku; dosya ve satır numarası çoğu zaman sorunu gösterir. 2) Tarayıcı konsolunu (F12) ve PHP hata kayıtlarını kontrol et. 3) Sorunu en küçük parçaya indir; kodun bir kısmını devre dışı bırakarak hangi bölümün hataya yol açtığını bul. 4) console.log veya var_dump ile değişkenlerin beklediğin değerde olup olmadığına bak. 5) Son çalışan sürümden bu yana ne değiştiğini düşün; Git kullanıyorsan git diff ile bak. 6) Yazım hatalarını kontrol et: eksik noktalı virgül, kapatılmamış parantez veya tırnak, yanlış değişken adı.
+
+Soru: Temiz kod (clean code) nasıl yazılır?
+Cevap: Temel ilkeler: değişken ve fonksiyonlara ne yaptığını anlatan isimler ver (x yerine toplamFiyat), fonksiyonları kısa ve tek işe odaklı tut, kodu tekrar etme (DRY: Don't Repeat Yourself), girintileri tutarlı kullan, sihirli sayılar yerine isimli sabitler kullan (const KDV_ORANI = 0.20), gereksiz karmaşıklıktan kaçın (KISS: Keep It Simple) ve yorumlarda "ne" yerine "neden" yapıldığını açıkla.
+
+Soru: Değişken isimlendirme kuralları nelerdir?
+Cevap: Yaygın stiller: camelCase (JavaScript değişken ve fonksiyonları: toplamFiyat), PascalCase (sınıflar: UrunKarti), snake_case (PHP'de sık, veritabanı sütunları: olusturma_tarihi), kebab-case (CSS sınıfları ve dosya adları: urun-karti), UPPER_SNAKE_CASE (sabitler: MAX_BOYUT). Projede tek bir stile bağlı kalmak önemlidir. Dosya ve klasör adlarında Türkçe karakter ve boşluk kullanmamak sorunları önler.
+
+Soru: Kod editörü olarak ne kullanmalıyım?
+Cevap: Visual Studio Code (VS Code) ücretsiz, hafif ve en yaygın editördür. Faydalı eklentiler: Live Server (sayfayı otomatik yenileyen yerel sunucu), Prettier (otomatik kod biçimlendirme), ESLint (JavaScript hata denetimi), PHP Intelephense (PHP tamamlama), Auto Rename Tag (HTML etiketlerini eşleştirme). Emmet desteği yerleşiktir: ! yazıp Tab'a basınca HTML iskeleti oluşur. ul>li*3 yazıp Tab'a basınca üç elemanlı liste oluşur.
+
+Soru: Emmet nedir?
+Cevap: Emmet, kısaltmalarla hızlı HTML ve CSS yazmayı sağlayan bir araçtır. VS Code'da yerleşiktir. Örnekler: ! ile HTML5 iskeleti, div.kart ile <div class="kart"></div>, ul>li*5 ile beş elemanlı liste, nav>ul>li*3>a ile menü yapısı, section#hakkimizda>h2+p ile id'li bölüm ve içinde başlık ile paragraf. Yazıp Tab tuşuna basmak yeterlidir.
+
+Soru: Düzenli ifade (regex) nedir?
+Cevap: Regex, metinlerde desen aramak, doğrulamak ve değiştirmek için kullanılan bir dildir. Örnekler: ^\d{11}$ (tam 11 rakam), ^[\w.+-]+@[\w-]+\.[\w.]+$ (basit e-posta deseni), \s+ (bir veya daha fazla boşluk). JavaScript'te /desen/.test(metin), PHP'de preg_match('/desen/', $metin) ile kullanılır. Karmaşık doğrulamalar için hazır fonksiyonlar (PHP'de filter_var) daha güvenilirdir.
+
+Soru: Web güvenliğinin temel kuralları nelerdir?
+Cevap: Kullanıcıdan gelen hiçbir veriye güvenme. Veriyi girişte doğrula, çıktıda kaçır. SQL'de hazırlanmış ifadeler kullan (SQL injection). Çıktılarda HTML kaçırma yap (XSS). Formlarda CSRF token kullan. Şifreleri hash'le. HTTPS kullan. Yazılımı ve kütüphaneleri güncel tut. Hata ayrıntılarını kullanıcıya gösterme. Yetki kontrolünü her istekte sunucu tarafında yap. Şifre ve API anahtarlarını kodun içine gömme.
+
+Soru: SEO nedir?
+Cevap: SEO (Search Engine Optimization), sitenin arama motorlarında üst sıralarda çıkması için yapılan çalışmalardır. Teknik tarafta: anlamlı title ve meta description, tek h1 ve düzgün başlık hiyerarşisi, semantik HTML, resimlerde alt metni, hızlı yüklenme, mobil uyumluluk, HTTPS, temiz URL'ler, sitemap.xml ve robots.txt. İçerik tarafında ise kullanıcının aradığı soruya özgün ve kaliteli cevap veren içerik en önemli etkendir.
+
+Soru: Responsive tasarım neden önemlidir?
+Cevap: İnternet trafiğinin yarıdan fazlası mobil cihazlardan gelir. Mobilde düzgün görünmeyen bir site kullanıcıyı kaçırır. Ayrıca Google sıralamada sitenin mobil sürümünü esas alır. Duyarlı tasarım tek bir kod tabanıyla tüm ekranlara hizmet etmeyi sağlar.
+
+Soru: Statik ve dinamik site farkı nedir?
+Cevap: Statik site, sadece HTML, CSS ve JavaScript dosyalarından oluşur ve herkese aynı içeriği gösterir; hızlı, güvenli ve ucuzdur. Kurumsal tanıtım ve portföy siteleri için yeterlidir. Dinamik site ise içeriği sunucuda (PHP gibi bir dille) her istekte üretir. Veritabanı, üye girişi, yönetim paneli ve kullanıcıya özel içerik gerektiren siteler dinamiktir.
+
+Soru: CMS nedir, WordPress nedir?
+Cevap: CMS (İçerik Yönetim Sistemi), kod bilmeden site içeriğini yönetmeyi sağlayan yazılımdır. WordPress, PHP ve MySQL ile yazılmış en yaygın CMS'tir; internetteki sitelerin büyük bir kısmı onu kullanır. Temalarla görünüm, eklentilerle özellik eklenir. Tema geliştirmek için HTML, CSS, PHP ve biraz JavaScript bilgisi yeterlidir.
+
+Soru: Python nedir?
+Cevap: Python, okunması kolay sözdizimiyle bilinen genel amaçlı bir programlama dilidir. Veri bilimi, yapay zeka, otomasyon betikleri ve web backend (Django, Flask) geliştirmede çok kullanılır. Girintiler kodun yapısını belirler:
+def selam(ad):
+    return f"Merhaba {ad}"
+print(selam("Ayşe"))
+Web arayüzleri yine HTML, CSS ve JavaScript ile yapılır.
+
+Soru: Terminal (komut satırı) neden öğrenilmeli?
+Cevap: Git, npm, Composer, yerel sunucular ve sunucu yönetimi terminalden kullanılır. Temel komutlar: pwd (bulunduğun klasör), ls veya Windows'ta dir (dosyaları listele), cd klasor (klasöre gir), cd .. (üst klasöre çık), mkdir yeni (klasör oluştur), touch dosya.txt (dosya oluştur), cp ve mv (kopyala ve taşı), rm (sil, dikkatli kullan). Tab tuşu otomatik tamamlar, yukarı ok önceki komutları getirir.
+
+Soru: Yerel sunucu nedir, neden gerekir?
+Cevap: Yerel sunucu, kendi bilgisayarında çalışan ve siteyi http://localhost adresinden sunan bir web sunucusudur. PHP gibi sunucu dilleri, JavaScript modülleri ve fetch ile dosya okuma gibi özellikler dosyayı doğrudan açınca (file://) çalışmaz. Seçenekler: XAMPP veya Laragon (PHP ve MySQL), php -S localhost:8000, python3 -m http.server 8000 ya da VS Code Live Server eklentisi.
+
+Soru: Programlamayı nasıl daha hızlı öğrenirim?
+Cevap: Önerilerim: 1) Sadece izleme veya okuma ile yetinme, her konudan sonra kendin kod yaz. 2) Küçük ama tamamlanmış projeler yap: kişisel sayfa, hesap makinesi, yapılacaklar listesi, blog. 3) Hata mesajlarını okumayı ve tarayıcı araçlarını kullanmayı alışkanlık haline getir. 4) Beğendiğin bir sayfayı birebir kopyalamaya çalış. 5) Kodunu Git ile kaydet. 6) Bir konuyu başkasına anlatabiliyorsan gerçekten öğrenmişsindir. 7) Düzenli çalış; her gün bir saat, haftada bir gün yedi saatten daha etkilidir.
+
+Soru: Web geliştirme yol haritası nedir?
+Cevap: Önerilen sıra: 1) HTML (yapı, formlar, semantik). 2) CSS (kutu modeli, Flexbox, Grid, duyarlı tasarım). 3) Git temel komutları. 4) JavaScript (temeller, DOM, olaylar, fetch, async). 5) Bir backend dili olarak PHP ve SQL ile MySQL. 6) Güvenlik temelleri. 7) Bir çerçeve: frontend için React veya Vue, backend için Laravel. 8) Siteyi yayına alma (hosting, alan adı, HTTPS). Her aşamada portföyüne eklenecek bir proje yap.
+
+Soru: Portföy için hangi projeleri yapmalıyım?
+Cevap: Seviyeye göre öneriler: Başlangıç için kişisel tanıtım sayfası, restoran menüsü sayfası ve duyarlı bir ürün tanıtım sayfası (landing page). Orta seviye için JavaScript ile yapılacaklar listesi (localStorage ile), hava durumu uygulaması (API ile) ve galeri ile modal. İleri seviye için PHP ve MySQL ile üyelikli blog, yönetim panelli ürün kataloğu ve bir e-ticaret sepeti. Her projeyi canlı bir adreste yayınla ve kodunu GitHub'a koy.

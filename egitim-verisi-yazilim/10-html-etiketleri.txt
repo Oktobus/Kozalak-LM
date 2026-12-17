@@ -1,0 +1,1442 @@
+Soru: <html> etiketi ne işe yarar?
+Cevap: <html> etiketi sayfanın kök elemanıdır; diğer tüm etiketler bunun içinde yer alır. lang özelliğiyle sayfanın dili belirtilir.
+Örnek:
+<html lang="tr">
+  ...
+</html>
+
+Soru: HTML'de html etiketi nedir?
+Cevap: <html> etiketi sayfanın kök elemanıdır; diğer tüm etiketler bunun içinde yer alır. lang özelliğiyle sayfanın dili belirtilir.
+Örnek:
+<html lang="tr">
+  ...
+</html>
+
+Soru: html etiketi nasıl kullanılır?
+Cevap: <html> etiketi sayfanın kök elemanıdır; diğer tüm etiketler bunun içinde yer alır. lang özelliğiyle sayfanın dili belirtilir.
+Örnek:
+<html lang="tr">
+  ...
+</html>
+
+Soru: <head> etiketi ne işe yarar?
+Cevap: <head> etiketi sayfa hakkındaki bilgileri (başlık, karakter seti, meta etiketleri, CSS ve JS bağlantıları) içerir ve ekranda görünmez.
+Örnek:
+<head>
+  <meta charset="UTF-8">
+  <title>Sayfam</title>
+</head>
+
+Soru: HTML'de head etiketi nedir?
+Cevap: <head> etiketi sayfa hakkındaki bilgileri (başlık, karakter seti, meta etiketleri, CSS ve JS bağlantıları) içerir ve ekranda görünmez.
+Örnek:
+<head>
+  <meta charset="UTF-8">
+  <title>Sayfam</title>
+</head>
+
+Soru: head etiketi nasıl kullanılır?
+Cevap: <head> etiketi sayfa hakkındaki bilgileri (başlık, karakter seti, meta etiketleri, CSS ve JS bağlantıları) içerir ve ekranda görünmez.
+Örnek:
+<head>
+  <meta charset="UTF-8">
+  <title>Sayfam</title>
+</head>
+
+Soru: <body> etiketi ne işe yarar?
+Cevap: <body> etiketi sayfada görünen tüm içeriği kapsar.
+Örnek:
+<body>
+  <h1>Merhaba</h1>
+</body>
+
+Soru: HTML'de body etiketi nedir?
+Cevap: <body> etiketi sayfada görünen tüm içeriği kapsar.
+Örnek:
+<body>
+  <h1>Merhaba</h1>
+</body>
+
+Soru: body etiketi nasıl kullanılır?
+Cevap: <body> etiketi sayfada görünen tüm içeriği kapsar.
+Örnek:
+<body>
+  <h1>Merhaba</h1>
+</body>
+
+Soru: <title> etiketi ne işe yarar?
+Cevap: <title> etiketi tarayıcı sekmesinde ve arama sonuçlarında görünen sayfa başlığını belirler. SEO için her sayfada benzersiz olmalıdır.
+Örnek:
+<title>Hakkımızda | Firma Adı</title>
+
+Soru: HTML'de title etiketi nedir?
+Cevap: <title> etiketi tarayıcı sekmesinde ve arama sonuçlarında görünen sayfa başlığını belirler. SEO için her sayfada benzersiz olmalıdır.
+Örnek:
+<title>Hakkımızda | Firma Adı</title>
+
+Soru: title etiketi nasıl kullanılır?
+Cevap: <title> etiketi tarayıcı sekmesinde ve arama sonuçlarında görünen sayfa başlığını belirler. SEO için her sayfada benzersiz olmalıdır.
+Örnek:
+<title>Hakkımızda | Firma Adı</title>
+
+Soru: <meta> etiketi ne işe yarar?
+Cevap: <meta> etiketi sayfa hakkında ek bilgiler verir: karakter seti, viewport, açıklama, yazar gibi. Kendiliğinden kapanır.
+Örnek:
+<meta name="description" content="Sayfanın kısa açıklaması">
+
+Soru: HTML'de meta etiketi nedir?
+Cevap: <meta> etiketi sayfa hakkında ek bilgiler verir: karakter seti, viewport, açıklama, yazar gibi. Kendiliğinden kapanır.
+Örnek:
+<meta name="description" content="Sayfanın kısa açıklaması">
+
+Soru: meta etiketi nasıl kullanılır?
+Cevap: <meta> etiketi sayfa hakkında ek bilgiler verir: karakter seti, viewport, açıklama, yazar gibi. Kendiliğinden kapanır.
+Örnek:
+<meta name="description" content="Sayfanın kısa açıklaması">
+
+Soru: <link> etiketi ne işe yarar?
+Cevap: <link> etiketi sayfaya dış kaynak bağlar; en çok CSS dosyası ve favicon eklemek için kullanılır.
+Örnek:
+<link rel="stylesheet" href="style.css">
+
+Soru: HTML'de link etiketi nedir?
+Cevap: <link> etiketi sayfaya dış kaynak bağlar; en çok CSS dosyası ve favicon eklemek için kullanılır.
+Örnek:
+<link rel="stylesheet" href="style.css">
+
+Soru: link etiketi nasıl kullanılır?
+Cevap: <link> etiketi sayfaya dış kaynak bağlar; en çok CSS dosyası ve favicon eklemek için kullanılır.
+Örnek:
+<link rel="stylesheet" href="style.css">
+
+Soru: <style> etiketi ne işe yarar?
+Cevap: <style> etiketi sayfa içinde CSS kuralları yazmayı sağlar. Genellikle head içinde kullanılır; büyük projelerde harici CSS dosyası tercih edilir.
+Örnek:
+<style>
+  body { font-family: sans-serif; }
+</style>
+
+Soru: HTML'de style etiketi nedir?
+Cevap: <style> etiketi sayfa içinde CSS kuralları yazmayı sağlar. Genellikle head içinde kullanılır; büyük projelerde harici CSS dosyası tercih edilir.
+Örnek:
+<style>
+  body { font-family: sans-serif; }
+</style>
+
+Soru: style etiketi nasıl kullanılır?
+Cevap: <style> etiketi sayfa içinde CSS kuralları yazmayı sağlar. Genellikle head içinde kullanılır; büyük projelerde harici CSS dosyası tercih edilir.
+Örnek:
+<style>
+  body { font-family: sans-serif; }
+</style>
+
+Soru: <script> etiketi ne işe yarar?
+Cevap: <script> etiketi JavaScript kodu ekler veya harici bir JS dosyasını yükler.
+Örnek:
+<script src="app.js" defer></script>
+
+Soru: HTML'de script etiketi nedir?
+Cevap: <script> etiketi JavaScript kodu ekler veya harici bir JS dosyasını yükler.
+Örnek:
+<script src="app.js" defer></script>
+
+Soru: script etiketi nasıl kullanılır?
+Cevap: <script> etiketi JavaScript kodu ekler veya harici bir JS dosyasını yükler.
+Örnek:
+<script src="app.js" defer></script>
+
+Soru: <h1> etiketi ne işe yarar?
+Cevap: <h1> etiketi sayfanın en önemli başlığıdır. Her sayfada genellikle bir tane olur ve SEO açısından önemlidir.
+Örnek:
+<h1>Web Tasarım Hizmetleri</h1>
+
+Soru: HTML'de h1 etiketi nedir?
+Cevap: <h1> etiketi sayfanın en önemli başlığıdır. Her sayfada genellikle bir tane olur ve SEO açısından önemlidir.
+Örnek:
+<h1>Web Tasarım Hizmetleri</h1>
+
+Soru: h1 etiketi nasıl kullanılır?
+Cevap: <h1> etiketi sayfanın en önemli başlığıdır. Her sayfada genellikle bir tane olur ve SEO açısından önemlidir.
+Örnek:
+<h1>Web Tasarım Hizmetleri</h1>
+
+Soru: <h2> etiketi ne işe yarar?
+Cevap: <h2> etiketi ikinci seviye başlıktır; sayfadaki ana bölümlerin başlıkları için kullanılır.
+Örnek:
+<h2>Hizmetlerimiz</h2>
+
+Soru: HTML'de h2 etiketi nedir?
+Cevap: <h2> etiketi ikinci seviye başlıktır; sayfadaki ana bölümlerin başlıkları için kullanılır.
+Örnek:
+<h2>Hizmetlerimiz</h2>
+
+Soru: h2 etiketi nasıl kullanılır?
+Cevap: <h2> etiketi ikinci seviye başlıktır; sayfadaki ana bölümlerin başlıkları için kullanılır.
+Örnek:
+<h2>Hizmetlerimiz</h2>
+
+Soru: <h3> etiketi ne işe yarar?
+Cevap: <h3> etiketi üçüncü seviye başlıktır; h2 altındaki alt bölümler veya kart başlıkları için kullanılır.
+Örnek:
+<h3>Kurumsal Web Sitesi</h3>
+
+Soru: HTML'de h3 etiketi nedir?
+Cevap: <h3> etiketi üçüncü seviye başlıktır; h2 altındaki alt bölümler veya kart başlıkları için kullanılır.
+Örnek:
+<h3>Kurumsal Web Sitesi</h3>
+
+Soru: h3 etiketi nasıl kullanılır?
+Cevap: <h3> etiketi üçüncü seviye başlıktır; h2 altındaki alt bölümler veya kart başlıkları için kullanılır.
+Örnek:
+<h3>Kurumsal Web Sitesi</h3>
+
+Soru: <p> etiketi ne işe yarar?
+Cevap: <p> etiketi paragraf oluşturur. Metin blokları için temel etikettir.
+Örnek:
+<p>Bu bir paragraftır.</p>
+
+Soru: HTML'de p etiketi nedir?
+Cevap: <p> etiketi paragraf oluşturur. Metin blokları için temel etikettir.
+Örnek:
+<p>Bu bir paragraftır.</p>
+
+Soru: p etiketi nasıl kullanılır?
+Cevap: <p> etiketi paragraf oluşturur. Metin blokları için temel etikettir.
+Örnek:
+<p>Bu bir paragraftır.</p>
+
+Soru: <a> etiketi ne işe yarar?
+Cevap: <a> etiketi bağlantı (link) oluşturur. href özelliği gidilecek adresi belirtir.
+Örnek:
+<a href="iletisim.html">İletişim</a>
+
+Soru: HTML'de a etiketi nedir?
+Cevap: <a> etiketi bağlantı (link) oluşturur. href özelliği gidilecek adresi belirtir.
+Örnek:
+<a href="iletisim.html">İletişim</a>
+
+Soru: a etiketi nasıl kullanılır?
+Cevap: <a> etiketi bağlantı (link) oluşturur. href özelliği gidilecek adresi belirtir.
+Örnek:
+<a href="iletisim.html">İletişim</a>
+
+Soru: <img> etiketi ne işe yarar?
+Cevap: <img> etiketi resim ekler. src resmin yolunu, alt ise açıklama metnini belirtir. Kendiliğinden kapanır.
+Örnek:
+<img src="logo.png" alt="Firma logosu" width="120" height="40">
+
+Soru: HTML'de img etiketi nedir?
+Cevap: <img> etiketi resim ekler. src resmin yolunu, alt ise açıklama metnini belirtir. Kendiliğinden kapanır.
+Örnek:
+<img src="logo.png" alt="Firma logosu" width="120" height="40">
+
+Soru: img etiketi nasıl kullanılır?
+Cevap: <img> etiketi resim ekler. src resmin yolunu, alt ise açıklama metnini belirtir. Kendiliğinden kapanır.
+Örnek:
+<img src="logo.png" alt="Firma logosu" width="120" height="40">
+
+Soru: <br> etiketi ne işe yarar?
+Cevap: <br> etiketi satır sonu ekler. Kendiliğinden kapanır; boşluk vermek için değil, adres veya şiir gibi satır kırılması anlam taşıyan metinlerde kullanılır.
+Örnek:
+Atatürk Cad. No: 5<br>İzmir
+
+Soru: HTML'de br etiketi nedir?
+Cevap: <br> etiketi satır sonu ekler. Kendiliğinden kapanır; boşluk vermek için değil, adres veya şiir gibi satır kırılması anlam taşıyan metinlerde kullanılır.
+Örnek:
+Atatürk Cad. No: 5<br>İzmir
+
+Soru: br etiketi nasıl kullanılır?
+Cevap: <br> etiketi satır sonu ekler. Kendiliğinden kapanır; boşluk vermek için değil, adres veya şiir gibi satır kırılması anlam taşıyan metinlerde kullanılır.
+Örnek:
+Atatürk Cad. No: 5<br>İzmir
+
+Soru: <hr> etiketi ne işe yarar?
+Cevap: <hr> etiketi konu değişimini gösteren yatay bir ayırıcı çizgi ekler.
+Örnek:
+<p>Birinci konu</p>
+<hr>
+<p>İkinci konu</p>
+
+Soru: HTML'de hr etiketi nedir?
+Cevap: <hr> etiketi konu değişimini gösteren yatay bir ayırıcı çizgi ekler.
+Örnek:
+<p>Birinci konu</p>
+<hr>
+<p>İkinci konu</p>
+
+Soru: hr etiketi nasıl kullanılır?
+Cevap: <hr> etiketi konu değişimini gösteren yatay bir ayırıcı çizgi ekler.
+Örnek:
+<p>Birinci konu</p>
+<hr>
+<p>İkinci konu</p>
+
+Soru: <div> etiketi ne işe yarar?
+Cevap: <div> etiketi anlamı olmayan genel amaçlı blok kapsayıcıdır. Stil ve düzen için elemanları gruplamada kullanılır.
+Örnek:
+<div class="kapsayici">
+  <p>İçerik</p>
+</div>
+
+Soru: HTML'de div etiketi nedir?
+Cevap: <div> etiketi anlamı olmayan genel amaçlı blok kapsayıcıdır. Stil ve düzen için elemanları gruplamada kullanılır.
+Örnek:
+<div class="kapsayici">
+  <p>İçerik</p>
+</div>
+
+Soru: div etiketi nasıl kullanılır?
+Cevap: <div> etiketi anlamı olmayan genel amaçlı blok kapsayıcıdır. Stil ve düzen için elemanları gruplamada kullanılır.
+Örnek:
+<div class="kapsayici">
+  <p>İçerik</p>
+</div>
+
+Soru: <span> etiketi ne işe yarar?
+Cevap: <span> etiketi anlamı olmayan genel amaçlı satır içi kapsayıcıdır. Metnin bir kısmına stil vermek için kullanılır.
+Örnek:
+<p>Fiyat: <span class="fiyat">99 TL</span></p>
+
+Soru: HTML'de span etiketi nedir?
+Cevap: <span> etiketi anlamı olmayan genel amaçlı satır içi kapsayıcıdır. Metnin bir kısmına stil vermek için kullanılır.
+Örnek:
+<p>Fiyat: <span class="fiyat">99 TL</span></p>
+
+Soru: span etiketi nasıl kullanılır?
+Cevap: <span> etiketi anlamı olmayan genel amaçlı satır içi kapsayıcıdır. Metnin bir kısmına stil vermek için kullanılır.
+Örnek:
+<p>Fiyat: <span class="fiyat">99 TL</span></p>
+
+Soru: <ul> etiketi ne işe yarar?
+Cevap: <ul> etiketi sırasız (madde işaretli) liste oluşturur. Menüler de genellikle ul ile yapılır.
+Örnek:
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+
+Soru: HTML'de ul etiketi nedir?
+Cevap: <ul> etiketi sırasız (madde işaretli) liste oluşturur. Menüler de genellikle ul ile yapılır.
+Örnek:
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+
+Soru: ul etiketi nasıl kullanılır?
+Cevap: <ul> etiketi sırasız (madde işaretli) liste oluşturur. Menüler de genellikle ul ile yapılır.
+Örnek:
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+
+Soru: <ol> etiketi ne işe yarar?
+Cevap: <ol> etiketi sıralı (numaralı) liste oluşturur. start ve reversed özellikleri numaralandırmayı değiştirir.
+Örnek:
+<ol>
+  <li>Kaydol</li>
+  <li>Giriş yap</li>
+</ol>
+
+Soru: HTML'de ol etiketi nedir?
+Cevap: <ol> etiketi sıralı (numaralı) liste oluşturur. start ve reversed özellikleri numaralandırmayı değiştirir.
+Örnek:
+<ol>
+  <li>Kaydol</li>
+  <li>Giriş yap</li>
+</ol>
+
+Soru: ol etiketi nasıl kullanılır?
+Cevap: <ol> etiketi sıralı (numaralı) liste oluşturur. start ve reversed özellikleri numaralandırmayı değiştirir.
+Örnek:
+<ol>
+  <li>Kaydol</li>
+  <li>Giriş yap</li>
+</ol>
+
+Soru: <li> etiketi ne işe yarar?
+Cevap: <li> etiketi ul veya ol içindeki her bir liste elemanını tanımlar.
+Örnek:
+<li>Liste elemanı</li>
+
+Soru: HTML'de li etiketi nedir?
+Cevap: <li> etiketi ul veya ol içindeki her bir liste elemanını tanımlar.
+Örnek:
+<li>Liste elemanı</li>
+
+Soru: li etiketi nasıl kullanılır?
+Cevap: <li> etiketi ul veya ol içindeki her bir liste elemanını tanımlar.
+Örnek:
+<li>Liste elemanı</li>
+
+Soru: <dl> etiketi ne işe yarar?
+Cevap: <dl> etiketi tanım listesi oluşturur; dt terimi, dd açıklamayı içerir. Sözlük ve SSS benzeri içeriklerde kullanılır.
+Örnek:
+<dl>
+  <dt>HTML</dt>
+  <dd>İşaretleme dili</dd>
+</dl>
+
+Soru: HTML'de dl etiketi nedir?
+Cevap: <dl> etiketi tanım listesi oluşturur; dt terimi, dd açıklamayı içerir. Sözlük ve SSS benzeri içeriklerde kullanılır.
+Örnek:
+<dl>
+  <dt>HTML</dt>
+  <dd>İşaretleme dili</dd>
+</dl>
+
+Soru: dl etiketi nasıl kullanılır?
+Cevap: <dl> etiketi tanım listesi oluşturur; dt terimi, dd açıklamayı içerir. Sözlük ve SSS benzeri içeriklerde kullanılır.
+Örnek:
+<dl>
+  <dt>HTML</dt>
+  <dd>İşaretleme dili</dd>
+</dl>
+
+Soru: <table> etiketi ne işe yarar?
+Cevap: <table> etiketi tablo oluşturur. Yalnızca tablo halindeki veriler için kullanılmalıdır.
+Örnek:
+<table>
+  <tr><th>Ad</th><th>Yaş</th></tr>
+  <tr><td>Ali</td><td>30</td></tr>
+</table>
+
+Soru: HTML'de table etiketi nedir?
+Cevap: <table> etiketi tablo oluşturur. Yalnızca tablo halindeki veriler için kullanılmalıdır.
+Örnek:
+<table>
+  <tr><th>Ad</th><th>Yaş</th></tr>
+  <tr><td>Ali</td><td>30</td></tr>
+</table>
+
+Soru: table etiketi nasıl kullanılır?
+Cevap: <table> etiketi tablo oluşturur. Yalnızca tablo halindeki veriler için kullanılmalıdır.
+Örnek:
+<table>
+  <tr><th>Ad</th><th>Yaş</th></tr>
+  <tr><td>Ali</td><td>30</td></tr>
+</table>
+
+Soru: <tr> etiketi ne işe yarar?
+Cevap: <tr> etiketi tablo satırı oluşturur.
+Örnek:
+<tr><td>Kalem</td><td>15 TL</td></tr>
+
+Soru: HTML'de tr etiketi nedir?
+Cevap: <tr> etiketi tablo satırı oluşturur.
+Örnek:
+<tr><td>Kalem</td><td>15 TL</td></tr>
+
+Soru: tr etiketi nasıl kullanılır?
+Cevap: <tr> etiketi tablo satırı oluşturur.
+Örnek:
+<tr><td>Kalem</td><td>15 TL</td></tr>
+
+Soru: <th> etiketi ne işe yarar?
+Cevap: <th> etiketi tablo başlık hücresi oluşturur; varsayılan olarak kalın ve ortalıdır. scope özelliği erişilebilirliği artırır.
+Örnek:
+<th scope="col">Fiyat</th>
+
+Soru: HTML'de th etiketi nedir?
+Cevap: <th> etiketi tablo başlık hücresi oluşturur; varsayılan olarak kalın ve ortalıdır. scope özelliği erişilebilirliği artırır.
+Örnek:
+<th scope="col">Fiyat</th>
+
+Soru: th etiketi nasıl kullanılır?
+Cevap: <th> etiketi tablo başlık hücresi oluşturur; varsayılan olarak kalın ve ortalıdır. scope özelliği erişilebilirliği artırır.
+Örnek:
+<th scope="col">Fiyat</th>
+
+Soru: <td> etiketi ne işe yarar?
+Cevap: <td> etiketi tablo veri hücresi oluşturur. colspan ve rowspan ile hücre birleştirilebilir.
+Örnek:
+<td colspan="2">Toplam</td>
+
+Soru: HTML'de td etiketi nedir?
+Cevap: <td> etiketi tablo veri hücresi oluşturur. colspan ve rowspan ile hücre birleştirilebilir.
+Örnek:
+<td colspan="2">Toplam</td>
+
+Soru: td etiketi nasıl kullanılır?
+Cevap: <td> etiketi tablo veri hücresi oluşturur. colspan ve rowspan ile hücre birleştirilebilir.
+Örnek:
+<td colspan="2">Toplam</td>
+
+Soru: <thead> etiketi ne işe yarar?
+Cevap: <thead> etiketi tablonun başlık satırlarını gruplar.
+Örnek:
+<thead>
+  <tr><th>Ürün</th><th>Fiyat</th></tr>
+</thead>
+
+Soru: HTML'de thead etiketi nedir?
+Cevap: <thead> etiketi tablonun başlık satırlarını gruplar.
+Örnek:
+<thead>
+  <tr><th>Ürün</th><th>Fiyat</th></tr>
+</thead>
+
+Soru: thead etiketi nasıl kullanılır?
+Cevap: <thead> etiketi tablonun başlık satırlarını gruplar.
+Örnek:
+<thead>
+  <tr><th>Ürün</th><th>Fiyat</th></tr>
+</thead>
+
+Soru: <tbody> etiketi ne işe yarar?
+Cevap: <tbody> etiketi tablonun gövde satırlarını gruplar.
+Örnek:
+<tbody>
+  <tr><td>Defter</td><td>40 TL</td></tr>
+</tbody>
+
+Soru: HTML'de tbody etiketi nedir?
+Cevap: <tbody> etiketi tablonun gövde satırlarını gruplar.
+Örnek:
+<tbody>
+  <tr><td>Defter</td><td>40 TL</td></tr>
+</tbody>
+
+Soru: tbody etiketi nasıl kullanılır?
+Cevap: <tbody> etiketi tablonun gövde satırlarını gruplar.
+Örnek:
+<tbody>
+  <tr><td>Defter</td><td>40 TL</td></tr>
+</tbody>
+
+Soru: <caption> etiketi ne işe yarar?
+Cevap: <caption> etiketi tabloya başlık ekler; table etiketinin hemen ardından yazılır.
+Örnek:
+<table>
+  <caption>2025 Fiyat Listesi</caption>
+  ...
+</table>
+
+Soru: HTML'de caption etiketi nedir?
+Cevap: <caption> etiketi tabloya başlık ekler; table etiketinin hemen ardından yazılır.
+Örnek:
+<table>
+  <caption>2025 Fiyat Listesi</caption>
+  ...
+</table>
+
+Soru: caption etiketi nasıl kullanılır?
+Cevap: <caption> etiketi tabloya başlık ekler; table etiketinin hemen ardından yazılır.
+Örnek:
+<table>
+  <caption>2025 Fiyat Listesi</caption>
+  ...
+</table>
+
+Soru: <form> etiketi ne işe yarar?
+Cevap: <form> etiketi kullanıcıdan veri toplayan formu oluşturur. action gönderilecek adresi, method gönderim yöntemini belirtir.
+Örnek:
+<form action="kaydet.php" method="post">
+  ...
+</form>
+
+Soru: HTML'de form etiketi nedir?
+Cevap: <form> etiketi kullanıcıdan veri toplayan formu oluşturur. action gönderilecek adresi, method gönderim yöntemini belirtir.
+Örnek:
+<form action="kaydet.php" method="post">
+  ...
+</form>
+
+Soru: form etiketi nasıl kullanılır?
+Cevap: <form> etiketi kullanıcıdan veri toplayan formu oluşturur. action gönderilecek adresi, method gönderim yöntemini belirtir.
+Örnek:
+<form action="kaydet.php" method="post">
+  ...
+</form>
+
+Soru: <input> etiketi ne işe yarar?
+Cevap: <input> etiketi tek satırlık veri giriş alanı oluşturur. type özelliği alan türünü (text, email, password, checkbox...) belirler.
+Örnek:
+<input type="email" name="eposta" placeholder="ornek@mail.com" required>
+
+Soru: HTML'de input etiketi nedir?
+Cevap: <input> etiketi tek satırlık veri giriş alanı oluşturur. type özelliği alan türünü (text, email, password, checkbox...) belirler.
+Örnek:
+<input type="email" name="eposta" placeholder="ornek@mail.com" required>
+
+Soru: input etiketi nasıl kullanılır?
+Cevap: <input> etiketi tek satırlık veri giriş alanı oluşturur. type özelliği alan türünü (text, email, password, checkbox...) belirler.
+Örnek:
+<input type="email" name="eposta" placeholder="ornek@mail.com" required>
+
+Soru: <label> etiketi ne işe yarar?
+Cevap: <label> etiketi bir form alanının etiketidir. for özelliği alanın id değeriyle eşleşir.
+Örnek:
+<label for="ad">Adınız</label>
+<input id="ad" name="ad">
+
+Soru: HTML'de label etiketi nedir?
+Cevap: <label> etiketi bir form alanının etiketidir. for özelliği alanın id değeriyle eşleşir.
+Örnek:
+<label for="ad">Adınız</label>
+<input id="ad" name="ad">
+
+Soru: label etiketi nasıl kullanılır?
+Cevap: <label> etiketi bir form alanının etiketidir. for özelliği alanın id değeriyle eşleşir.
+Örnek:
+<label for="ad">Adınız</label>
+<input id="ad" name="ad">
+
+Soru: <button> etiketi ne işe yarar?
+Cevap: <button> etiketi tıklanabilir bir düğme oluşturur. Formlarda varsayılan türü submit olduğundan, JavaScript butonlarına type="button" yazılmalıdır.
+Örnek:
+<button type="submit">Gönder</button>
+
+Soru: HTML'de button etiketi nedir?
+Cevap: <button> etiketi tıklanabilir bir düğme oluşturur. Formlarda varsayılan türü submit olduğundan, JavaScript butonlarına type="button" yazılmalıdır.
+Örnek:
+<button type="submit">Gönder</button>
+
+Soru: button etiketi nasıl kullanılır?
+Cevap: <button> etiketi tıklanabilir bir düğme oluşturur. Formlarda varsayılan türü submit olduğundan, JavaScript butonlarına type="button" yazılmalıdır.
+Örnek:
+<button type="submit">Gönder</button>
+
+Soru: <textarea> etiketi ne işe yarar?
+Cevap: <textarea> etiketi çok satırlı metin giriş alanı oluşturur.
+Örnek:
+<textarea name="mesaj" rows="5"></textarea>
+
+Soru: HTML'de textarea etiketi nedir?
+Cevap: <textarea> etiketi çok satırlı metin giriş alanı oluşturur.
+Örnek:
+<textarea name="mesaj" rows="5"></textarea>
+
+Soru: textarea etiketi nasıl kullanılır?
+Cevap: <textarea> etiketi çok satırlı metin giriş alanı oluşturur.
+Örnek:
+<textarea name="mesaj" rows="5"></textarea>
+
+Soru: <select> etiketi ne işe yarar?
+Cevap: <select> etiketi açılır seçim listesi oluşturur; seçenekler option ile yazılır.
+Örnek:
+<select name="il">
+  <option value="34">İstanbul</option>
+  <option value="35">İzmir</option>
+</select>
+
+Soru: HTML'de select etiketi nedir?
+Cevap: <select> etiketi açılır seçim listesi oluşturur; seçenekler option ile yazılır.
+Örnek:
+<select name="il">
+  <option value="34">İstanbul</option>
+  <option value="35">İzmir</option>
+</select>
+
+Soru: select etiketi nasıl kullanılır?
+Cevap: <select> etiketi açılır seçim listesi oluşturur; seçenekler option ile yazılır.
+Örnek:
+<select name="il">
+  <option value="34">İstanbul</option>
+  <option value="35">İzmir</option>
+</select>
+
+Soru: <option> etiketi ne işe yarar?
+Cevap: <option> etiketi select veya datalist içindeki bir seçeneği tanımlar. selected ile varsayılan seçilir.
+Örnek:
+<option value="tr" selected>Türkçe</option>
+
+Soru: HTML'de option etiketi nedir?
+Cevap: <option> etiketi select veya datalist içindeki bir seçeneği tanımlar. selected ile varsayılan seçilir.
+Örnek:
+<option value="tr" selected>Türkçe</option>
+
+Soru: option etiketi nasıl kullanılır?
+Cevap: <option> etiketi select veya datalist içindeki bir seçeneği tanımlar. selected ile varsayılan seçilir.
+Örnek:
+<option value="tr" selected>Türkçe</option>
+
+Soru: <fieldset> etiketi ne işe yarar?
+Cevap: <fieldset> etiketi ilgili form alanlarını bir çerçeve içinde gruplar; legend ile grup başlığı verilir.
+Örnek:
+<fieldset>
+  <legend>Teslimat Adresi</legend>
+  ...
+</fieldset>
+
+Soru: HTML'de fieldset etiketi nedir?
+Cevap: <fieldset> etiketi ilgili form alanlarını bir çerçeve içinde gruplar; legend ile grup başlığı verilir.
+Örnek:
+<fieldset>
+  <legend>Teslimat Adresi</legend>
+  ...
+</fieldset>
+
+Soru: fieldset etiketi nasıl kullanılır?
+Cevap: <fieldset> etiketi ilgili form alanlarını bir çerçeve içinde gruplar; legend ile grup başlığı verilir.
+Örnek:
+<fieldset>
+  <legend>Teslimat Adresi</legend>
+  ...
+</fieldset>
+
+Soru: <datalist> etiketi ne işe yarar?
+Cevap: <datalist> etiketi bir input için önerilen seçenekler listesi sunar; kullanıcı yine de serbest yazabilir.
+Örnek:
+<input list="diller" name="dil">
+<datalist id="diller">
+  <option value="HTML">
+  <option value="CSS">
+</datalist>
+
+Soru: HTML'de datalist etiketi nedir?
+Cevap: <datalist> etiketi bir input için önerilen seçenekler listesi sunar; kullanıcı yine de serbest yazabilir.
+Örnek:
+<input list="diller" name="dil">
+<datalist id="diller">
+  <option value="HTML">
+  <option value="CSS">
+</datalist>
+
+Soru: datalist etiketi nasıl kullanılır?
+Cevap: <datalist> etiketi bir input için önerilen seçenekler listesi sunar; kullanıcı yine de serbest yazabilir.
+Örnek:
+<input list="diller" name="dil">
+<datalist id="diller">
+  <option value="HTML">
+  <option value="CSS">
+</datalist>
+
+Soru: <header> etiketi ne işe yarar?
+Cevap: <header> etiketi sayfanın veya bir bölümün üst kısmını belirtir; genellikle logo ve menü içerir.
+Örnek:
+<header class="site-header">
+  <a href="/" class="logo">Logo</a>
+  <nav>...</nav>
+</header>
+
+Soru: HTML'de header etiketi nedir?
+Cevap: <header> etiketi sayfanın veya bir bölümün üst kısmını belirtir; genellikle logo ve menü içerir.
+Örnek:
+<header class="site-header">
+  <a href="/" class="logo">Logo</a>
+  <nav>...</nav>
+</header>
+
+Soru: header etiketi nasıl kullanılır?
+Cevap: <header> etiketi sayfanın veya bir bölümün üst kısmını belirtir; genellikle logo ve menü içerir.
+Örnek:
+<header class="site-header">
+  <a href="/" class="logo">Logo</a>
+  <nav>...</nav>
+</header>
+
+Soru: <nav> etiketi ne işe yarar?
+Cevap: <nav> etiketi sayfanın ana gezinme bağlantılarını gruplar.
+Örnek:
+<nav>
+  <ul>
+    <li><a href="/">Ana Sayfa</a></li>
+    <li><a href="/blog">Blog</a></li>
+  </ul>
+</nav>
+
+Soru: HTML'de nav etiketi nedir?
+Cevap: <nav> etiketi sayfanın ana gezinme bağlantılarını gruplar.
+Örnek:
+<nav>
+  <ul>
+    <li><a href="/">Ana Sayfa</a></li>
+    <li><a href="/blog">Blog</a></li>
+  </ul>
+</nav>
+
+Soru: nav etiketi nasıl kullanılır?
+Cevap: <nav> etiketi sayfanın ana gezinme bağlantılarını gruplar.
+Örnek:
+<nav>
+  <ul>
+    <li><a href="/">Ana Sayfa</a></li>
+    <li><a href="/blog">Blog</a></li>
+  </ul>
+</nav>
+
+Soru: <main> etiketi ne işe yarar?
+Cevap: <main> etiketi sayfanın ana ve benzersiz içeriğini kapsar. Sayfada yalnızca bir tane görünür main olmalıdır.
+Örnek:
+<main>
+  <h1>Başlık</h1>
+  ...
+</main>
+
+Soru: HTML'de main etiketi nedir?
+Cevap: <main> etiketi sayfanın ana ve benzersiz içeriğini kapsar. Sayfada yalnızca bir tane görünür main olmalıdır.
+Örnek:
+<main>
+  <h1>Başlık</h1>
+  ...
+</main>
+
+Soru: main etiketi nasıl kullanılır?
+Cevap: <main> etiketi sayfanın ana ve benzersiz içeriğini kapsar. Sayfada yalnızca bir tane görünür main olmalıdır.
+Örnek:
+<main>
+  <h1>Başlık</h1>
+  ...
+</main>
+
+Soru: <section> etiketi ne işe yarar?
+Cevap: <section> etiketi başlığı olan tematik bir bölüm oluşturur.
+Örnek:
+<section id="hizmetler">
+  <h2>Hizmetlerimiz</h2>
+  ...
+</section>
+
+Soru: HTML'de section etiketi nedir?
+Cevap: <section> etiketi başlığı olan tematik bir bölüm oluşturur.
+Örnek:
+<section id="hizmetler">
+  <h2>Hizmetlerimiz</h2>
+  ...
+</section>
+
+Soru: section etiketi nasıl kullanılır?
+Cevap: <section> etiketi başlığı olan tematik bir bölüm oluşturur.
+Örnek:
+<section id="hizmetler">
+  <h2>Hizmetlerimiz</h2>
+  ...
+</section>
+
+Soru: <article> etiketi ne işe yarar?
+Cevap: <article> etiketi kendi başına anlamlı ve bağımsız içeriği (blog yazısı, haber, ürün kartı, yorum) kapsar.
+Örnek:
+<article class="yazi">
+  <h2>Yazı Başlığı</h2>
+  <p>İçerik...</p>
+</article>
+
+Soru: HTML'de article etiketi nedir?
+Cevap: <article> etiketi kendi başına anlamlı ve bağımsız içeriği (blog yazısı, haber, ürün kartı, yorum) kapsar.
+Örnek:
+<article class="yazi">
+  <h2>Yazı Başlığı</h2>
+  <p>İçerik...</p>
+</article>
+
+Soru: article etiketi nasıl kullanılır?
+Cevap: <article> etiketi kendi başına anlamlı ve bağımsız içeriği (blog yazısı, haber, ürün kartı, yorum) kapsar.
+Örnek:
+<article class="yazi">
+  <h2>Yazı Başlığı</h2>
+  <p>İçerik...</p>
+</article>
+
+Soru: <aside> etiketi ne işe yarar?
+Cevap: <aside> etiketi ana içerikle dolaylı ilgili yan içeriği (kenar çubuğu, ilgili bağlantılar, reklam) belirtir.
+Örnek:
+<aside class="kenar">
+  <h3>Popüler Yazılar</h3>
+</aside>
+
+Soru: HTML'de aside etiketi nedir?
+Cevap: <aside> etiketi ana içerikle dolaylı ilgili yan içeriği (kenar çubuğu, ilgili bağlantılar, reklam) belirtir.
+Örnek:
+<aside class="kenar">
+  <h3>Popüler Yazılar</h3>
+</aside>
+
+Soru: aside etiketi nasıl kullanılır?
+Cevap: <aside> etiketi ana içerikle dolaylı ilgili yan içeriği (kenar çubuğu, ilgili bağlantılar, reklam) belirtir.
+Örnek:
+<aside class="kenar">
+  <h3>Popüler Yazılar</h3>
+</aside>
+
+Soru: <footer> etiketi ne işe yarar?
+Cevap: <footer> etiketi sayfanın veya bölümün alt bilgisini (telif, iletişim, bağlantılar) içerir.
+Örnek:
+<footer>
+  <p>© 2025 Firma Adı</p>
+</footer>
+
+Soru: HTML'de footer etiketi nedir?
+Cevap: <footer> etiketi sayfanın veya bölümün alt bilgisini (telif, iletişim, bağlantılar) içerir.
+Örnek:
+<footer>
+  <p>© 2025 Firma Adı</p>
+</footer>
+
+Soru: footer etiketi nasıl kullanılır?
+Cevap: <footer> etiketi sayfanın veya bölümün alt bilgisini (telif, iletişim, bağlantılar) içerir.
+Örnek:
+<footer>
+  <p>© 2025 Firma Adı</p>
+</footer>
+
+Soru: <figure> etiketi ne işe yarar?
+Cevap: <figure> etiketi görsel, grafik veya kod örneği gibi bağımsız bir içeriği açıklamasıyla birlikte gruplar.
+Örnek:
+<figure>
+  <img src="grafik.png" alt="Satış grafiği">
+  <figcaption>Aylık satışlar</figcaption>
+</figure>
+
+Soru: HTML'de figure etiketi nedir?
+Cevap: <figure> etiketi görsel, grafik veya kod örneği gibi bağımsız bir içeriği açıklamasıyla birlikte gruplar.
+Örnek:
+<figure>
+  <img src="grafik.png" alt="Satış grafiği">
+  <figcaption>Aylık satışlar</figcaption>
+</figure>
+
+Soru: figure etiketi nasıl kullanılır?
+Cevap: <figure> etiketi görsel, grafik veya kod örneği gibi bağımsız bir içeriği açıklamasıyla birlikte gruplar.
+Örnek:
+<figure>
+  <img src="grafik.png" alt="Satış grafiği">
+  <figcaption>Aylık satışlar</figcaption>
+</figure>
+
+Soru: <figcaption> etiketi ne işe yarar?
+Cevap: <figcaption> etiketi figure içindeki içeriğin açıklamasını yazar.
+Örnek:
+<figcaption>Şekil 1: Sistem mimarisi</figcaption>
+
+Soru: HTML'de figcaption etiketi nedir?
+Cevap: <figcaption> etiketi figure içindeki içeriğin açıklamasını yazar.
+Örnek:
+<figcaption>Şekil 1: Sistem mimarisi</figcaption>
+
+Soru: figcaption etiketi nasıl kullanılır?
+Cevap: <figcaption> etiketi figure içindeki içeriğin açıklamasını yazar.
+Örnek:
+<figcaption>Şekil 1: Sistem mimarisi</figcaption>
+
+Soru: <strong> etiketi ne işe yarar?
+Cevap: <strong> etiketi metnin önemli olduğunu belirtir ve kalın gösterir.
+Örnek:
+<p><strong>Uyarı:</strong> İşlem geri alınamaz.</p>
+
+Soru: HTML'de strong etiketi nedir?
+Cevap: <strong> etiketi metnin önemli olduğunu belirtir ve kalın gösterir.
+Örnek:
+<p><strong>Uyarı:</strong> İşlem geri alınamaz.</p>
+
+Soru: strong etiketi nasıl kullanılır?
+Cevap: <strong> etiketi metnin önemli olduğunu belirtir ve kalın gösterir.
+Örnek:
+<p><strong>Uyarı:</strong> İşlem geri alınamaz.</p>
+
+Soru: <em> etiketi ne işe yarar?
+Cevap: <em> etiketi metne vurgu yapar ve eğik gösterir.
+Örnek:
+<p>Bunu <em>mutlaka</em> okuyun.</p>
+
+Soru: HTML'de em etiketi nedir?
+Cevap: <em> etiketi metne vurgu yapar ve eğik gösterir.
+Örnek:
+<p>Bunu <em>mutlaka</em> okuyun.</p>
+
+Soru: em etiketi nasıl kullanılır?
+Cevap: <em> etiketi metne vurgu yapar ve eğik gösterir.
+Örnek:
+<p>Bunu <em>mutlaka</em> okuyun.</p>
+
+Soru: <mark> etiketi ne işe yarar?
+Cevap: <mark> etiketi metnin işaretlenmiş (vurgulanmış) kısmını gösterir; arama sonuçlarında eşleşen kelimeyi vurgulamak için idealdir.
+Örnek:
+<p>Aranan kelime: <mark>flexbox</mark></p>
+
+Soru: HTML'de mark etiketi nedir?
+Cevap: <mark> etiketi metnin işaretlenmiş (vurgulanmış) kısmını gösterir; arama sonuçlarında eşleşen kelimeyi vurgulamak için idealdir.
+Örnek:
+<p>Aranan kelime: <mark>flexbox</mark></p>
+
+Soru: mark etiketi nasıl kullanılır?
+Cevap: <mark> etiketi metnin işaretlenmiş (vurgulanmış) kısmını gösterir; arama sonuçlarında eşleşen kelimeyi vurgulamak için idealdir.
+Örnek:
+<p>Aranan kelime: <mark>flexbox</mark></p>
+
+Soru: <small> etiketi ne işe yarar?
+Cevap: <small> etiketi yan notlar ve küçük yazılar (telif, yasal uyarı) için kullanılır.
+Örnek:
+<small>Fiyatlara KDV dahildir.</small>
+
+Soru: HTML'de small etiketi nedir?
+Cevap: <small> etiketi yan notlar ve küçük yazılar (telif, yasal uyarı) için kullanılır.
+Örnek:
+<small>Fiyatlara KDV dahildir.</small>
+
+Soru: small etiketi nasıl kullanılır?
+Cevap: <small> etiketi yan notlar ve küçük yazılar (telif, yasal uyarı) için kullanılır.
+Örnek:
+<small>Fiyatlara KDV dahildir.</small>
+
+Soru: <code> etiketi ne işe yarar?
+Cevap: <code> etiketi satır içi kod parçasını gösterir.
+Örnek:
+<p><code>display: flex</code> yazın.</p>
+
+Soru: HTML'de code etiketi nedir?
+Cevap: <code> etiketi satır içi kod parçasını gösterir.
+Örnek:
+<p><code>display: flex</code> yazın.</p>
+
+Soru: code etiketi nasıl kullanılır?
+Cevap: <code> etiketi satır içi kod parçasını gösterir.
+Örnek:
+<p><code>display: flex</code> yazın.</p>
+
+Soru: <pre> etiketi ne işe yarar?
+Cevap: <pre> etiketi metni boşlukları ve satır sonlarıyla birlikte olduğu gibi gösterir; kod blokları için code ile birlikte kullanılır.
+Örnek:
+<pre><code>function selam() {
+  return "Merhaba";
+}</code></pre>
+
+Soru: HTML'de pre etiketi nedir?
+Cevap: <pre> etiketi metni boşlukları ve satır sonlarıyla birlikte olduğu gibi gösterir; kod blokları için code ile birlikte kullanılır.
+Örnek:
+<pre><code>function selam() {
+  return "Merhaba";
+}</code></pre>
+
+Soru: pre etiketi nasıl kullanılır?
+Cevap: <pre> etiketi metni boşlukları ve satır sonlarıyla birlikte olduğu gibi gösterir; kod blokları için code ile birlikte kullanılır.
+Örnek:
+<pre><code>function selam() {
+  return "Merhaba";
+}</code></pre>
+
+Soru: <blockquote> etiketi ne işe yarar?
+Cevap: <blockquote> etiketi başka bir kaynaktan alınmış uzun alıntıyı gösterir.
+Örnek:
+<blockquote cite="https://kaynak.com">
+  <p>Alıntı metni.</p>
+</blockquote>
+
+Soru: HTML'de blockquote etiketi nedir?
+Cevap: <blockquote> etiketi başka bir kaynaktan alınmış uzun alıntıyı gösterir.
+Örnek:
+<blockquote cite="https://kaynak.com">
+  <p>Alıntı metni.</p>
+</blockquote>
+
+Soru: blockquote etiketi nasıl kullanılır?
+Cevap: <blockquote> etiketi başka bir kaynaktan alınmış uzun alıntıyı gösterir.
+Örnek:
+<blockquote cite="https://kaynak.com">
+  <p>Alıntı metni.</p>
+</blockquote>
+
+Soru: <abbr> etiketi ne işe yarar?
+Cevap: <abbr> etiketi kısaltmayı belirtir; title özelliğinde açılımı yazılır.
+Örnek:
+<abbr title="Cascading Style Sheets">CSS</abbr>
+
+Soru: HTML'de abbr etiketi nedir?
+Cevap: <abbr> etiketi kısaltmayı belirtir; title özelliğinde açılımı yazılır.
+Örnek:
+<abbr title="Cascading Style Sheets">CSS</abbr>
+
+Soru: abbr etiketi nasıl kullanılır?
+Cevap: <abbr> etiketi kısaltmayı belirtir; title özelliğinde açılımı yazılır.
+Örnek:
+<abbr title="Cascading Style Sheets">CSS</abbr>
+
+Soru: <time> etiketi ne işe yarar?
+Cevap: <time> etiketi tarih veya saati makinenin okuyabileceği biçimde belirtir.
+Örnek:
+<time datetime="2025-12-17">17 Aralık 2025</time>
+
+Soru: HTML'de time etiketi nedir?
+Cevap: <time> etiketi tarih veya saati makinenin okuyabileceği biçimde belirtir.
+Örnek:
+<time datetime="2025-12-17">17 Aralık 2025</time>
+
+Soru: time etiketi nasıl kullanılır?
+Cevap: <time> etiketi tarih veya saati makinenin okuyabileceği biçimde belirtir.
+Örnek:
+<time datetime="2025-12-17">17 Aralık 2025</time>
+
+Soru: <address> etiketi ne işe yarar?
+Cevap: <address> etiketi iletişim bilgilerini belirtir.
+Örnek:
+<address>
+  <a href="mailto:info@firma.com">info@firma.com</a>
+</address>
+
+Soru: HTML'de address etiketi nedir?
+Cevap: <address> etiketi iletişim bilgilerini belirtir.
+Örnek:
+<address>
+  <a href="mailto:info@firma.com">info@firma.com</a>
+</address>
+
+Soru: address etiketi nasıl kullanılır?
+Cevap: <address> etiketi iletişim bilgilerini belirtir.
+Örnek:
+<address>
+  <a href="mailto:info@firma.com">info@firma.com</a>
+</address>
+
+Soru: <iframe> etiketi ne işe yarar?
+Cevap: <iframe> etiketi başka bir sayfayı mevcut sayfanın içinde gösterir; harita ve video yerleştirmede kullanılır.
+Örnek:
+<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Tanıtım videosu" allowfullscreen></iframe>
+
+Soru: HTML'de iframe etiketi nedir?
+Cevap: <iframe> etiketi başka bir sayfayı mevcut sayfanın içinde gösterir; harita ve video yerleştirmede kullanılır.
+Örnek:
+<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Tanıtım videosu" allowfullscreen></iframe>
+
+Soru: iframe etiketi nasıl kullanılır?
+Cevap: <iframe> etiketi başka bir sayfayı mevcut sayfanın içinde gösterir; harita ve video yerleştirmede kullanılır.
+Örnek:
+<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Tanıtım videosu" allowfullscreen></iframe>
+
+Soru: <video> etiketi ne işe yarar?
+Cevap: <video> etiketi video oynatıcı ekler. controls oynatma düğmelerini gösterir.
+Örnek:
+<video src="tanitim.mp4" controls poster="kapak.jpg"></video>
+
+Soru: HTML'de video etiketi nedir?
+Cevap: <video> etiketi video oynatıcı ekler. controls oynatma düğmelerini gösterir.
+Örnek:
+<video src="tanitim.mp4" controls poster="kapak.jpg"></video>
+
+Soru: video etiketi nasıl kullanılır?
+Cevap: <video> etiketi video oynatıcı ekler. controls oynatma düğmelerini gösterir.
+Örnek:
+<video src="tanitim.mp4" controls poster="kapak.jpg"></video>
+
+Soru: <audio> etiketi ne işe yarar?
+Cevap: <audio> etiketi ses oynatıcı ekler.
+Örnek:
+<audio src="podcast.mp3" controls></audio>
+
+Soru: HTML'de audio etiketi nedir?
+Cevap: <audio> etiketi ses oynatıcı ekler.
+Örnek:
+<audio src="podcast.mp3" controls></audio>
+
+Soru: audio etiketi nasıl kullanılır?
+Cevap: <audio> etiketi ses oynatıcı ekler.
+Örnek:
+<audio src="podcast.mp3" controls></audio>
+
+Soru: <source> etiketi ne işe yarar?
+Cevap: <source> etiketi video, audio veya picture için alternatif kaynak dosyaları belirtir; tarayıcı desteklediği ilk kaynağı kullanır.
+Örnek:
+<video controls>
+  <source src="video.webm" type="video/webm">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+Soru: HTML'de source etiketi nedir?
+Cevap: <source> etiketi video, audio veya picture için alternatif kaynak dosyaları belirtir; tarayıcı desteklediği ilk kaynağı kullanır.
+Örnek:
+<video controls>
+  <source src="video.webm" type="video/webm">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+Soru: source etiketi nasıl kullanılır?
+Cevap: <source> etiketi video, audio veya picture için alternatif kaynak dosyaları belirtir; tarayıcı desteklediği ilk kaynağı kullanır.
+Örnek:
+<video controls>
+  <source src="video.webm" type="video/webm">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+Soru: <picture> etiketi ne işe yarar?
+Cevap: <picture> etiketi ekran boyutuna veya biçim desteğine göre farklı resimler sunmayı sağlar.
+Örnek:
+<picture>
+  <source srcset="foto.webp" type="image/webp">
+  <img src="foto.jpg" alt="Fotoğraf">
+</picture>
+
+Soru: HTML'de picture etiketi nedir?
+Cevap: <picture> etiketi ekran boyutuna veya biçim desteğine göre farklı resimler sunmayı sağlar.
+Örnek:
+<picture>
+  <source srcset="foto.webp" type="image/webp">
+  <img src="foto.jpg" alt="Fotoğraf">
+</picture>
+
+Soru: picture etiketi nasıl kullanılır?
+Cevap: <picture> etiketi ekran boyutuna veya biçim desteğine göre farklı resimler sunmayı sağlar.
+Örnek:
+<picture>
+  <source srcset="foto.webp" type="image/webp">
+  <img src="foto.jpg" alt="Fotoğraf">
+</picture>
+
+Soru: <canvas> etiketi ne işe yarar?
+Cevap: <canvas> etiketi JavaScript ile çizim yapılabilen bir alan oluşturur; grafik ve oyunlar için kullanılır.
+Örnek:
+<canvas id="tuval" width="400" height="200"></canvas>
+
+Soru: HTML'de canvas etiketi nedir?
+Cevap: <canvas> etiketi JavaScript ile çizim yapılabilen bir alan oluşturur; grafik ve oyunlar için kullanılır.
+Örnek:
+<canvas id="tuval" width="400" height="200"></canvas>
+
+Soru: canvas etiketi nasıl kullanılır?
+Cevap: <canvas> etiketi JavaScript ile çizim yapılabilen bir alan oluşturur; grafik ve oyunlar için kullanılır.
+Örnek:
+<canvas id="tuval" width="400" height="200"></canvas>
+
+Soru: <svg> etiketi ne işe yarar?
+Cevap: <svg> etiketi vektörel grafik çizer; ikon ve logolar için idealdir ve büyütülünce bozulmaz.
+Örnek:
+<svg width="24" height="24" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" fill="currentColor"/>
+</svg>
+
+Soru: HTML'de svg etiketi nedir?
+Cevap: <svg> etiketi vektörel grafik çizer; ikon ve logolar için idealdir ve büyütülünce bozulmaz.
+Örnek:
+<svg width="24" height="24" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" fill="currentColor"/>
+</svg>
+
+Soru: svg etiketi nasıl kullanılır?
+Cevap: <svg> etiketi vektörel grafik çizer; ikon ve logolar için idealdir ve büyütülünce bozulmaz.
+Örnek:
+<svg width="24" height="24" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" fill="currentColor"/>
+</svg>
+
+Soru: <details> etiketi ne işe yarar?
+Cevap: <details> etiketi açılıp kapanabilen bir içerik bölümü oluşturur; başlığı summary ile verilir.
+Örnek:
+<details>
+  <summary>Kargo süresi nedir?</summary>
+  <p>2-3 iş günü.</p>
+</details>
+
+Soru: HTML'de details etiketi nedir?
+Cevap: <details> etiketi açılıp kapanabilen bir içerik bölümü oluşturur; başlığı summary ile verilir.
+Örnek:
+<details>
+  <summary>Kargo süresi nedir?</summary>
+  <p>2-3 iş günü.</p>
+</details>
+
+Soru: details etiketi nasıl kullanılır?
+Cevap: <details> etiketi açılıp kapanabilen bir içerik bölümü oluşturur; başlığı summary ile verilir.
+Örnek:
+<details>
+  <summary>Kargo süresi nedir?</summary>
+  <p>2-3 iş günü.</p>
+</details>
+
+Soru: <summary> etiketi ne işe yarar?
+Cevap: <summary> etiketi details elemanının her zaman görünen, tıklanabilir başlığıdır.
+Örnek:
+<summary>Daha fazla bilgi</summary>
+
+Soru: HTML'de summary etiketi nedir?
+Cevap: <summary> etiketi details elemanının her zaman görünen, tıklanabilir başlığıdır.
+Örnek:
+<summary>Daha fazla bilgi</summary>
+
+Soru: summary etiketi nasıl kullanılır?
+Cevap: <summary> etiketi details elemanının her zaman görünen, tıklanabilir başlığıdır.
+Örnek:
+<summary>Daha fazla bilgi</summary>
+
+Soru: <dialog> etiketi ne işe yarar?
+Cevap: <dialog> etiketi açılır pencere (modal) oluşturur; JavaScript ile showModal() ve close() kullanılır.
+Örnek:
+<dialog id="modal">
+  <p>Emin misiniz?</p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
+
+Soru: HTML'de dialog etiketi nedir?
+Cevap: <dialog> etiketi açılır pencere (modal) oluşturur; JavaScript ile showModal() ve close() kullanılır.
+Örnek:
+<dialog id="modal">
+  <p>Emin misiniz?</p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
+
+Soru: dialog etiketi nasıl kullanılır?
+Cevap: <dialog> etiketi açılır pencere (modal) oluşturur; JavaScript ile showModal() ve close() kullanılır.
+Örnek:
+<dialog id="modal">
+  <p>Emin misiniz?</p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
+
+Soru: <template> etiketi ne işe yarar?
+Cevap: <template> etiketi sayfada görünmeyen, JavaScript ile kopyalanıp kullanılacak bir HTML şablonu tutar.
+Örnek:
+<template id="kart-sablon">
+  <div class="kart"><h3></h3></div>
+</template>
+
+Soru: HTML'de template etiketi nedir?
+Cevap: <template> etiketi sayfada görünmeyen, JavaScript ile kopyalanıp kullanılacak bir HTML şablonu tutar.
+Örnek:
+<template id="kart-sablon">
+  <div class="kart"><h3></h3></div>
+</template>
+
+Soru: template etiketi nasıl kullanılır?
+Cevap: <template> etiketi sayfada görünmeyen, JavaScript ile kopyalanıp kullanılacak bir HTML şablonu tutar.
+Örnek:
+<template id="kart-sablon">
+  <div class="kart"><h3></h3></div>
+</template>
+
+Soru: <noscript> etiketi ne işe yarar?
+Cevap: <noscript> etiketi JavaScript kapalıysa gösterilecek içeriği belirtir.
+Örnek:
+<noscript>Bu site JavaScript gerektirir.</noscript>
+
+Soru: HTML'de noscript etiketi nedir?
+Cevap: <noscript> etiketi JavaScript kapalıysa gösterilecek içeriği belirtir.
+Örnek:
+<noscript>Bu site JavaScript gerektirir.</noscript>
+
+Soru: noscript etiketi nasıl kullanılır?
+Cevap: <noscript> etiketi JavaScript kapalıysa gösterilecek içeriği belirtir.
+Örnek:
+<noscript>Bu site JavaScript gerektirir.</noscript>
+
+Soru: <progress> etiketi ne işe yarar?
+Cevap: <progress> etiketi bir işlemin ilerleme durumunu gösteren çubuk oluşturur.
+Örnek:
+<progress value="70" max="100">%70</progress>
+
+Soru: HTML'de progress etiketi nedir?
+Cevap: <progress> etiketi bir işlemin ilerleme durumunu gösteren çubuk oluşturur.
+Örnek:
+<progress value="70" max="100">%70</progress>
+
+Soru: progress etiketi nasıl kullanılır?
+Cevap: <progress> etiketi bir işlemin ilerleme durumunu gösteren çubuk oluşturur.
+Örnek:
+<progress value="70" max="100">%70</progress>
+
+Soru: <meter> etiketi ne işe yarar?
+Cevap: <meter> etiketi bilinen bir aralıktaki ölçümü (disk doluluğu, puan) gösterir.
+Örnek:
+<meter value="0.6" min="0" max="1">%60</meter>
+
+Soru: HTML'de meter etiketi nedir?
+Cevap: <meter> etiketi bilinen bir aralıktaki ölçümü (disk doluluğu, puan) gösterir.
+Örnek:
+<meter value="0.6" min="0" max="1">%60</meter>
+
+Soru: meter etiketi nasıl kullanılır?
+Cevap: <meter> etiketi bilinen bir aralıktaki ölçümü (disk doluluğu, puan) gösterir.
+Örnek:
+<meter value="0.6" min="0" max="1">%60</meter>
+
+Soru: <sup> etiketi ne işe yarar?
+Cevap: <sup> etiketi üst simge yazar (üs, dipnot numarası).
+Örnek:
+<p>x<sup>2</sup> + y<sup>2</sup></p>
+
+Soru: HTML'de sup etiketi nedir?
+Cevap: <sup> etiketi üst simge yazar (üs, dipnot numarası).
+Örnek:
+<p>x<sup>2</sup> + y<sup>2</sup></p>
+
+Soru: sup etiketi nasıl kullanılır?
+Cevap: <sup> etiketi üst simge yazar (üs, dipnot numarası).
+Örnek:
+<p>x<sup>2</sup> + y<sup>2</sup></p>
+
+Soru: <sub> etiketi ne işe yarar?
+Cevap: <sub> etiketi alt simge yazar (kimyasal formüller).
+Örnek:
+<p>H<sub>2</sub>O</p>
+
+Soru: HTML'de sub etiketi nedir?
+Cevap: <sub> etiketi alt simge yazar (kimyasal formüller).
+Örnek:
+<p>H<sub>2</sub>O</p>
+
+Soru: sub etiketi nasıl kullanılır?
+Cevap: <sub> etiketi alt simge yazar (kimyasal formüller).
+Örnek:
+<p>H<sub>2</sub>O</p>
+
+Soru: <del> etiketi ne işe yarar?
+Cevap: <del> etiketi silinmiş metni üstü çizili gösterir; indirimli fiyatlarda eski fiyat için kullanılır.
+Örnek:
+<p><del>200 TL</del> <ins>150 TL</ins></p>
+
+Soru: HTML'de del etiketi nedir?
+Cevap: <del> etiketi silinmiş metni üstü çizili gösterir; indirimli fiyatlarda eski fiyat için kullanılır.
+Örnek:
+<p><del>200 TL</del> <ins>150 TL</ins></p>
+
+Soru: del etiketi nasıl kullanılır?
+Cevap: <del> etiketi silinmiş metni üstü çizili gösterir; indirimli fiyatlarda eski fiyat için kullanılır.
+Örnek:
+<p><del>200 TL</del> <ins>150 TL</ins></p>
+
+Soru: <kbd> etiketi ne işe yarar?
+Cevap: <kbd> etiketi klavye girişini gösterir.
+Örnek:
+<p>Kaydetmek için <kbd>Ctrl</kbd> + <kbd>S</kbd> tuşlarına basın.</p>
+
+Soru: HTML'de kbd etiketi nedir?
+Cevap: <kbd> etiketi klavye girişini gösterir.
+Örnek:
+<p>Kaydetmek için <kbd>Ctrl</kbd> + <kbd>S</kbd> tuşlarına basın.</p>
+
+Soru: kbd etiketi nasıl kullanılır?
+Cevap: <kbd> etiketi klavye girişini gösterir.
+Örnek:
+<p>Kaydetmek için <kbd>Ctrl</kbd> + <kbd>S</kbd> tuşlarına basın.</p>
+
+Soru: <q> etiketi ne işe yarar?
+Cevap: <q> etiketi kısa, satır içi alıntı yapar ve otomatik tırnak işareti ekler.
+Örnek:
+<p>Atasözü der ki: <q>Damlaya damlaya göl olur.</q></p>
+
+Soru: HTML'de q etiketi nedir?
+Cevap: <q> etiketi kısa, satır içi alıntı yapar ve otomatik tırnak işareti ekler.
+Örnek:
+<p>Atasözü der ki: <q>Damlaya damlaya göl olur.</q></p>
+
+Soru: q etiketi nasıl kullanılır?
+Cevap: <q> etiketi kısa, satır içi alıntı yapar ve otomatik tırnak işareti ekler.
+Örnek:
+<p>Atasözü der ki: <q>Damlaya damlaya göl olur.</q></p>
+
+Soru: <base> etiketi ne işe yarar?
+Cevap: <base> etiketi sayfadaki tüm göreli adresler için temel adresi belirler; head içinde bir kez kullanılır.
+Örnek:
+<base href="https://site.com/">
+
+Soru: HTML'de base etiketi nedir?
+Cevap: <base> etiketi sayfadaki tüm göreli adresler için temel adresi belirler; head içinde bir kez kullanılır.
+Örnek:
+<base href="https://site.com/">
+
+Soru: base etiketi nasıl kullanılır?
+Cevap: <base> etiketi sayfadaki tüm göreli adresler için temel adresi belirler; head içinde bir kez kullanılır.
+Örnek:
+<base href="https://site.com/">
+
+Soru: <object> etiketi ne işe yarar?
+Cevap: <object> etiketi PDF gibi harici bir kaynağı sayfaya gömer.
+Örnek:
+<object data="katalog.pdf" type="application/pdf" width="100%" height="600"></object>
+
+Soru: HTML'de object etiketi nedir?
+Cevap: <object> etiketi PDF gibi harici bir kaynağı sayfaya gömer.
+Örnek:
+<object data="katalog.pdf" type="application/pdf" width="100%" height="600"></object>
+
+Soru: object etiketi nasıl kullanılır?
+Cevap: <object> etiketi PDF gibi harici bir kaynağı sayfaya gömer.
+Örnek:
+<object data="katalog.pdf" type="application/pdf" width="100%" height="600"></object>

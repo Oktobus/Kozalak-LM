@@ -1,0 +1,809 @@
+Soru: PHP'de echo ne işe yarar?
+Cevap: echo ekrana çıktı verir.
+Örnek:
+echo "Merhaba Dünya";
+
+Soru: echo fonksiyonu nasıl kullanılır?
+Cevap: echo ekrana çıktı verir.
+Örnek:
+echo "Merhaba Dünya";
+
+Soru: PHP echo örneği verir misin?
+Cevap: echo ekrana çıktı verir.
+Örnek:
+echo "Merhaba Dünya";
+
+Soru: PHP'de var_dump ne işe yarar?
+Cevap: var_dump() değişkenin türünü ve değerini ayrıntılı gösterir; hata ayıklamada kullanılır.
+Örnek:
+var_dump($_POST);
+
+Soru: var_dump fonksiyonu nasıl kullanılır?
+Cevap: var_dump() değişkenin türünü ve değerini ayrıntılı gösterir; hata ayıklamada kullanılır.
+Örnek:
+var_dump($_POST);
+
+Soru: PHP var_dump örneği verir misin?
+Cevap: var_dump() değişkenin türünü ve değerini ayrıntılı gösterir; hata ayıklamada kullanılır.
+Örnek:
+var_dump($_POST);
+
+Soru: PHP'de print_r ne işe yarar?
+Cevap: print_r() dizi ve nesneleri okunabilir biçimde yazdırır.
+Örnek:
+echo "<pre>"; print_r($dizi); echo "</pre>";
+
+Soru: print_r fonksiyonu nasıl kullanılır?
+Cevap: print_r() dizi ve nesneleri okunabilir biçimde yazdırır.
+Örnek:
+echo "<pre>"; print_r($dizi); echo "</pre>";
+
+Soru: PHP print_r örneği verir misin?
+Cevap: print_r() dizi ve nesneleri okunabilir biçimde yazdırır.
+Örnek:
+echo "<pre>"; print_r($dizi); echo "</pre>";
+
+Soru: PHP'de isset ne işe yarar?
+Cevap: isset() değişkenin tanımlı ve null olmadığını kontrol eder.
+Örnek:
+if (isset($_GET["id"])) { $id = (int)$_GET["id"]; }
+
+Soru: isset fonksiyonu nasıl kullanılır?
+Cevap: isset() değişkenin tanımlı ve null olmadığını kontrol eder.
+Örnek:
+if (isset($_GET["id"])) { $id = (int)$_GET["id"]; }
+
+Soru: PHP isset örneği verir misin?
+Cevap: isset() değişkenin tanımlı ve null olmadığını kontrol eder.
+Örnek:
+if (isset($_GET["id"])) { $id = (int)$_GET["id"]; }
+
+Soru: PHP'de empty ne işe yarar?
+Cevap: empty() değişkenin boş olup olmadığını kontrol eder; "", 0, "0", null, false ve boş dizi boş sayılır.
+Örnek:
+if (empty($_POST["ad"])) { $hata = "Ad zorunlu"; }
+
+Soru: empty fonksiyonu nasıl kullanılır?
+Cevap: empty() değişkenin boş olup olmadığını kontrol eder; "", 0, "0", null, false ve boş dizi boş sayılır.
+Örnek:
+if (empty($_POST["ad"])) { $hata = "Ad zorunlu"; }
+
+Soru: PHP empty örneği verir misin?
+Cevap: empty() değişkenin boş olup olmadığını kontrol eder; "", 0, "0", null, false ve boş dizi boş sayılır.
+Örnek:
+if (empty($_POST["ad"])) { $hata = "Ad zorunlu"; }
+
+Soru: PHP'de unset ne işe yarar?
+Cevap: unset() değişkeni veya dizi elemanını siler.
+Örnek:
+unset($_SESSION["sepet"]);
+
+Soru: unset fonksiyonu nasıl kullanılır?
+Cevap: unset() değişkeni veya dizi elemanını siler.
+Örnek:
+unset($_SESSION["sepet"]);
+
+Soru: PHP unset örneği verir misin?
+Cevap: unset() değişkeni veya dizi elemanını siler.
+Örnek:
+unset($_SESSION["sepet"]);
+
+Soru: PHP'de count ne işe yarar?
+Cevap: count() dizinin eleman sayısını döndürür.
+Örnek:
+echo count($urunler) . " ürün bulundu";
+
+Soru: count fonksiyonu nasıl kullanılır?
+Cevap: count() dizinin eleman sayısını döndürür.
+Örnek:
+echo count($urunler) . " ürün bulundu";
+
+Soru: PHP count örneği verir misin?
+Cevap: count() dizinin eleman sayısını döndürür.
+Örnek:
+echo count($urunler) . " ürün bulundu";
+
+Soru: PHP'de strlen ne işe yarar?
+Cevap: strlen() metnin bayt cinsinden uzunluğunu döndürür; Türkçe karakterler için mb_strlen kullanılmalıdır.
+Örnek:
+mb_strlen("Işık");  // 4
+
+Soru: strlen fonksiyonu nasıl kullanılır?
+Cevap: strlen() metnin bayt cinsinden uzunluğunu döndürür; Türkçe karakterler için mb_strlen kullanılmalıdır.
+Örnek:
+mb_strlen("Işık");  // 4
+
+Soru: PHP strlen örneği verir misin?
+Cevap: strlen() metnin bayt cinsinden uzunluğunu döndürür; Türkçe karakterler için mb_strlen kullanılmalıdır.
+Örnek:
+mb_strlen("Işık");  // 4
+
+Soru: PHP'de mb_strtolower ne işe yarar?
+Cevap: mb_strtolower() metni çok baytlı karakterleri doğru işleyerek küçük harfe çevirir.
+Örnek:
+mb_strtolower("İSTANBUL", "UTF-8");
+
+Soru: mb_strtolower fonksiyonu nasıl kullanılır?
+Cevap: mb_strtolower() metni çok baytlı karakterleri doğru işleyerek küçük harfe çevirir.
+Örnek:
+mb_strtolower("İSTANBUL", "UTF-8");
+
+Soru: PHP mb_strtolower örneği verir misin?
+Cevap: mb_strtolower() metni çok baytlı karakterleri doğru işleyerek küçük harfe çevirir.
+Örnek:
+mb_strtolower("İSTANBUL", "UTF-8");
+
+Soru: PHP'de trim ne işe yarar?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+$ad = trim($_POST["ad"] ?? "");
+
+Soru: trim fonksiyonu nasıl kullanılır?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+$ad = trim($_POST["ad"] ?? "");
+
+Soru: PHP trim örneği verir misin?
+Cevap: trim() metnin başındaki ve sonundaki boşlukları siler.
+Örnek:
+$ad = trim($_POST["ad"] ?? "");
+
+Soru: PHP'de str_replace ne işe yarar?
+Cevap: str_replace() metindeki bir parçayı başka bir parçayla değiştirir.
+Örnek:
+str_replace(" ", "-", "merhaba dünya");  // "merhaba-dünya"
+
+Soru: str_replace fonksiyonu nasıl kullanılır?
+Cevap: str_replace() metindeki bir parçayı başka bir parçayla değiştirir.
+Örnek:
+str_replace(" ", "-", "merhaba dünya");  // "merhaba-dünya"
+
+Soru: PHP str_replace örneği verir misin?
+Cevap: str_replace() metindeki bir parçayı başka bir parçayla değiştirir.
+Örnek:
+str_replace(" ", "-", "merhaba dünya");  // "merhaba-dünya"
+
+Soru: PHP'de str_contains ne işe yarar?
+Cevap: str_contains() metnin belirli bir parçayı içerip içermediğini kontrol eder (PHP 8).
+Örnek:
+if (str_contains($eposta, "@")) { ... }
+
+Soru: str_contains fonksiyonu nasıl kullanılır?
+Cevap: str_contains() metnin belirli bir parçayı içerip içermediğini kontrol eder (PHP 8).
+Örnek:
+if (str_contains($eposta, "@")) { ... }
+
+Soru: PHP str_contains örneği verir misin?
+Cevap: str_contains() metnin belirli bir parçayı içerip içermediğini kontrol eder (PHP 8).
+Örnek:
+if (str_contains($eposta, "@")) { ... }
+
+Soru: PHP'de explode ne işe yarar?
+Cevap: explode() metni ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+$etiketler = explode(",", "html,css,php");
+
+Soru: explode fonksiyonu nasıl kullanılır?
+Cevap: explode() metni ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+$etiketler = explode(",", "html,css,php");
+
+Soru: PHP explode örneği verir misin?
+Cevap: explode() metni ayırıcıya göre bölüp dizi döndürür.
+Örnek:
+$etiketler = explode(",", "html,css,php");
+
+Soru: PHP'de implode ne işe yarar?
+Cevap: implode() dizi elemanlarını ayırıcıyla birleştirip metin döndürür.
+Örnek:
+echo implode(", ", $etiketler);
+
+Soru: implode fonksiyonu nasıl kullanılır?
+Cevap: implode() dizi elemanlarını ayırıcıyla birleştirip metin döndürür.
+Örnek:
+echo implode(", ", $etiketler);
+
+Soru: PHP implode örneği verir misin?
+Cevap: implode() dizi elemanlarını ayırıcıyla birleştirip metin döndürür.
+Örnek:
+echo implode(", ", $etiketler);
+
+Soru: PHP'de substr ne işe yarar?
+Cevap: substr() metnin bir parçasını döndürür; Türkçe için mb_substr kullanılmalıdır.
+Örnek:
+echo mb_substr($yazi, 0, 150) . "...";
+
+Soru: substr fonksiyonu nasıl kullanılır?
+Cevap: substr() metnin bir parçasını döndürür; Türkçe için mb_substr kullanılmalıdır.
+Örnek:
+echo mb_substr($yazi, 0, 150) . "...";
+
+Soru: PHP substr örneği verir misin?
+Cevap: substr() metnin bir parçasını döndürür; Türkçe için mb_substr kullanılmalıdır.
+Örnek:
+echo mb_substr($yazi, 0, 150) . "...";
+
+Soru: PHP'de ucfirst ne işe yarar?
+Cevap: ucfirst() metnin ilk harfini büyütür.
+Örnek:
+echo ucfirst("merhaba");  // Merhaba
+
+Soru: ucfirst fonksiyonu nasıl kullanılır?
+Cevap: ucfirst() metnin ilk harfini büyütür.
+Örnek:
+echo ucfirst("merhaba");  // Merhaba
+
+Soru: PHP ucfirst örneği verir misin?
+Cevap: ucfirst() metnin ilk harfini büyütür.
+Örnek:
+echo ucfirst("merhaba");  // Merhaba
+
+Soru: PHP'de sprintf ne işe yarar?
+Cevap: sprintf() biçimlendirilmiş metin üretir.
+Örnek:
+echo sprintf("%s adlı ürün %.2f TL", $ad, $fiyat);
+
+Soru: sprintf fonksiyonu nasıl kullanılır?
+Cevap: sprintf() biçimlendirilmiş metin üretir.
+Örnek:
+echo sprintf("%s adlı ürün %.2f TL", $ad, $fiyat);
+
+Soru: PHP sprintf örneği verir misin?
+Cevap: sprintf() biçimlendirilmiş metin üretir.
+Örnek:
+echo sprintf("%s adlı ürün %.2f TL", $ad, $fiyat);
+
+Soru: PHP'de number_format ne işe yarar?
+Cevap: number_format() sayıyı binlik ve ondalık ayırıcılarla biçimlendirir.
+Örnek:
+echo number_format(1234.5, 2, ",", ".");  // 1.234,50
+
+Soru: number_format fonksiyonu nasıl kullanılır?
+Cevap: number_format() sayıyı binlik ve ondalık ayırıcılarla biçimlendirir.
+Örnek:
+echo number_format(1234.5, 2, ",", ".");  // 1.234,50
+
+Soru: PHP number_format örneği verir misin?
+Cevap: number_format() sayıyı binlik ve ondalık ayırıcılarla biçimlendirir.
+Örnek:
+echo number_format(1234.5, 2, ",", ".");  // 1.234,50
+
+Soru: PHP'de htmlspecialchars ne işe yarar?
+Cevap: htmlspecialchars() özel HTML karakterlerini entity'lere çevirerek XSS saldırılarını önler.
+Örnek:
+echo htmlspecialchars($yorum, ENT_QUOTES, "UTF-8");
+
+Soru: htmlspecialchars fonksiyonu nasıl kullanılır?
+Cevap: htmlspecialchars() özel HTML karakterlerini entity'lere çevirerek XSS saldırılarını önler.
+Örnek:
+echo htmlspecialchars($yorum, ENT_QUOTES, "UTF-8");
+
+Soru: PHP htmlspecialchars örneği verir misin?
+Cevap: htmlspecialchars() özel HTML karakterlerini entity'lere çevirerek XSS saldırılarını önler.
+Örnek:
+echo htmlspecialchars($yorum, ENT_QUOTES, "UTF-8");
+
+Soru: PHP'de strip_tags ne işe yarar?
+Cevap: strip_tags() metindeki HTML etiketlerini temizler. Güvenlik için tek başına yeterli değildir; çıktıda htmlspecialchars kullanılmalıdır.
+Örnek:
+$duz = strip_tags($html);
+
+Soru: strip_tags fonksiyonu nasıl kullanılır?
+Cevap: strip_tags() metindeki HTML etiketlerini temizler. Güvenlik için tek başına yeterli değildir; çıktıda htmlspecialchars kullanılmalıdır.
+Örnek:
+$duz = strip_tags($html);
+
+Soru: PHP strip_tags örneği verir misin?
+Cevap: strip_tags() metindeki HTML etiketlerini temizler. Güvenlik için tek başına yeterli değildir; çıktıda htmlspecialchars kullanılmalıdır.
+Örnek:
+$duz = strip_tags($html);
+
+Soru: PHP'de filter_var ne işe yarar?
+Cevap: filter_var() veriyi doğrular veya temizler; e-posta, URL ve sayı kontrolünde kullanılır.
+Örnek:
+if (!filter_var($eposta, FILTER_VALIDATE_EMAIL)) { $hata = "Geçersiz e-posta"; }
+
+Soru: filter_var fonksiyonu nasıl kullanılır?
+Cevap: filter_var() veriyi doğrular veya temizler; e-posta, URL ve sayı kontrolünde kullanılır.
+Örnek:
+if (!filter_var($eposta, FILTER_VALIDATE_EMAIL)) { $hata = "Geçersiz e-posta"; }
+
+Soru: PHP filter_var örneği verir misin?
+Cevap: filter_var() veriyi doğrular veya temizler; e-posta, URL ve sayı kontrolünde kullanılır.
+Örnek:
+if (!filter_var($eposta, FILTER_VALIDATE_EMAIL)) { $hata = "Geçersiz e-posta"; }
+
+Soru: PHP'de in_array ne işe yarar?
+Cevap: in_array() bir değerin dizide olup olmadığını kontrol eder; katı karşılaştırma için üçüncü parametre true verilir.
+Örnek:
+if (in_array($rol, ["admin", "editor"], true)) { ... }
+
+Soru: in_array fonksiyonu nasıl kullanılır?
+Cevap: in_array() bir değerin dizide olup olmadığını kontrol eder; katı karşılaştırma için üçüncü parametre true verilir.
+Örnek:
+if (in_array($rol, ["admin", "editor"], true)) { ... }
+
+Soru: PHP in_array örneği verir misin?
+Cevap: in_array() bir değerin dizide olup olmadığını kontrol eder; katı karşılaştırma için üçüncü parametre true verilir.
+Örnek:
+if (in_array($rol, ["admin", "editor"], true)) { ... }
+
+Soru: PHP'de array_key_exists ne işe yarar?
+Cevap: array_key_exists() dizide bir anahtarın olup olmadığını kontrol eder.
+Örnek:
+array_key_exists("fiyat", $urun);
+
+Soru: array_key_exists fonksiyonu nasıl kullanılır?
+Cevap: array_key_exists() dizide bir anahtarın olup olmadığını kontrol eder.
+Örnek:
+array_key_exists("fiyat", $urun);
+
+Soru: PHP array_key_exists örneği verir misin?
+Cevap: array_key_exists() dizide bir anahtarın olup olmadığını kontrol eder.
+Örnek:
+array_key_exists("fiyat", $urun);
+
+Soru: PHP'de array_push ne işe yarar?
+Cevap: array_push() dizinin sonuna eleman ekler; tek eleman için $dizi[] = $deger daha yaygındır.
+Örnek:
+array_push($sepet, $urun);
+
+Soru: array_push fonksiyonu nasıl kullanılır?
+Cevap: array_push() dizinin sonuna eleman ekler; tek eleman için $dizi[] = $deger daha yaygındır.
+Örnek:
+array_push($sepet, $urun);
+
+Soru: PHP array_push örneği verir misin?
+Cevap: array_push() dizinin sonuna eleman ekler; tek eleman için $dizi[] = $deger daha yaygındır.
+Örnek:
+array_push($sepet, $urun);
+
+Soru: PHP'de array_merge ne işe yarar?
+Cevap: array_merge() dizileri birleştirir.
+Örnek:
+$hepsi = array_merge($a, $b);
+
+Soru: array_merge fonksiyonu nasıl kullanılır?
+Cevap: array_merge() dizileri birleştirir.
+Örnek:
+$hepsi = array_merge($a, $b);
+
+Soru: PHP array_merge örneği verir misin?
+Cevap: array_merge() dizileri birleştirir.
+Örnek:
+$hepsi = array_merge($a, $b);
+
+Soru: PHP'de array_map ne işe yarar?
+Cevap: array_map() dizinin her elemanına bir fonksiyon uygular ve yeni dizi döndürür.
+Örnek:
+$kdvli = array_map(fn($f) => $f * 1.2, $fiyatlar);
+
+Soru: array_map fonksiyonu nasıl kullanılır?
+Cevap: array_map() dizinin her elemanına bir fonksiyon uygular ve yeni dizi döndürür.
+Örnek:
+$kdvli = array_map(fn($f) => $f * 1.2, $fiyatlar);
+
+Soru: PHP array_map örneği verir misin?
+Cevap: array_map() dizinin her elemanına bir fonksiyon uygular ve yeni dizi döndürür.
+Örnek:
+$kdvli = array_map(fn($f) => $f * 1.2, $fiyatlar);
+
+Soru: PHP'de array_filter ne işe yarar?
+Cevap: array_filter() koşulu sağlayan elemanları döndürür.
+Örnek:
+$stokta = array_filter($urunler, fn($u) => $u["stok"] > 0);
+
+Soru: array_filter fonksiyonu nasıl kullanılır?
+Cevap: array_filter() koşulu sağlayan elemanları döndürür.
+Örnek:
+$stokta = array_filter($urunler, fn($u) => $u["stok"] > 0);
+
+Soru: PHP array_filter örneği verir misin?
+Cevap: array_filter() koşulu sağlayan elemanları döndürür.
+Örnek:
+$stokta = array_filter($urunler, fn($u) => $u["stok"] > 0);
+
+Soru: PHP'de array_column ne işe yarar?
+Cevap: array_column() çok boyutlu diziden tek bir sütunu çeker.
+Örnek:
+$adlar = array_column($urunler, "ad");
+
+Soru: array_column fonksiyonu nasıl kullanılır?
+Cevap: array_column() çok boyutlu diziden tek bir sütunu çeker.
+Örnek:
+$adlar = array_column($urunler, "ad");
+
+Soru: PHP array_column örneği verir misin?
+Cevap: array_column() çok boyutlu diziden tek bir sütunu çeker.
+Örnek:
+$adlar = array_column($urunler, "ad");
+
+Soru: PHP'de array_sum ne işe yarar?
+Cevap: array_sum() dizideki sayıların toplamını döndürür.
+Örnek:
+echo array_sum([10, 20, 30]);  // 60
+
+Soru: array_sum fonksiyonu nasıl kullanılır?
+Cevap: array_sum() dizideki sayıların toplamını döndürür.
+Örnek:
+echo array_sum([10, 20, 30]);  // 60
+
+Soru: PHP array_sum örneği verir misin?
+Cevap: array_sum() dizideki sayıların toplamını döndürür.
+Örnek:
+echo array_sum([10, 20, 30]);  // 60
+
+Soru: PHP'de sort ne işe yarar?
+Cevap: sort() diziyi küçükten büyüğe sıralar; rsort tersini yapar, usort özel karşılaştırma alır.
+Örnek:
+usort($urunler, fn($a, $b) => $a["fiyat"] <=> $b["fiyat"]);
+
+Soru: sort fonksiyonu nasıl kullanılır?
+Cevap: sort() diziyi küçükten büyüğe sıralar; rsort tersini yapar, usort özel karşılaştırma alır.
+Örnek:
+usort($urunler, fn($a, $b) => $a["fiyat"] <=> $b["fiyat"]);
+
+Soru: PHP sort örneği verir misin?
+Cevap: sort() diziyi küçükten büyüğe sıralar; rsort tersini yapar, usort özel karşılaştırma alır.
+Örnek:
+usort($urunler, fn($a, $b) => $a["fiyat"] <=> $b["fiyat"]);
+
+Soru: PHP'de json_encode ne işe yarar?
+Cevap: json_encode() PHP dizisini veya nesnesini JSON metnine çevirir.
+Örnek:
+echo json_encode($veri, JSON_UNESCAPED_UNICODE);
+
+Soru: json_encode fonksiyonu nasıl kullanılır?
+Cevap: json_encode() PHP dizisini veya nesnesini JSON metnine çevirir.
+Örnek:
+echo json_encode($veri, JSON_UNESCAPED_UNICODE);
+
+Soru: PHP json_encode örneği verir misin?
+Cevap: json_encode() PHP dizisini veya nesnesini JSON metnine çevirir.
+Örnek:
+echo json_encode($veri, JSON_UNESCAPED_UNICODE);
+
+Soru: PHP'de json_decode ne işe yarar?
+Cevap: json_decode() JSON metnini PHP dizisine veya nesnesine çevirir; true parametresi dizi döndürür.
+Örnek:
+$veri = json_decode(file_get_contents("php://input"), true);
+
+Soru: json_decode fonksiyonu nasıl kullanılır?
+Cevap: json_decode() JSON metnini PHP dizisine veya nesnesine çevirir; true parametresi dizi döndürür.
+Örnek:
+$veri = json_decode(file_get_contents("php://input"), true);
+
+Soru: PHP json_decode örneği verir misin?
+Cevap: json_decode() JSON metnini PHP dizisine veya nesnesine çevirir; true parametresi dizi döndürür.
+Örnek:
+$veri = json_decode(file_get_contents("php://input"), true);
+
+Soru: PHP'de date ne işe yarar?
+Cevap: date() tarihi ve saati biçimlendirir.
+Örnek:
+echo date("d.m.Y H:i");
+
+Soru: date fonksiyonu nasıl kullanılır?
+Cevap: date() tarihi ve saati biçimlendirir.
+Örnek:
+echo date("d.m.Y H:i");
+
+Soru: PHP date örneği verir misin?
+Cevap: date() tarihi ve saati biçimlendirir.
+Örnek:
+echo date("d.m.Y H:i");
+
+Soru: PHP'de time ne işe yarar?
+Cevap: time() şu anki Unix zaman damgasını (saniye) döndürür.
+Örnek:
+$birHaftaSonra = time() + 7 * 24 * 60 * 60;
+
+Soru: time fonksiyonu nasıl kullanılır?
+Cevap: time() şu anki Unix zaman damgasını (saniye) döndürür.
+Örnek:
+$birHaftaSonra = time() + 7 * 24 * 60 * 60;
+
+Soru: PHP time örneği verir misin?
+Cevap: time() şu anki Unix zaman damgasını (saniye) döndürür.
+Örnek:
+$birHaftaSonra = time() + 7 * 24 * 60 * 60;
+
+Soru: PHP'de strtotime ne işe yarar?
+Cevap: strtotime() metinsel tarih ifadesini zaman damgasına çevirir.
+Örnek:
+echo date("d.m.Y", strtotime("+1 month"));
+
+Soru: strtotime fonksiyonu nasıl kullanılır?
+Cevap: strtotime() metinsel tarih ifadesini zaman damgasına çevirir.
+Örnek:
+echo date("d.m.Y", strtotime("+1 month"));
+
+Soru: PHP strtotime örneği verir misin?
+Cevap: strtotime() metinsel tarih ifadesini zaman damgasına çevirir.
+Örnek:
+echo date("d.m.Y", strtotime("+1 month"));
+
+Soru: PHP'de header ne işe yarar?
+Cevap: header() HTTP başlığı gönderir; yönlendirme ve içerik türü belirtmede kullanılır. Öncesinde çıktı olmamalıdır.
+Örnek:
+header("Location: tesekkurler.php");
+exit;
+
+Soru: header fonksiyonu nasıl kullanılır?
+Cevap: header() HTTP başlığı gönderir; yönlendirme ve içerik türü belirtmede kullanılır. Öncesinde çıktı olmamalıdır.
+Örnek:
+header("Location: tesekkurler.php");
+exit;
+
+Soru: PHP header örneği verir misin?
+Cevap: header() HTTP başlığı gönderir; yönlendirme ve içerik türü belirtmede kullanılır. Öncesinde çıktı olmamalıdır.
+Örnek:
+header("Location: tesekkurler.php");
+exit;
+
+Soru: PHP'de session_start ne işe yarar?
+Cevap: session_start() oturumu başlatır veya mevcut oturumu sürdürür; $_SESSION kullanmadan önce çağrılmalıdır.
+Örnek:
+session_start();
+$_SESSION["uye_id"] = 5;
+
+Soru: session_start fonksiyonu nasıl kullanılır?
+Cevap: session_start() oturumu başlatır veya mevcut oturumu sürdürür; $_SESSION kullanmadan önce çağrılmalıdır.
+Örnek:
+session_start();
+$_SESSION["uye_id"] = 5;
+
+Soru: PHP session_start örneği verir misin?
+Cevap: session_start() oturumu başlatır veya mevcut oturumu sürdürür; $_SESSION kullanmadan önce çağrılmalıdır.
+Örnek:
+session_start();
+$_SESSION["uye_id"] = 5;
+
+Soru: PHP'de session_destroy ne işe yarar?
+Cevap: session_destroy() oturumu sonlandırır; çıkış işleminde kullanılır.
+Örnek:
+session_start();
+$_SESSION = [];
+session_destroy();
+
+Soru: session_destroy fonksiyonu nasıl kullanılır?
+Cevap: session_destroy() oturumu sonlandırır; çıkış işleminde kullanılır.
+Örnek:
+session_start();
+$_SESSION = [];
+session_destroy();
+
+Soru: PHP session_destroy örneği verir misin?
+Cevap: session_destroy() oturumu sonlandırır; çıkış işleminde kullanılır.
+Örnek:
+session_start();
+$_SESSION = [];
+session_destroy();
+
+Soru: PHP'de setcookie ne işe yarar?
+Cevap: setcookie() tarayıcıya çerez gönderir.
+Örnek:
+setcookie("dil", "tr", time() + 86400 * 30, "/");
+
+Soru: setcookie fonksiyonu nasıl kullanılır?
+Cevap: setcookie() tarayıcıya çerez gönderir.
+Örnek:
+setcookie("dil", "tr", time() + 86400 * 30, "/");
+
+Soru: PHP setcookie örneği verir misin?
+Cevap: setcookie() tarayıcıya çerez gönderir.
+Örnek:
+setcookie("dil", "tr", time() + 86400 * 30, "/");
+
+Soru: PHP'de password_hash ne işe yarar?
+Cevap: password_hash() şifreyi güvenli bir şekilde hash'ler.
+Örnek:
+$hash = password_hash($sifre, PASSWORD_DEFAULT);
+
+Soru: password_hash fonksiyonu nasıl kullanılır?
+Cevap: password_hash() şifreyi güvenli bir şekilde hash'ler.
+Örnek:
+$hash = password_hash($sifre, PASSWORD_DEFAULT);
+
+Soru: PHP password_hash örneği verir misin?
+Cevap: password_hash() şifreyi güvenli bir şekilde hash'ler.
+Örnek:
+$hash = password_hash($sifre, PASSWORD_DEFAULT);
+
+Soru: PHP'de password_verify ne işe yarar?
+Cevap: password_verify() girilen şifrenin hash ile eşleşip eşleşmediğini kontrol eder.
+Örnek:
+if (password_verify($girilen, $hash)) { /* giriş başarılı */ }
+
+Soru: password_verify fonksiyonu nasıl kullanılır?
+Cevap: password_verify() girilen şifrenin hash ile eşleşip eşleşmediğini kontrol eder.
+Örnek:
+if (password_verify($girilen, $hash)) { /* giriş başarılı */ }
+
+Soru: PHP password_verify örneği verir misin?
+Cevap: password_verify() girilen şifrenin hash ile eşleşip eşleşmediğini kontrol eder.
+Örnek:
+if (password_verify($girilen, $hash)) { /* giriş başarılı */ }
+
+Soru: PHP'de random_bytes ne işe yarar?
+Cevap: random_bytes() kriptografik olarak güvenli rastgele baytlar üretir; token oluşturmada bin2hex ile kullanılır.
+Örnek:
+$token = bin2hex(random_bytes(32));
+
+Soru: random_bytes fonksiyonu nasıl kullanılır?
+Cevap: random_bytes() kriptografik olarak güvenli rastgele baytlar üretir; token oluşturmada bin2hex ile kullanılır.
+Örnek:
+$token = bin2hex(random_bytes(32));
+
+Soru: PHP random_bytes örneği verir misin?
+Cevap: random_bytes() kriptografik olarak güvenli rastgele baytlar üretir; token oluşturmada bin2hex ile kullanılır.
+Örnek:
+$token = bin2hex(random_bytes(32));
+
+Soru: PHP'de file_get_contents ne işe yarar?
+Cevap: file_get_contents() dosyanın veya adresin içeriğini metin olarak okur.
+Örnek:
+$icerik = file_get_contents(__DIR__ . "/veri.txt");
+
+Soru: file_get_contents fonksiyonu nasıl kullanılır?
+Cevap: file_get_contents() dosyanın veya adresin içeriğini metin olarak okur.
+Örnek:
+$icerik = file_get_contents(__DIR__ . "/veri.txt");
+
+Soru: PHP file_get_contents örneği verir misin?
+Cevap: file_get_contents() dosyanın veya adresin içeriğini metin olarak okur.
+Örnek:
+$icerik = file_get_contents(__DIR__ . "/veri.txt");
+
+Soru: PHP'de file_put_contents ne işe yarar?
+Cevap: file_put_contents() metni dosyaya yazar; FILE_APPEND ile sonuna ekler.
+Örnek:
+file_put_contents("log.txt", $satir . PHP_EOL, FILE_APPEND);
+
+Soru: file_put_contents fonksiyonu nasıl kullanılır?
+Cevap: file_put_contents() metni dosyaya yazar; FILE_APPEND ile sonuna ekler.
+Örnek:
+file_put_contents("log.txt", $satir . PHP_EOL, FILE_APPEND);
+
+Soru: PHP file_put_contents örneği verir misin?
+Cevap: file_put_contents() metni dosyaya yazar; FILE_APPEND ile sonuna ekler.
+Örnek:
+file_put_contents("log.txt", $satir . PHP_EOL, FILE_APPEND);
+
+Soru: PHP'de file_exists ne işe yarar?
+Cevap: file_exists() dosyanın veya klasörün var olup olmadığını kontrol eder.
+Örnek:
+if (file_exists($yol)) { ... }
+
+Soru: file_exists fonksiyonu nasıl kullanılır?
+Cevap: file_exists() dosyanın veya klasörün var olup olmadığını kontrol eder.
+Örnek:
+if (file_exists($yol)) { ... }
+
+Soru: PHP file_exists örneği verir misin?
+Cevap: file_exists() dosyanın veya klasörün var olup olmadığını kontrol eder.
+Örnek:
+if (file_exists($yol)) { ... }
+
+Soru: PHP'de move_uploaded_file ne işe yarar?
+Cevap: move_uploaded_file() yüklenen geçici dosyayı kalıcı konumuna taşır.
+Örnek:
+move_uploaded_file($_FILES["dosya"]["tmp_name"], "uploads/" . $yeniAd);
+
+Soru: move_uploaded_file fonksiyonu nasıl kullanılır?
+Cevap: move_uploaded_file() yüklenen geçici dosyayı kalıcı konumuna taşır.
+Örnek:
+move_uploaded_file($_FILES["dosya"]["tmp_name"], "uploads/" . $yeniAd);
+
+Soru: PHP move_uploaded_file örneği verir misin?
+Cevap: move_uploaded_file() yüklenen geçici dosyayı kalıcı konumuna taşır.
+Örnek:
+move_uploaded_file($_FILES["dosya"]["tmp_name"], "uploads/" . $yeniAd);
+
+Soru: PHP'de mail ne işe yarar?
+Cevap: mail() sunucunun e-posta servisiyle e-posta gönderir; güvenilir gönderim için PHPMailer ve SMTP önerilir.
+Örnek:
+mail("info@site.com", "Yeni mesaj", $mesaj, "From: site@site.com");
+
+Soru: mail fonksiyonu nasıl kullanılır?
+Cevap: mail() sunucunun e-posta servisiyle e-posta gönderir; güvenilir gönderim için PHPMailer ve SMTP önerilir.
+Örnek:
+mail("info@site.com", "Yeni mesaj", $mesaj, "From: site@site.com");
+
+Soru: PHP mail örneği verir misin?
+Cevap: mail() sunucunun e-posta servisiyle e-posta gönderir; güvenilir gönderim için PHPMailer ve SMTP önerilir.
+Örnek:
+mail("info@site.com", "Yeni mesaj", $mesaj, "From: site@site.com");
+
+Soru: PHP'de require_once ne işe yarar?
+Cevap: require_once() bir dosyayı yalnızca bir kez dahil eder; dosya yoksa ölümcül hata verir.
+Örnek:
+require_once __DIR__ . "/inc/db.php";
+
+Soru: require_once fonksiyonu nasıl kullanılır?
+Cevap: require_once() bir dosyayı yalnızca bir kez dahil eder; dosya yoksa ölümcül hata verir.
+Örnek:
+require_once __DIR__ . "/inc/db.php";
+
+Soru: PHP require_once örneği verir misin?
+Cevap: require_once() bir dosyayı yalnızca bir kez dahil eder; dosya yoksa ölümcül hata verir.
+Örnek:
+require_once __DIR__ . "/inc/db.php";
+
+Soru: PHP'de intval ne işe yarar?
+Cevap: intval() değeri tam sayıya çevirir; (int) dönüştürmesiyle aynı işi yapar.
+Örnek:
+$id = intval($_GET["id"] ?? 0);
+
+Soru: intval fonksiyonu nasıl kullanılır?
+Cevap: intval() değeri tam sayıya çevirir; (int) dönüştürmesiyle aynı işi yapar.
+Örnek:
+$id = intval($_GET["id"] ?? 0);
+
+Soru: PHP intval örneği verir misin?
+Cevap: intval() değeri tam sayıya çevirir; (int) dönüştürmesiyle aynı işi yapar.
+Örnek:
+$id = intval($_GET["id"] ?? 0);
+
+Soru: PHP'de round ne işe yarar?
+Cevap: round() sayıyı yuvarlar; ikinci parametre ondalık basamak sayısıdır.
+Örnek:
+echo round(19.987, 2);  // 19.99
+
+Soru: round fonksiyonu nasıl kullanılır?
+Cevap: round() sayıyı yuvarlar; ikinci parametre ondalık basamak sayısıdır.
+Örnek:
+echo round(19.987, 2);  // 19.99
+
+Soru: PHP round örneği verir misin?
+Cevap: round() sayıyı yuvarlar; ikinci parametre ondalık basamak sayısıdır.
+Örnek:
+echo round(19.987, 2);  // 19.99
+
+Soru: PHP'de rand ne işe yarar?
+Cevap: rand() rastgele tam sayı üretir; güvenlik gerektiren durumlarda random_int kullanılır.
+Örnek:
+$kod = random_int(100000, 999999);
+
+Soru: rand fonksiyonu nasıl kullanılır?
+Cevap: rand() rastgele tam sayı üretir; güvenlik gerektiren durumlarda random_int kullanılır.
+Örnek:
+$kod = random_int(100000, 999999);
+
+Soru: PHP rand örneği verir misin?
+Cevap: rand() rastgele tam sayı üretir; güvenlik gerektiren durumlarda random_int kullanılır.
+Örnek:
+$kod = random_int(100000, 999999);
+
+Soru: PHP'de preg_match ne işe yarar?
+Cevap: preg_match() metnin düzenli ifadeye uyup uymadığını kontrol eder.
+Örnek:
+if (preg_match("/^[0-9]{11}$/", $tc)) { ... }
+
+Soru: preg_match fonksiyonu nasıl kullanılır?
+Cevap: preg_match() metnin düzenli ifadeye uyup uymadığını kontrol eder.
+Örnek:
+if (preg_match("/^[0-9]{11}$/", $tc)) { ... }
+
+Soru: PHP preg_match örneği verir misin?
+Cevap: preg_match() metnin düzenli ifadeye uyup uymadığını kontrol eder.
+Örnek:
+if (preg_match("/^[0-9]{11}$/", $tc)) { ... }
+
+Soru: PHP'de exit ne işe yarar?
+Cevap: exit betiğin çalışmasını durdurur; yönlendirmeden sonra mutlaka kullanılmalıdır.
+Örnek:
+header("Location: giris.php");
+exit;
+
+Soru: exit fonksiyonu nasıl kullanılır?
+Cevap: exit betiğin çalışmasını durdurur; yönlendirmeden sonra mutlaka kullanılmalıdır.
+Örnek:
+header("Location: giris.php");
+exit;
+
+Soru: PHP exit örneği verir misin?
+Cevap: exit betiğin çalışmasını durdurur; yönlendirmeden sonra mutlaka kullanılmalıdır.
+Örnek:
+header("Location: giris.php");
+exit;

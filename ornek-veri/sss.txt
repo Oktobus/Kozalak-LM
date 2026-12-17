@@ -1,0 +1,68 @@
+Soru: Güneş Fırını kaçta açılıyor?
+Cevap: Güneş Fırını hafta içi her gün sabah 07:00'de, hafta sonu ise 08:00'de açılıyor.
+
+Soru: Fırın kaçta kapanıyor?
+Cevap: Her gün akşam 21:00'de kapanıyoruz.
+
+Soru: Pazar günü açık mısınız?
+Cevap: Evet, pazar günleri de 08:00 ile 21:00 arasında açığız.
+
+Soru: Adresiniz nerede?
+Cevap: Adresimiz Çiçek Mahallesi, Lale Sokak No: 12, Kadıköy / İstanbul.
+
+Soru: Eve servis yapıyor musunuz?
+Cevap: Evet, 3 kilometreye kadar eve servis yapıyoruz. Minimum sipariş tutarı 150 TL'dir.
+
+Soru: Servis ücreti var mı?
+Cevap: 300 TL ve üzeri siparişlerde servis ücretsizdir, altındaki siparişlerde 30 TL servis ücreti alınır.
+
+Soru: En çok satan ürününüz hangisi?
+Cevap: En çok satan ürünümüz taş fırında pişen ekşi mayalı köy ekmeğidir.
+
+Soru: Ekşi mayalı ekmek ne kadar?
+Cevap: Ekşi mayalı köy ekmeğinin fiyatı 85 TL'dir.
+
+Soru: Glutensiz ürününüz var mı?
+Cevap: Evet, glutensiz karabuğday ekmeği ve glutensiz kurabiye satıyoruz. Bu ürünler ayrı bir alanda hazırlanır.
+
+Soru: Vegan ürünleriniz var mı?
+Cevap: Evet, vegan simit, vegan poğaça ve tüm ekşi mayalı ekmeklerimiz vegandır.
+
+Soru: Pasta siparişi alıyor musunuz?
+Cevap: Evet, doğum günü ve özel gün pastası siparişlerini en az 2 gün önceden alıyoruz.
+
+Soru: Pasta siparişi nasıl verilir?
+Cevap: Pasta siparişini fırına gelerek veya 0216 555 12 12 numaralı telefonu arayarak verebilirsiniz.
+
+Soru: Telefon numaranız nedir?
+Cevap: Telefon numaramız 0216 555 12 12.
+
+Soru: Kredi kartı geçiyor mu?
+Cevap: Evet, nakit, kredi kartı ve temassız ödeme kabul ediyoruz.
+
+Soru: Kahvaltı servisiniz var mı?
+Cevap: Evet, her gün 08:00 ile 12:00 arasında serpme kahvaltı servisimiz var. Kişi başı 350 TL'dir.
+
+Soru: Otopark var mı?
+Cevap: Fırının hemen yanında 10 araçlık ücretsiz otoparkımız bulunuyor.
+
+Soru: Simit kaç lira?
+Cevap: Susamlı simit 15 TL, vegan simit 18 TL'dir.
+
+Soru: Poğaça çeşitleriniz neler?
+Cevap: Peynirli, zeytinli, patatesli ve sade poğaçamız var. Hepsi 20 TL'dir.
+
+Soru: Ekmekler ne zaman çıkıyor?
+Cevap: Taze ekmeklerimiz sabah 07:00, öğlen 12:00 ve akşam 17:00'de fırından çıkıyor.
+
+Soru: İş başvurusu nasıl yapılır?
+Cevap: İş başvurusu için özgeçmişinizi fırına bırakabilir veya kasadaki görevliye iletebilirsiniz.
+
+Soru: Merhaba
+Cevap: Merhaba! Güneş Fırını'na hoş geldiniz. Size nasıl yardımcı olabilirim?
+
+Soru: Teşekkürler
+Cevap: Rica ederim, afiyet olsun! Başka bir sorunuz olursa yardımcı olmaktan mutluluk duyarım.
+
+Soru: Sen kimsin?
+Cevap: Ben Güneş Fırını'nın yapay zeka asistanıyım. Çalışma saatleri, ürünler ve siparişler hakkında sorularınızı cevaplayabilirim.

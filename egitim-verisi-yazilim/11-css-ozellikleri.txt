@@ -1,0 +1,1691 @@
+Soru: color özelliği ne işe yarar?
+Cevap: color özelliği metin rengini belirler.
+Sık kullanılan değerler: renk adı, #hex, rgb(), hsl(), currentColor.
+Örnek:
+p { color: #374151; }
+
+Soru: CSS'te color nedir?
+Cevap: color özelliği metin rengini belirler.
+Sık kullanılan değerler: renk adı, #hex, rgb(), hsl(), currentColor.
+Örnek:
+p { color: #374151; }
+
+Soru: color nasıl kullanılır?
+Cevap: color özelliği metin rengini belirler.
+Sık kullanılan değerler: renk adı, #hex, rgb(), hsl(), currentColor.
+Örnek:
+p { color: #374151; }
+
+Soru: background-color özelliği ne işe yarar?
+Cevap: background-color özelliği elemanın arka plan rengini belirler.
+Sık kullanılan değerler: renk değerleri, transparent.
+Örnek:
+.kutu { background-color: #f3f4f6; }
+
+Soru: CSS'te background-color nedir?
+Cevap: background-color özelliği elemanın arka plan rengini belirler.
+Sık kullanılan değerler: renk değerleri, transparent.
+Örnek:
+.kutu { background-color: #f3f4f6; }
+
+Soru: background-color nasıl kullanılır?
+Cevap: background-color özelliği elemanın arka plan rengini belirler.
+Sık kullanılan değerler: renk değerleri, transparent.
+Örnek:
+.kutu { background-color: #f3f4f6; }
+
+Soru: background özelliği ne işe yarar?
+Cevap: background özelliği arka planın tüm özelliklerini (renk, resim, konum, boyut, tekrar) tek satırda yazmayı sağlar.
+Sık kullanılan değerler: renk, url(), gradyan, konum / boyut.
+Örnek:
+.hero { background: #000 url("img/bg.jpg") center / cover no-repeat; }
+
+Soru: CSS'te background nedir?
+Cevap: background özelliği arka planın tüm özelliklerini (renk, resim, konum, boyut, tekrar) tek satırda yazmayı sağlar.
+Sık kullanılan değerler: renk, url(), gradyan, konum / boyut.
+Örnek:
+.hero { background: #000 url("img/bg.jpg") center / cover no-repeat; }
+
+Soru: background nasıl kullanılır?
+Cevap: background özelliği arka planın tüm özelliklerini (renk, resim, konum, boyut, tekrar) tek satırda yazmayı sağlar.
+Sık kullanılan değerler: renk, url(), gradyan, konum / boyut.
+Örnek:
+.hero { background: #000 url("img/bg.jpg") center / cover no-repeat; }
+
+Soru: background-image özelliği ne işe yarar?
+Cevap: background-image özelliği arka plana resim veya gradyan ekler.
+Sık kullanılan değerler: url(), linear-gradient(), radial-gradient().
+Örnek:
+.banner { background-image: url("img/banner.jpg"); }
+
+Soru: CSS'te background-image nedir?
+Cevap: background-image özelliği arka plana resim veya gradyan ekler.
+Sık kullanılan değerler: url(), linear-gradient(), radial-gradient().
+Örnek:
+.banner { background-image: url("img/banner.jpg"); }
+
+Soru: background-image nasıl kullanılır?
+Cevap: background-image özelliği arka plana resim veya gradyan ekler.
+Sık kullanılan değerler: url(), linear-gradient(), radial-gradient().
+Örnek:
+.banner { background-image: url("img/banner.jpg"); }
+
+Soru: background-size özelliği ne işe yarar?
+Cevap: background-size özelliği arka plan resminin boyutunu belirler.
+Sık kullanılan değerler: cover, contain, auto, 100% auto.
+Örnek:
+.hero { background-size: cover; }
+
+Soru: CSS'te background-size nedir?
+Cevap: background-size özelliği arka plan resminin boyutunu belirler.
+Sık kullanılan değerler: cover, contain, auto, 100% auto.
+Örnek:
+.hero { background-size: cover; }
+
+Soru: background-size nasıl kullanılır?
+Cevap: background-size özelliği arka plan resminin boyutunu belirler.
+Sık kullanılan değerler: cover, contain, auto, 100% auto.
+Örnek:
+.hero { background-size: cover; }
+
+Soru: background-position özelliği ne işe yarar?
+Cevap: background-position özelliği arka plan resminin konumunu belirler.
+Sık kullanılan değerler: center, top, bottom, left, right, yüzdeler.
+Örnek:
+.hero { background-position: center top; }
+
+Soru: CSS'te background-position nedir?
+Cevap: background-position özelliği arka plan resminin konumunu belirler.
+Sık kullanılan değerler: center, top, bottom, left, right, yüzdeler.
+Örnek:
+.hero { background-position: center top; }
+
+Soru: background-position nasıl kullanılır?
+Cevap: background-position özelliği arka plan resminin konumunu belirler.
+Sık kullanılan değerler: center, top, bottom, left, right, yüzdeler.
+Örnek:
+.hero { background-position: center top; }
+
+Soru: background-repeat özelliği ne işe yarar?
+Cevap: background-repeat özelliği arka plan resminin tekrarlanıp tekrarlanmayacağını belirler.
+Sık kullanılan değerler: repeat, no-repeat, repeat-x, repeat-y.
+Örnek:
+.desen { background-repeat: repeat-x; }
+
+Soru: CSS'te background-repeat nedir?
+Cevap: background-repeat özelliği arka plan resminin tekrarlanıp tekrarlanmayacağını belirler.
+Sık kullanılan değerler: repeat, no-repeat, repeat-x, repeat-y.
+Örnek:
+.desen { background-repeat: repeat-x; }
+
+Soru: background-repeat nasıl kullanılır?
+Cevap: background-repeat özelliği arka plan resminin tekrarlanıp tekrarlanmayacağını belirler.
+Sık kullanılan değerler: repeat, no-repeat, repeat-x, repeat-y.
+Örnek:
+.desen { background-repeat: repeat-x; }
+
+Soru: background-attachment özelliği ne işe yarar?
+Cevap: background-attachment özelliği arka plan resminin sayfayla kayıp kaymayacağını belirler; fixed ile paralaks benzeri etki elde edilir.
+Sık kullanılan değerler: scroll, fixed, local.
+Örnek:
+.paralaks { background-attachment: fixed; }
+
+Soru: CSS'te background-attachment nedir?
+Cevap: background-attachment özelliği arka plan resminin sayfayla kayıp kaymayacağını belirler; fixed ile paralaks benzeri etki elde edilir.
+Sık kullanılan değerler: scroll, fixed, local.
+Örnek:
+.paralaks { background-attachment: fixed; }
+
+Soru: background-attachment nasıl kullanılır?
+Cevap: background-attachment özelliği arka plan resminin sayfayla kayıp kaymayacağını belirler; fixed ile paralaks benzeri etki elde edilir.
+Sık kullanılan değerler: scroll, fixed, local.
+Örnek:
+.paralaks { background-attachment: fixed; }
+
+Soru: font-family özelliği ne işe yarar?
+Cevap: font-family özelliği yazı tipini belirler. Virgülle birden fazla yedek font yazılır ve sonuna genel aile eklenir.
+Sık kullanılan değerler: font adları, sans-serif, serif, monospace, system-ui.
+Örnek:
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+Soru: CSS'te font-family nedir?
+Cevap: font-family özelliği yazı tipini belirler. Virgülle birden fazla yedek font yazılır ve sonuna genel aile eklenir.
+Sık kullanılan değerler: font adları, sans-serif, serif, monospace, system-ui.
+Örnek:
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+Soru: font-family nasıl kullanılır?
+Cevap: font-family özelliği yazı tipini belirler. Virgülle birden fazla yedek font yazılır ve sonuna genel aile eklenir.
+Sık kullanılan değerler: font adları, sans-serif, serif, monospace, system-ui.
+Örnek:
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+Soru: font-size özelliği ne işe yarar?
+Cevap: font-size özelliği yazı boyutunu belirler.
+Sık kullanılan değerler: px, rem, em, %, clamp().
+Örnek:
+h1 { font-size: 2.5rem; }
+
+Soru: CSS'te font-size nedir?
+Cevap: font-size özelliği yazı boyutunu belirler.
+Sık kullanılan değerler: px, rem, em, %, clamp().
+Örnek:
+h1 { font-size: 2.5rem; }
+
+Soru: font-size nasıl kullanılır?
+Cevap: font-size özelliği yazı boyutunu belirler.
+Sık kullanılan değerler: px, rem, em, %, clamp().
+Örnek:
+h1 { font-size: 2.5rem; }
+
+Soru: font-weight özelliği ne işe yarar?
+Cevap: font-weight özelliği yazı kalınlığını belirler.
+Sık kullanılan değerler: 100-900 arası sayılar, normal (400), bold (700).
+Örnek:
+strong { font-weight: 700; }
+
+Soru: CSS'te font-weight nedir?
+Cevap: font-weight özelliği yazı kalınlığını belirler.
+Sık kullanılan değerler: 100-900 arası sayılar, normal (400), bold (700).
+Örnek:
+strong { font-weight: 700; }
+
+Soru: font-weight nasıl kullanılır?
+Cevap: font-weight özelliği yazı kalınlığını belirler.
+Sık kullanılan değerler: 100-900 arası sayılar, normal (400), bold (700).
+Örnek:
+strong { font-weight: 700; }
+
+Soru: font-style özelliği ne işe yarar?
+Cevap: font-style özelliği yazının eğik olup olmayacağını belirler.
+Sık kullanılan değerler: normal, italic.
+Örnek:
+em { font-style: italic; }
+
+Soru: CSS'te font-style nedir?
+Cevap: font-style özelliği yazının eğik olup olmayacağını belirler.
+Sık kullanılan değerler: normal, italic.
+Örnek:
+em { font-style: italic; }
+
+Soru: font-style nasıl kullanılır?
+Cevap: font-style özelliği yazının eğik olup olmayacağını belirler.
+Sık kullanılan değerler: normal, italic.
+Örnek:
+em { font-style: italic; }
+
+Soru: line-height özelliği ne işe yarar?
+Cevap: line-height özelliği satır yüksekliğini belirler. Okunabilirlik için gövde metninde 1.5-1.7 arası birimsiz değer önerilir.
+Sık kullanılan değerler: birimsiz sayı, px, rem.
+Örnek:
+body { line-height: 1.6; }
+
+Soru: CSS'te line-height nedir?
+Cevap: line-height özelliği satır yüksekliğini belirler. Okunabilirlik için gövde metninde 1.5-1.7 arası birimsiz değer önerilir.
+Sık kullanılan değerler: birimsiz sayı, px, rem.
+Örnek:
+body { line-height: 1.6; }
+
+Soru: line-height nasıl kullanılır?
+Cevap: line-height özelliği satır yüksekliğini belirler. Okunabilirlik için gövde metninde 1.5-1.7 arası birimsiz değer önerilir.
+Sık kullanılan değerler: birimsiz sayı, px, rem.
+Örnek:
+body { line-height: 1.6; }
+
+Soru: letter-spacing özelliği ne işe yarar?
+Cevap: letter-spacing özelliği harfler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em, negatif değerler.
+Örnek:
+.etiket { letter-spacing: 0.05em; text-transform: uppercase; }
+
+Soru: CSS'te letter-spacing nedir?
+Cevap: letter-spacing özelliği harfler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em, negatif değerler.
+Örnek:
+.etiket { letter-spacing: 0.05em; text-transform: uppercase; }
+
+Soru: letter-spacing nasıl kullanılır?
+Cevap: letter-spacing özelliği harfler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em, negatif değerler.
+Örnek:
+.etiket { letter-spacing: 0.05em; text-transform: uppercase; }
+
+Soru: word-spacing özelliği ne işe yarar?
+Cevap: word-spacing özelliği kelimeler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em.
+Örnek:
+p { word-spacing: 2px; }
+
+Soru: CSS'te word-spacing nedir?
+Cevap: word-spacing özelliği kelimeler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em.
+Örnek:
+p { word-spacing: 2px; }
+
+Soru: word-spacing nasıl kullanılır?
+Cevap: word-spacing özelliği kelimeler arasındaki boşluğu ayarlar.
+Sık kullanılan değerler: px, em.
+Örnek:
+p { word-spacing: 2px; }
+
+Soru: text-align özelliği ne işe yarar?
+Cevap: text-align özelliği metnin yatay hizasını belirler.
+Sık kullanılan değerler: left, center, right, justify, start, end.
+Örnek:
+.ortala { text-align: center; }
+
+Soru: CSS'te text-align nedir?
+Cevap: text-align özelliği metnin yatay hizasını belirler.
+Sık kullanılan değerler: left, center, right, justify, start, end.
+Örnek:
+.ortala { text-align: center; }
+
+Soru: text-align nasıl kullanılır?
+Cevap: text-align özelliği metnin yatay hizasını belirler.
+Sık kullanılan değerler: left, center, right, justify, start, end.
+Örnek:
+.ortala { text-align: center; }
+
+Soru: text-decoration özelliği ne işe yarar?
+Cevap: text-decoration özelliği metne alt çizgi, üst çizgi veya üstü çizili gibi süslemeler ekler veya kaldırır.
+Sık kullanılan değerler: none, underline, line-through, overline.
+Örnek:
+a { text-decoration: none; }
+
+Soru: CSS'te text-decoration nedir?
+Cevap: text-decoration özelliği metne alt çizgi, üst çizgi veya üstü çizili gibi süslemeler ekler veya kaldırır.
+Sık kullanılan değerler: none, underline, line-through, overline.
+Örnek:
+a { text-decoration: none; }
+
+Soru: text-decoration nasıl kullanılır?
+Cevap: text-decoration özelliği metne alt çizgi, üst çizgi veya üstü çizili gibi süslemeler ekler veya kaldırır.
+Sık kullanılan değerler: none, underline, line-through, overline.
+Örnek:
+a { text-decoration: none; }
+
+Soru: text-transform özelliği ne işe yarar?
+Cevap: text-transform özelliği metnin büyük-küçük harf biçimini değiştirir.
+Sık kullanılan değerler: none, uppercase, lowercase, capitalize.
+Örnek:
+.baslik { text-transform: uppercase; }
+
+Soru: CSS'te text-transform nedir?
+Cevap: text-transform özelliği metnin büyük-küçük harf biçimini değiştirir.
+Sık kullanılan değerler: none, uppercase, lowercase, capitalize.
+Örnek:
+.baslik { text-transform: uppercase; }
+
+Soru: text-transform nasıl kullanılır?
+Cevap: text-transform özelliği metnin büyük-küçük harf biçimini değiştirir.
+Sık kullanılan değerler: none, uppercase, lowercase, capitalize.
+Örnek:
+.baslik { text-transform: uppercase; }
+
+Soru: text-shadow özelliği ne işe yarar?
+Cevap: text-shadow özelliği metne gölge verir.
+Sık kullanılan değerler: yatay dikey bulanıklık renk.
+Örnek:
+h1 { text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+Soru: CSS'te text-shadow nedir?
+Cevap: text-shadow özelliği metne gölge verir.
+Sık kullanılan değerler: yatay dikey bulanıklık renk.
+Örnek:
+h1 { text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+Soru: text-shadow nasıl kullanılır?
+Cevap: text-shadow özelliği metne gölge verir.
+Sık kullanılan değerler: yatay dikey bulanıklık renk.
+Örnek:
+h1 { text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+
+Soru: text-overflow özelliği ne işe yarar?
+Cevap: text-overflow özelliği taşan metnin nasıl gösterileceğini belirler; üç nokta için overflow ve white-space ile birlikte kullanılır.
+Sık kullanılan değerler: clip, ellipsis.
+Örnek:
+.kisalt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+Soru: CSS'te text-overflow nedir?
+Cevap: text-overflow özelliği taşan metnin nasıl gösterileceğini belirler; üç nokta için overflow ve white-space ile birlikte kullanılır.
+Sık kullanılan değerler: clip, ellipsis.
+Örnek:
+.kisalt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+Soru: text-overflow nasıl kullanılır?
+Cevap: text-overflow özelliği taşan metnin nasıl gösterileceğini belirler; üç nokta için overflow ve white-space ile birlikte kullanılır.
+Sık kullanılan değerler: clip, ellipsis.
+Örnek:
+.kisalt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+Soru: text-indent özelliği ne işe yarar?
+Cevap: text-indent özelliği paragrafın ilk satırına girinti verir.
+Sık kullanılan değerler: px, em, %.
+Örnek:
+p { text-indent: 2em; }
+
+Soru: CSS'te text-indent nedir?
+Cevap: text-indent özelliği paragrafın ilk satırına girinti verir.
+Sık kullanılan değerler: px, em, %.
+Örnek:
+p { text-indent: 2em; }
+
+Soru: text-indent nasıl kullanılır?
+Cevap: text-indent özelliği paragrafın ilk satırına girinti verir.
+Sık kullanılan değerler: px, em, %.
+Örnek:
+p { text-indent: 2em; }
+
+Soru: white-space özelliği ne işe yarar?
+Cevap: white-space özelliği boşlukların ve satır sonlarının nasıl işleneceğini belirler.
+Sık kullanılan değerler: normal, nowrap, pre, pre-wrap, pre-line.
+Örnek:
+.tek-satir { white-space: nowrap; }
+
+Soru: CSS'te white-space nedir?
+Cevap: white-space özelliği boşlukların ve satır sonlarının nasıl işleneceğini belirler.
+Sık kullanılan değerler: normal, nowrap, pre, pre-wrap, pre-line.
+Örnek:
+.tek-satir { white-space: nowrap; }
+
+Soru: white-space nasıl kullanılır?
+Cevap: white-space özelliği boşlukların ve satır sonlarının nasıl işleneceğini belirler.
+Sık kullanılan değerler: normal, nowrap, pre, pre-wrap, pre-line.
+Örnek:
+.tek-satir { white-space: nowrap; }
+
+Soru: word-break özelliği ne işe yarar?
+Cevap: word-break özelliği kelimelerin satır sonunda nasıl bölüneceğini belirler.
+Sık kullanılan değerler: normal, break-all, keep-all.
+Örnek:
+.url { word-break: break-all; }
+
+Soru: CSS'te word-break nedir?
+Cevap: word-break özelliği kelimelerin satır sonunda nasıl bölüneceğini belirler.
+Sık kullanılan değerler: normal, break-all, keep-all.
+Örnek:
+.url { word-break: break-all; }
+
+Soru: word-break nasıl kullanılır?
+Cevap: word-break özelliği kelimelerin satır sonunda nasıl bölüneceğini belirler.
+Sık kullanılan değerler: normal, break-all, keep-all.
+Örnek:
+.url { word-break: break-all; }
+
+Soru: overflow-wrap özelliği ne işe yarar?
+Cevap: overflow-wrap özelliği çok uzun kelimelerin taşmak yerine bölünmesini sağlar.
+Sık kullanılan değerler: normal, break-word, anywhere.
+Örnek:
+p { overflow-wrap: break-word; }
+
+Soru: CSS'te overflow-wrap nedir?
+Cevap: overflow-wrap özelliği çok uzun kelimelerin taşmak yerine bölünmesini sağlar.
+Sık kullanılan değerler: normal, break-word, anywhere.
+Örnek:
+p { overflow-wrap: break-word; }
+
+Soru: overflow-wrap nasıl kullanılır?
+Cevap: overflow-wrap özelliği çok uzun kelimelerin taşmak yerine bölünmesini sağlar.
+Sık kullanılan değerler: normal, break-word, anywhere.
+Örnek:
+p { overflow-wrap: break-word; }
+
+Soru: vertical-align özelliği ne işe yarar?
+Cevap: vertical-align özelliği satır içi ve tablo hücresi elemanlarının dikey hizasını belirler.
+Sık kullanılan değerler: baseline, middle, top, bottom, text-top.
+Örnek:
+img.ikon { vertical-align: middle; }
+
+Soru: CSS'te vertical-align nedir?
+Cevap: vertical-align özelliği satır içi ve tablo hücresi elemanlarının dikey hizasını belirler.
+Sık kullanılan değerler: baseline, middle, top, bottom, text-top.
+Örnek:
+img.ikon { vertical-align: middle; }
+
+Soru: vertical-align nasıl kullanılır?
+Cevap: vertical-align özelliği satır içi ve tablo hücresi elemanlarının dikey hizasını belirler.
+Sık kullanılan değerler: baseline, middle, top, bottom, text-top.
+Örnek:
+img.ikon { vertical-align: middle; }
+
+Soru: width özelliği ne işe yarar?
+Cevap: width özelliği elemanın genişliğini belirler.
+Sık kullanılan değerler: px, %, rem, vw, auto, fit-content.
+Örnek:
+.kutu { width: 50%; }
+
+Soru: CSS'te width nedir?
+Cevap: width özelliği elemanın genişliğini belirler.
+Sık kullanılan değerler: px, %, rem, vw, auto, fit-content.
+Örnek:
+.kutu { width: 50%; }
+
+Soru: width nasıl kullanılır?
+Cevap: width özelliği elemanın genişliğini belirler.
+Sık kullanılan değerler: px, %, rem, vw, auto, fit-content.
+Örnek:
+.kutu { width: 50%; }
+
+Soru: height özelliği ne işe yarar?
+Cevap: height özelliği elemanın yüksekliğini belirler. İçerik değişebiliyorsa sabit yükseklik yerine min-height tercih edilir.
+Sık kullanılan değerler: px, %, vh, auto.
+Örnek:
+.banner { height: 300px; }
+
+Soru: CSS'te height nedir?
+Cevap: height özelliği elemanın yüksekliğini belirler. İçerik değişebiliyorsa sabit yükseklik yerine min-height tercih edilir.
+Sık kullanılan değerler: px, %, vh, auto.
+Örnek:
+.banner { height: 300px; }
+
+Soru: height nasıl kullanılır?
+Cevap: height özelliği elemanın yüksekliğini belirler. İçerik değişebiliyorsa sabit yükseklik yerine min-height tercih edilir.
+Sık kullanılan değerler: px, %, vh, auto.
+Örnek:
+.banner { height: 300px; }
+
+Soru: max-width özelliği ne işe yarar?
+Cevap: max-width özelliği elemanın en fazla ne kadar genişleyebileceğini belirler; duyarlı tasarımın temel araçlarındandır.
+Sık kullanılan değerler: px, %, rem, ch, none.
+Örnek:
+.container { max-width: 1200px; margin: 0 auto; }
+
+Soru: CSS'te max-width nedir?
+Cevap: max-width özelliği elemanın en fazla ne kadar genişleyebileceğini belirler; duyarlı tasarımın temel araçlarındandır.
+Sık kullanılan değerler: px, %, rem, ch, none.
+Örnek:
+.container { max-width: 1200px; margin: 0 auto; }
+
+Soru: max-width nasıl kullanılır?
+Cevap: max-width özelliği elemanın en fazla ne kadar genişleyebileceğini belirler; duyarlı tasarımın temel araçlarındandır.
+Sık kullanılan değerler: px, %, rem, ch, none.
+Örnek:
+.container { max-width: 1200px; margin: 0 auto; }
+
+Soru: min-width özelliği ne işe yarar?
+Cevap: min-width özelliği elemanın en az genişliğini belirler. Flex öğelerinde taşmayı önlemek için min-width: 0 sık kullanılır.
+Sık kullanılan değerler: px, %, 0.
+Örnek:
+.btn { min-width: 120px; }
+
+Soru: CSS'te min-width nedir?
+Cevap: min-width özelliği elemanın en az genişliğini belirler. Flex öğelerinde taşmayı önlemek için min-width: 0 sık kullanılır.
+Sık kullanılan değerler: px, %, 0.
+Örnek:
+.btn { min-width: 120px; }
+
+Soru: min-width nasıl kullanılır?
+Cevap: min-width özelliği elemanın en az genişliğini belirler. Flex öğelerinde taşmayı önlemek için min-width: 0 sık kullanılır.
+Sık kullanılan değerler: px, %, 0.
+Örnek:
+.btn { min-width: 120px; }
+
+Soru: max-height özelliği ne işe yarar?
+Cevap: max-height özelliği elemanın en fazla yüksekliğini belirler; overflow ile birlikte kaydırılabilir alanlar yapılır.
+Sık kullanılan değerler: px, vh, none.
+Örnek:
+.liste { max-height: 300px; overflow-y: auto; }
+
+Soru: CSS'te max-height nedir?
+Cevap: max-height özelliği elemanın en fazla yüksekliğini belirler; overflow ile birlikte kaydırılabilir alanlar yapılır.
+Sık kullanılan değerler: px, vh, none.
+Örnek:
+.liste { max-height: 300px; overflow-y: auto; }
+
+Soru: max-height nasıl kullanılır?
+Cevap: max-height özelliği elemanın en fazla yüksekliğini belirler; overflow ile birlikte kaydırılabilir alanlar yapılır.
+Sık kullanılan değerler: px, vh, none.
+Örnek:
+.liste { max-height: 300px; overflow-y: auto; }
+
+Soru: min-height özelliği ne işe yarar?
+Cevap: min-height özelliği elemanın en az yüksekliğini belirler; içerik büyürse eleman da büyür.
+Sık kullanılan değerler: px, vh, 100vh.
+Örnek:
+.sayfa { min-height: 100vh; }
+
+Soru: CSS'te min-height nedir?
+Cevap: min-height özelliği elemanın en az yüksekliğini belirler; içerik büyürse eleman da büyür.
+Sık kullanılan değerler: px, vh, 100vh.
+Örnek:
+.sayfa { min-height: 100vh; }
+
+Soru: min-height nasıl kullanılır?
+Cevap: min-height özelliği elemanın en az yüksekliğini belirler; içerik büyürse eleman da büyür.
+Sık kullanılan değerler: px, vh, 100vh.
+Örnek:
+.sayfa { min-height: 100vh; }
+
+Soru: margin özelliği ne işe yarar?
+Cevap: margin özelliği elemanın dışındaki boşluğu belirler. auto değeri yatay ortalamada kullanılır.
+Sık kullanılan değerler: px, rem, %, auto; 1-4 değer.
+Örnek:
+.kart { margin: 0 auto 24px; }
+
+Soru: CSS'te margin nedir?
+Cevap: margin özelliği elemanın dışındaki boşluğu belirler. auto değeri yatay ortalamada kullanılır.
+Sık kullanılan değerler: px, rem, %, auto; 1-4 değer.
+Örnek:
+.kart { margin: 0 auto 24px; }
+
+Soru: margin nasıl kullanılır?
+Cevap: margin özelliği elemanın dışındaki boşluğu belirler. auto değeri yatay ortalamada kullanılır.
+Sık kullanılan değerler: px, rem, %, auto; 1-4 değer.
+Örnek:
+.kart { margin: 0 auto 24px; }
+
+Soru: padding özelliği ne işe yarar?
+Cevap: padding özelliği elemanın içeriği ile kenarlığı arasındaki iç boşluğu belirler.
+Sık kullanılan değerler: px, rem, %; 1-4 değer.
+Örnek:
+.btn { padding: 12px 24px; }
+
+Soru: CSS'te padding nedir?
+Cevap: padding özelliği elemanın içeriği ile kenarlığı arasındaki iç boşluğu belirler.
+Sık kullanılan değerler: px, rem, %; 1-4 değer.
+Örnek:
+.btn { padding: 12px 24px; }
+
+Soru: padding nasıl kullanılır?
+Cevap: padding özelliği elemanın içeriği ile kenarlığı arasındaki iç boşluğu belirler.
+Sık kullanılan değerler: px, rem, %; 1-4 değer.
+Örnek:
+.btn { padding: 12px 24px; }
+
+Soru: border özelliği ne işe yarar?
+Cevap: border özelliği kenarlığın kalınlığını, stilini ve rengini tek satırda belirler.
+Sık kullanılan değerler: kalınlık stil renk; solid, dashed, dotted, none.
+Örnek:
+.kutu { border: 1px solid #e5e7eb; }
+
+Soru: CSS'te border nedir?
+Cevap: border özelliği kenarlığın kalınlığını, stilini ve rengini tek satırda belirler.
+Sık kullanılan değerler: kalınlık stil renk; solid, dashed, dotted, none.
+Örnek:
+.kutu { border: 1px solid #e5e7eb; }
+
+Soru: border nasıl kullanılır?
+Cevap: border özelliği kenarlığın kalınlığını, stilini ve rengini tek satırda belirler.
+Sık kullanılan değerler: kalınlık stil renk; solid, dashed, dotted, none.
+Örnek:
+.kutu { border: 1px solid #e5e7eb; }
+
+Soru: border-radius özelliği ne işe yarar?
+Cevap: border-radius özelliği köşeleri yuvarlar. 50% değeri kare elemanı daireye çevirir.
+Sık kullanılan değerler: px, %, rem; köşe başına ayrı değer.
+Örnek:
+.avatar { border-radius: 50%; }
+
+Soru: CSS'te border-radius nedir?
+Cevap: border-radius özelliği köşeleri yuvarlar. 50% değeri kare elemanı daireye çevirir.
+Sık kullanılan değerler: px, %, rem; köşe başına ayrı değer.
+Örnek:
+.avatar { border-radius: 50%; }
+
+Soru: border-radius nasıl kullanılır?
+Cevap: border-radius özelliği köşeleri yuvarlar. 50% değeri kare elemanı daireye çevirir.
+Sık kullanılan değerler: px, %, rem; köşe başına ayrı değer.
+Örnek:
+.avatar { border-radius: 50%; }
+
+Soru: outline özelliği ne işe yarar?
+Cevap: outline özelliği kenarlığın dışında, yer kaplamayan bir çerçeve çizer; odak göstergesi için kullanılır.
+Sık kullanılan değerler: kalınlık stil renk, none.
+Örnek:
+button:focus-visible { outline: 3px solid #4f46e5; }
+
+Soru: CSS'te outline nedir?
+Cevap: outline özelliği kenarlığın dışında, yer kaplamayan bir çerçeve çizer; odak göstergesi için kullanılır.
+Sık kullanılan değerler: kalınlık stil renk, none.
+Örnek:
+button:focus-visible { outline: 3px solid #4f46e5; }
+
+Soru: outline nasıl kullanılır?
+Cevap: outline özelliği kenarlığın dışında, yer kaplamayan bir çerçeve çizer; odak göstergesi için kullanılır.
+Sık kullanılan değerler: kalınlık stil renk, none.
+Örnek:
+button:focus-visible { outline: 3px solid #4f46e5; }
+
+Soru: outline-offset özelliği ne işe yarar?
+Cevap: outline-offset özelliği outline ile eleman arasındaki boşluğu belirler.
+Sık kullanılan değerler: px.
+Örnek:
+a:focus-visible { outline-offset: 3px; }
+
+Soru: CSS'te outline-offset nedir?
+Cevap: outline-offset özelliği outline ile eleman arasındaki boşluğu belirler.
+Sık kullanılan değerler: px.
+Örnek:
+a:focus-visible { outline-offset: 3px; }
+
+Soru: outline-offset nasıl kullanılır?
+Cevap: outline-offset özelliği outline ile eleman arasındaki boşluğu belirler.
+Sık kullanılan değerler: px.
+Örnek:
+a:focus-visible { outline-offset: 3px; }
+
+Soru: box-shadow özelliği ne işe yarar?
+Cevap: box-shadow özelliği kutuya gölge ekler; inset ile iç gölge yapılır.
+Sık kullanılan değerler: yatay dikey bulanıklık yayılma renk.
+Örnek:
+.kart { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+Soru: CSS'te box-shadow nedir?
+Cevap: box-shadow özelliği kutuya gölge ekler; inset ile iç gölge yapılır.
+Sık kullanılan değerler: yatay dikey bulanıklık yayılma renk.
+Örnek:
+.kart { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+Soru: box-shadow nasıl kullanılır?
+Cevap: box-shadow özelliği kutuya gölge ekler; inset ile iç gölge yapılır.
+Sık kullanılan değerler: yatay dikey bulanıklık yayılma renk.
+Örnek:
+.kart { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+Soru: box-sizing özelliği ne işe yarar?
+Cevap: box-sizing özelliği width ve height değerlerinin padding ve border'ı kapsayıp kapsamayacağını belirler.
+Sık kullanılan değerler: content-box, border-box.
+Örnek:
+*, *::before, *::after { box-sizing: border-box; }
+
+Soru: CSS'te box-sizing nedir?
+Cevap: box-sizing özelliği width ve height değerlerinin padding ve border'ı kapsayıp kapsamayacağını belirler.
+Sık kullanılan değerler: content-box, border-box.
+Örnek:
+*, *::before, *::after { box-sizing: border-box; }
+
+Soru: box-sizing nasıl kullanılır?
+Cevap: box-sizing özelliği width ve height değerlerinin padding ve border'ı kapsayıp kapsamayacağını belirler.
+Sık kullanılan değerler: content-box, border-box.
+Örnek:
+*, *::before, *::after { box-sizing: border-box; }
+
+Soru: display özelliği ne işe yarar?
+Cevap: display özelliği elemanın nasıl görüntüleneceğini ve çocuklarını nasıl yerleştireceğini belirler.
+Sık kullanılan değerler: block, inline, inline-block, flex, grid, none.
+Örnek:
+.menu { display: flex; }
+
+Soru: CSS'te display nedir?
+Cevap: display özelliği elemanın nasıl görüntüleneceğini ve çocuklarını nasıl yerleştireceğini belirler.
+Sık kullanılan değerler: block, inline, inline-block, flex, grid, none.
+Örnek:
+.menu { display: flex; }
+
+Soru: display nasıl kullanılır?
+Cevap: display özelliği elemanın nasıl görüntüleneceğini ve çocuklarını nasıl yerleştireceğini belirler.
+Sık kullanılan değerler: block, inline, inline-block, flex, grid, none.
+Örnek:
+.menu { display: flex; }
+
+Soru: position özelliği ne işe yarar?
+Cevap: position özelliği elemanın konumlandırma yöntemini belirler.
+Sık kullanılan değerler: static, relative, absolute, fixed, sticky.
+Örnek:
+.rozet { position: absolute; top: 8px; right: 8px; }
+
+Soru: CSS'te position nedir?
+Cevap: position özelliği elemanın konumlandırma yöntemini belirler.
+Sık kullanılan değerler: static, relative, absolute, fixed, sticky.
+Örnek:
+.rozet { position: absolute; top: 8px; right: 8px; }
+
+Soru: position nasıl kullanılır?
+Cevap: position özelliği elemanın konumlandırma yöntemini belirler.
+Sık kullanılan değerler: static, relative, absolute, fixed, sticky.
+Örnek:
+.rozet { position: absolute; top: 8px; right: 8px; }
+
+Soru: top özelliği ne işe yarar?
+Cevap: top özelliği konumlandırılmış elemanın üstten uzaklığını belirler; right, bottom ve left de benzer çalışır.
+Sık kullanılan değerler: px, %, rem, auto.
+Örnek:
+.header { position: sticky; top: 0; }
+
+Soru: CSS'te top nedir?
+Cevap: top özelliği konumlandırılmış elemanın üstten uzaklığını belirler; right, bottom ve left de benzer çalışır.
+Sık kullanılan değerler: px, %, rem, auto.
+Örnek:
+.header { position: sticky; top: 0; }
+
+Soru: top nasıl kullanılır?
+Cevap: top özelliği konumlandırılmış elemanın üstten uzaklığını belirler; right, bottom ve left de benzer çalışır.
+Sık kullanılan değerler: px, %, rem, auto.
+Örnek:
+.header { position: sticky; top: 0; }
+
+Soru: inset özelliği ne işe yarar?
+Cevap: inset özelliği top, right, bottom ve left değerlerini tek satırda verir.
+Sık kullanılan değerler: 0, px, %; 1-4 değer.
+Örnek:
+.kaplama { position: absolute; inset: 0; }
+
+Soru: CSS'te inset nedir?
+Cevap: inset özelliği top, right, bottom ve left değerlerini tek satırda verir.
+Sık kullanılan değerler: 0, px, %; 1-4 değer.
+Örnek:
+.kaplama { position: absolute; inset: 0; }
+
+Soru: inset nasıl kullanılır?
+Cevap: inset özelliği top, right, bottom ve left değerlerini tek satırda verir.
+Sık kullanılan değerler: 0, px, %; 1-4 değer.
+Örnek:
+.kaplama { position: absolute; inset: 0; }
+
+Soru: z-index özelliği ne işe yarar?
+Cevap: z-index özelliği üst üste binen konumlandırılmış elemanların sırasını belirler; büyük değer öndedir.
+Sık kullanılan değerler: tam sayılar, auto.
+Örnek:
+.modal { position: fixed; z-index: 1000; }
+
+Soru: CSS'te z-index nedir?
+Cevap: z-index özelliği üst üste binen konumlandırılmış elemanların sırasını belirler; büyük değer öndedir.
+Sık kullanılan değerler: tam sayılar, auto.
+Örnek:
+.modal { position: fixed; z-index: 1000; }
+
+Soru: z-index nasıl kullanılır?
+Cevap: z-index özelliği üst üste binen konumlandırılmış elemanların sırasını belirler; büyük değer öndedir.
+Sık kullanılan değerler: tam sayılar, auto.
+Örnek:
+.modal { position: fixed; z-index: 1000; }
+
+Soru: float özelliği ne işe yarar?
+Cevap: float özelliği elemanı sola veya sağa yaslayıp metnin etrafından akmasını sağlar. Sayfa düzeni için artık Flexbox ve Grid kullanılır.
+Sık kullanılan değerler: left, right, none.
+Örnek:
+img.sol { float: left; margin-right: 16px; }
+
+Soru: CSS'te float nedir?
+Cevap: float özelliği elemanı sola veya sağa yaslayıp metnin etrafından akmasını sağlar. Sayfa düzeni için artık Flexbox ve Grid kullanılır.
+Sık kullanılan değerler: left, right, none.
+Örnek:
+img.sol { float: left; margin-right: 16px; }
+
+Soru: float nasıl kullanılır?
+Cevap: float özelliği elemanı sola veya sağa yaslayıp metnin etrafından akmasını sağlar. Sayfa düzeni için artık Flexbox ve Grid kullanılır.
+Sık kullanılan değerler: left, right, none.
+Örnek:
+img.sol { float: left; margin-right: 16px; }
+
+Soru: clear özelliği ne işe yarar?
+Cevap: clear özelliği elemanın float edilmiş elemanların yanına gelmesini engeller.
+Sık kullanılan değerler: left, right, both, none.
+Örnek:
+.temizle { clear: both; }
+
+Soru: CSS'te clear nedir?
+Cevap: clear özelliği elemanın float edilmiş elemanların yanına gelmesini engeller.
+Sık kullanılan değerler: left, right, both, none.
+Örnek:
+.temizle { clear: both; }
+
+Soru: clear nasıl kullanılır?
+Cevap: clear özelliği elemanın float edilmiş elemanların yanına gelmesini engeller.
+Sık kullanılan değerler: left, right, both, none.
+Örnek:
+.temizle { clear: both; }
+
+Soru: overflow özelliği ne işe yarar?
+Cevap: overflow özelliği taşan içeriğin nasıl davranacağını belirler.
+Sık kullanılan değerler: visible, hidden, scroll, auto, clip.
+Örnek:
+.tablo-alani { overflow-x: auto; }
+
+Soru: CSS'te overflow nedir?
+Cevap: overflow özelliği taşan içeriğin nasıl davranacağını belirler.
+Sık kullanılan değerler: visible, hidden, scroll, auto, clip.
+Örnek:
+.tablo-alani { overflow-x: auto; }
+
+Soru: overflow nasıl kullanılır?
+Cevap: overflow özelliği taşan içeriğin nasıl davranacağını belirler.
+Sık kullanılan değerler: visible, hidden, scroll, auto, clip.
+Örnek:
+.tablo-alani { overflow-x: auto; }
+
+Soru: visibility özelliği ne işe yarar?
+Cevap: visibility özelliği elemanı gizler ama yerini korur.
+Sık kullanılan değerler: visible, hidden, collapse.
+Örnek:
+.gizli { visibility: hidden; }
+
+Soru: CSS'te visibility nedir?
+Cevap: visibility özelliği elemanı gizler ama yerini korur.
+Sık kullanılan değerler: visible, hidden, collapse.
+Örnek:
+.gizli { visibility: hidden; }
+
+Soru: visibility nasıl kullanılır?
+Cevap: visibility özelliği elemanı gizler ama yerini korur.
+Sık kullanılan değerler: visible, hidden, collapse.
+Örnek:
+.gizli { visibility: hidden; }
+
+Soru: opacity özelliği ne işe yarar?
+Cevap: opacity özelliği elemanın saydamlığını belirler; 0 tamamen şeffaf, 1 tamamen opaktır.
+Sık kullanılan değerler: 0 ile 1 arası sayı.
+Örnek:
+.soluk { opacity: 0.5; }
+
+Soru: CSS'te opacity nedir?
+Cevap: opacity özelliği elemanın saydamlığını belirler; 0 tamamen şeffaf, 1 tamamen opaktır.
+Sık kullanılan değerler: 0 ile 1 arası sayı.
+Örnek:
+.soluk { opacity: 0.5; }
+
+Soru: opacity nasıl kullanılır?
+Cevap: opacity özelliği elemanın saydamlığını belirler; 0 tamamen şeffaf, 1 tamamen opaktır.
+Sık kullanılan değerler: 0 ile 1 arası sayı.
+Örnek:
+.soluk { opacity: 0.5; }
+
+Soru: cursor özelliği ne işe yarar?
+Cevap: cursor özelliği fare imlecinin görünümünü belirler.
+Sık kullanılan değerler: pointer, default, not-allowed, text, move, grab.
+Örnek:
+.tiklanabilir { cursor: pointer; }
+
+Soru: CSS'te cursor nedir?
+Cevap: cursor özelliği fare imlecinin görünümünü belirler.
+Sık kullanılan değerler: pointer, default, not-allowed, text, move, grab.
+Örnek:
+.tiklanabilir { cursor: pointer; }
+
+Soru: cursor nasıl kullanılır?
+Cevap: cursor özelliği fare imlecinin görünümünü belirler.
+Sık kullanılan değerler: pointer, default, not-allowed, text, move, grab.
+Örnek:
+.tiklanabilir { cursor: pointer; }
+
+Soru: pointer-events özelliği ne işe yarar?
+Cevap: pointer-events özelliği elemanın fare olaylarına tepki verip vermeyeceğini belirler.
+Sık kullanılan değerler: auto, none.
+Örnek:
+.devre-disi { pointer-events: none; opacity: .5; }
+
+Soru: CSS'te pointer-events nedir?
+Cevap: pointer-events özelliği elemanın fare olaylarına tepki verip vermeyeceğini belirler.
+Sık kullanılan değerler: auto, none.
+Örnek:
+.devre-disi { pointer-events: none; opacity: .5; }
+
+Soru: pointer-events nasıl kullanılır?
+Cevap: pointer-events özelliği elemanın fare olaylarına tepki verip vermeyeceğini belirler.
+Sık kullanılan değerler: auto, none.
+Örnek:
+.devre-disi { pointer-events: none; opacity: .5; }
+
+Soru: user-select özelliği ne işe yarar?
+Cevap: user-select özelliği kullanıcının metni seçip seçemeyeceğini belirler.
+Sık kullanılan değerler: auto, none, all, text.
+Örnek:
+.btn { user-select: none; }
+
+Soru: CSS'te user-select nedir?
+Cevap: user-select özelliği kullanıcının metni seçip seçemeyeceğini belirler.
+Sık kullanılan değerler: auto, none, all, text.
+Örnek:
+.btn { user-select: none; }
+
+Soru: user-select nasıl kullanılır?
+Cevap: user-select özelliği kullanıcının metni seçip seçemeyeceğini belirler.
+Sık kullanılan değerler: auto, none, all, text.
+Örnek:
+.btn { user-select: none; }
+
+Soru: list-style özelliği ne işe yarar?
+Cevap: list-style özelliği liste işaretlerinin türünü, konumunu ve resmini belirler.
+Sık kullanılan değerler: none, disc, circle, square, decimal.
+Örnek:
+ul.menu { list-style: none; padding: 0; }
+
+Soru: CSS'te list-style nedir?
+Cevap: list-style özelliği liste işaretlerinin türünü, konumunu ve resmini belirler.
+Sık kullanılan değerler: none, disc, circle, square, decimal.
+Örnek:
+ul.menu { list-style: none; padding: 0; }
+
+Soru: list-style nasıl kullanılır?
+Cevap: list-style özelliği liste işaretlerinin türünü, konumunu ve resmini belirler.
+Sık kullanılan değerler: none, disc, circle, square, decimal.
+Örnek:
+ul.menu { list-style: none; padding: 0; }
+
+Soru: flex-direction özelliği ne işe yarar?
+Cevap: flex-direction özelliği flex kapsayıcıdaki öğelerin hangi yönde dizileceğini belirler.
+Sık kullanılan değerler: row, row-reverse, column, column-reverse.
+Örnek:
+.dikey { display: flex; flex-direction: column; }
+
+Soru: CSS'te flex-direction nedir?
+Cevap: flex-direction özelliği flex kapsayıcıdaki öğelerin hangi yönde dizileceğini belirler.
+Sık kullanılan değerler: row, row-reverse, column, column-reverse.
+Örnek:
+.dikey { display: flex; flex-direction: column; }
+
+Soru: flex-direction nasıl kullanılır?
+Cevap: flex-direction özelliği flex kapsayıcıdaki öğelerin hangi yönde dizileceğini belirler.
+Sık kullanılan değerler: row, row-reverse, column, column-reverse.
+Örnek:
+.dikey { display: flex; flex-direction: column; }
+
+Soru: justify-content özelliği ne işe yarar?
+Cevap: justify-content özelliği flex veya grid öğelerini ana eksende hizalar ve aralarındaki boşluğu dağıtır.
+Sık kullanılan değerler: flex-start, center, flex-end, space-between, space-around, space-evenly.
+Örnek:
+.navbar { display: flex; justify-content: space-between; }
+
+Soru: CSS'te justify-content nedir?
+Cevap: justify-content özelliği flex veya grid öğelerini ana eksende hizalar ve aralarındaki boşluğu dağıtır.
+Sık kullanılan değerler: flex-start, center, flex-end, space-between, space-around, space-evenly.
+Örnek:
+.navbar { display: flex; justify-content: space-between; }
+
+Soru: justify-content nasıl kullanılır?
+Cevap: justify-content özelliği flex veya grid öğelerini ana eksende hizalar ve aralarındaki boşluğu dağıtır.
+Sık kullanılan değerler: flex-start, center, flex-end, space-between, space-around, space-evenly.
+Örnek:
+.navbar { display: flex; justify-content: space-between; }
+
+Soru: align-items özelliği ne işe yarar?
+Cevap: align-items özelliği flex veya grid öğelerini çapraz eksende hizalar.
+Sık kullanılan değerler: stretch, center, flex-start, flex-end, baseline.
+Örnek:
+.satir { display: flex; align-items: center; }
+
+Soru: CSS'te align-items nedir?
+Cevap: align-items özelliği flex veya grid öğelerini çapraz eksende hizalar.
+Sık kullanılan değerler: stretch, center, flex-start, flex-end, baseline.
+Örnek:
+.satir { display: flex; align-items: center; }
+
+Soru: align-items nasıl kullanılır?
+Cevap: align-items özelliği flex veya grid öğelerini çapraz eksende hizalar.
+Sık kullanılan değerler: stretch, center, flex-start, flex-end, baseline.
+Örnek:
+.satir { display: flex; align-items: center; }
+
+Soru: align-self özelliği ne işe yarar?
+Cevap: align-self özelliği tek bir flex veya grid öğesinin çapraz eksen hizasını değiştirir.
+Sık kullanılan değerler: auto, center, flex-start, flex-end, stretch.
+Örnek:
+.ozel { align-self: flex-end; }
+
+Soru: CSS'te align-self nedir?
+Cevap: align-self özelliği tek bir flex veya grid öğesinin çapraz eksen hizasını değiştirir.
+Sık kullanılan değerler: auto, center, flex-start, flex-end, stretch.
+Örnek:
+.ozel { align-self: flex-end; }
+
+Soru: align-self nasıl kullanılır?
+Cevap: align-self özelliği tek bir flex veya grid öğesinin çapraz eksen hizasını değiştirir.
+Sık kullanılan değerler: auto, center, flex-start, flex-end, stretch.
+Örnek:
+.ozel { align-self: flex-end; }
+
+Soru: align-content özelliği ne işe yarar?
+Cevap: align-content özelliği birden fazla satıra yayılmış flex veya grid içeriğinin satırlarını hizalar.
+Sık kullanılan değerler: flex-start, center, space-between, stretch.
+Örnek:
+.galeri { display: flex; flex-wrap: wrap; align-content: flex-start; }
+
+Soru: CSS'te align-content nedir?
+Cevap: align-content özelliği birden fazla satıra yayılmış flex veya grid içeriğinin satırlarını hizalar.
+Sık kullanılan değerler: flex-start, center, space-between, stretch.
+Örnek:
+.galeri { display: flex; flex-wrap: wrap; align-content: flex-start; }
+
+Soru: align-content nasıl kullanılır?
+Cevap: align-content özelliği birden fazla satıra yayılmış flex veya grid içeriğinin satırlarını hizalar.
+Sık kullanılan değerler: flex-start, center, space-between, stretch.
+Örnek:
+.galeri { display: flex; flex-wrap: wrap; align-content: flex-start; }
+
+Soru: flex-wrap özelliği ne işe yarar?
+Cevap: flex-wrap özelliği flex öğelerinin sığmadığında alt satıra geçip geçmeyeceğini belirler.
+Sık kullanılan değerler: nowrap, wrap, wrap-reverse.
+Örnek:
+.etiketler { display: flex; flex-wrap: wrap; gap: 8px; }
+
+Soru: CSS'te flex-wrap nedir?
+Cevap: flex-wrap özelliği flex öğelerinin sığmadığında alt satıra geçip geçmeyeceğini belirler.
+Sık kullanılan değerler: nowrap, wrap, wrap-reverse.
+Örnek:
+.etiketler { display: flex; flex-wrap: wrap; gap: 8px; }
+
+Soru: flex-wrap nasıl kullanılır?
+Cevap: flex-wrap özelliği flex öğelerinin sığmadığında alt satıra geçip geçmeyeceğini belirler.
+Sık kullanılan değerler: nowrap, wrap, wrap-reverse.
+Örnek:
+.etiketler { display: flex; flex-wrap: wrap; gap: 8px; }
+
+Soru: flex özelliği ne işe yarar?
+Cevap: flex özelliği flex-grow, flex-shrink ve flex-basis özelliklerinin kısa yazımıdır.
+Sık kullanılan değerler: 1, auto, none, 0 0 200px.
+Örnek:
+.sutun { flex: 1; }
+
+Soru: CSS'te flex nedir?
+Cevap: flex özelliği flex-grow, flex-shrink ve flex-basis özelliklerinin kısa yazımıdır.
+Sık kullanılan değerler: 1, auto, none, 0 0 200px.
+Örnek:
+.sutun { flex: 1; }
+
+Soru: flex nasıl kullanılır?
+Cevap: flex özelliği flex-grow, flex-shrink ve flex-basis özelliklerinin kısa yazımıdır.
+Sık kullanılan değerler: 1, auto, none, 0 0 200px.
+Örnek:
+.sutun { flex: 1; }
+
+Soru: flex-grow özelliği ne işe yarar?
+Cevap: flex-grow özelliği flex öğesinin boş alandan ne oranda pay alacağını belirler.
+Sık kullanılan değerler: 0, 1, 2....
+Örnek:
+.icerik { flex-grow: 1; }
+
+Soru: CSS'te flex-grow nedir?
+Cevap: flex-grow özelliği flex öğesinin boş alandan ne oranda pay alacağını belirler.
+Sık kullanılan değerler: 0, 1, 2....
+Örnek:
+.icerik { flex-grow: 1; }
+
+Soru: flex-grow nasıl kullanılır?
+Cevap: flex-grow özelliği flex öğesinin boş alandan ne oranda pay alacağını belirler.
+Sık kullanılan değerler: 0, 1, 2....
+Örnek:
+.icerik { flex-grow: 1; }
+
+Soru: flex-shrink özelliği ne işe yarar?
+Cevap: flex-shrink özelliği yer yetmediğinde flex öğesinin ne oranda küçüleceğini belirler; 0 küçülmez.
+Sık kullanılan değerler: 0, 1....
+Örnek:
+.logo { flex-shrink: 0; }
+
+Soru: CSS'te flex-shrink nedir?
+Cevap: flex-shrink özelliği yer yetmediğinde flex öğesinin ne oranda küçüleceğini belirler; 0 küçülmez.
+Sık kullanılan değerler: 0, 1....
+Örnek:
+.logo { flex-shrink: 0; }
+
+Soru: flex-shrink nasıl kullanılır?
+Cevap: flex-shrink özelliği yer yetmediğinde flex öğesinin ne oranda küçüleceğini belirler; 0 küçülmez.
+Sık kullanılan değerler: 0, 1....
+Örnek:
+.logo { flex-shrink: 0; }
+
+Soru: flex-basis özelliği ne işe yarar?
+Cevap: flex-basis özelliği flex öğesinin başlangıç boyutunu belirler.
+Sık kullanılan değerler: px, %, auto.
+Örnek:
+.kart { flex-basis: 300px; }
+
+Soru: CSS'te flex-basis nedir?
+Cevap: flex-basis özelliği flex öğesinin başlangıç boyutunu belirler.
+Sık kullanılan değerler: px, %, auto.
+Örnek:
+.kart { flex-basis: 300px; }
+
+Soru: flex-basis nasıl kullanılır?
+Cevap: flex-basis özelliği flex öğesinin başlangıç boyutunu belirler.
+Sık kullanılan değerler: px, %, auto.
+Örnek:
+.kart { flex-basis: 300px; }
+
+Soru: order özelliği ne işe yarar?
+Cevap: order özelliği flex veya grid öğesinin görsel sırasını değiştirir; HTML sırası değişmez.
+Sık kullanılan değerler: tam sayılar.
+Örnek:
+.ilk { order: -1; }
+
+Soru: CSS'te order nedir?
+Cevap: order özelliği flex veya grid öğesinin görsel sırasını değiştirir; HTML sırası değişmez.
+Sık kullanılan değerler: tam sayılar.
+Örnek:
+.ilk { order: -1; }
+
+Soru: order nasıl kullanılır?
+Cevap: order özelliği flex veya grid öğesinin görsel sırasını değiştirir; HTML sırası değişmez.
+Sık kullanılan değerler: tam sayılar.
+Örnek:
+.ilk { order: -1; }
+
+Soru: gap özelliği ne işe yarar?
+Cevap: gap özelliği flex ve grid öğeleri arasındaki boşluğu belirler.
+Sık kullanılan değerler: px, rem; satır sütun.
+Örnek:
+.grid { display: grid; gap: 24px; }
+
+Soru: CSS'te gap nedir?
+Cevap: gap özelliği flex ve grid öğeleri arasındaki boşluğu belirler.
+Sık kullanılan değerler: px, rem; satır sütun.
+Örnek:
+.grid { display: grid; gap: 24px; }
+
+Soru: gap nasıl kullanılır?
+Cevap: gap özelliği flex ve grid öğeleri arasındaki boşluğu belirler.
+Sık kullanılan değerler: px, rem; satır sütun.
+Örnek:
+.grid { display: grid; gap: 24px; }
+
+Soru: grid-template-columns özelliği ne işe yarar?
+Cevap: grid-template-columns özelliği grid sütunlarının sayısını ve genişliklerini tanımlar.
+Sık kullanılan değerler: px, fr, repeat(), minmax(), auto-fit.
+Örnek:
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+Soru: CSS'te grid-template-columns nedir?
+Cevap: grid-template-columns özelliği grid sütunlarının sayısını ve genişliklerini tanımlar.
+Sık kullanılan değerler: px, fr, repeat(), minmax(), auto-fit.
+Örnek:
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+Soru: grid-template-columns nasıl kullanılır?
+Cevap: grid-template-columns özelliği grid sütunlarının sayısını ve genişliklerini tanımlar.
+Sık kullanılan değerler: px, fr, repeat(), minmax(), auto-fit.
+Örnek:
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+Soru: grid-template-rows özelliği ne işe yarar?
+Cevap: grid-template-rows özelliği grid satırlarının yüksekliklerini tanımlar.
+Sık kullanılan değerler: auto, fr, px, minmax().
+Örnek:
+body { display: grid; grid-template-rows: auto 1fr auto; }
+
+Soru: CSS'te grid-template-rows nedir?
+Cevap: grid-template-rows özelliği grid satırlarının yüksekliklerini tanımlar.
+Sık kullanılan değerler: auto, fr, px, minmax().
+Örnek:
+body { display: grid; grid-template-rows: auto 1fr auto; }
+
+Soru: grid-template-rows nasıl kullanılır?
+Cevap: grid-template-rows özelliği grid satırlarının yüksekliklerini tanımlar.
+Sık kullanılan değerler: auto, fr, px, minmax().
+Örnek:
+body { display: grid; grid-template-rows: auto 1fr auto; }
+
+Soru: grid-template-areas özelliği ne işe yarar?
+Cevap: grid-template-areas özelliği grid alanlarına isim vererek düzeni görsel olarak tanımlar.
+Sık kullanılan değerler: tırnak içinde alan adları.
+Örnek:
+.sayfa { grid-template-areas: "header header" "sidebar main"; }
+
+Soru: CSS'te grid-template-areas nedir?
+Cevap: grid-template-areas özelliği grid alanlarına isim vererek düzeni görsel olarak tanımlar.
+Sık kullanılan değerler: tırnak içinde alan adları.
+Örnek:
+.sayfa { grid-template-areas: "header header" "sidebar main"; }
+
+Soru: grid-template-areas nasıl kullanılır?
+Cevap: grid-template-areas özelliği grid alanlarına isim vererek düzeni görsel olarak tanımlar.
+Sık kullanılan değerler: tırnak içinde alan adları.
+Örnek:
+.sayfa { grid-template-areas: "header header" "sidebar main"; }
+
+Soru: grid-area özelliği ne işe yarar?
+Cevap: grid-area özelliği öğeyi isimlendirilmiş bir grid alanına yerleştirir.
+Sık kullanılan değerler: alan adı veya satır/sütun çizgileri.
+Örnek:
+main { grid-area: main; }
+
+Soru: CSS'te grid-area nedir?
+Cevap: grid-area özelliği öğeyi isimlendirilmiş bir grid alanına yerleştirir.
+Sık kullanılan değerler: alan adı veya satır/sütun çizgileri.
+Örnek:
+main { grid-area: main; }
+
+Soru: grid-area nasıl kullanılır?
+Cevap: grid-area özelliği öğeyi isimlendirilmiş bir grid alanına yerleştirir.
+Sık kullanılan değerler: alan adı veya satır/sütun çizgileri.
+Örnek:
+main { grid-area: main; }
+
+Soru: grid-column özelliği ne işe yarar?
+Cevap: grid-column özelliği öğenin hangi sütun çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2, 1 / -1.
+Örnek:
+.genis { grid-column: span 2; }
+
+Soru: CSS'te grid-column nedir?
+Cevap: grid-column özelliği öğenin hangi sütun çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2, 1 / -1.
+Örnek:
+.genis { grid-column: span 2; }
+
+Soru: grid-column nasıl kullanılır?
+Cevap: grid-column özelliği öğenin hangi sütun çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2, 1 / -1.
+Örnek:
+.genis { grid-column: span 2; }
+
+Soru: grid-row özelliği ne işe yarar?
+Cevap: grid-row özelliği öğenin hangi satır çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2.
+Örnek:
+.uzun { grid-row: span 2; }
+
+Soru: CSS'te grid-row nedir?
+Cevap: grid-row özelliği öğenin hangi satır çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2.
+Örnek:
+.uzun { grid-row: span 2; }
+
+Soru: grid-row nasıl kullanılır?
+Cevap: grid-row özelliği öğenin hangi satır çizgileri arasında yer alacağını belirler.
+Sık kullanılan değerler: 1 / 3, span 2.
+Örnek:
+.uzun { grid-row: span 2; }
+
+Soru: place-items özelliği ne işe yarar?
+Cevap: place-items özelliği align-items ve justify-items özelliklerinin kısa yazımıdır; grid ile ortalamada çok kullanılır.
+Sık kullanılan değerler: center, start, end, stretch.
+Örnek:
+.ortala { display: grid; place-items: center; }
+
+Soru: CSS'te place-items nedir?
+Cevap: place-items özelliği align-items ve justify-items özelliklerinin kısa yazımıdır; grid ile ortalamada çok kullanılır.
+Sık kullanılan değerler: center, start, end, stretch.
+Örnek:
+.ortala { display: grid; place-items: center; }
+
+Soru: place-items nasıl kullanılır?
+Cevap: place-items özelliği align-items ve justify-items özelliklerinin kısa yazımıdır; grid ile ortalamada çok kullanılır.
+Sık kullanılan değerler: center, start, end, stretch.
+Örnek:
+.ortala { display: grid; place-items: center; }
+
+Soru: transition özelliği ne işe yarar?
+Cevap: transition özelliği özellik değişimlerinin yumuşak bir geçişle olmasını sağlar.
+Sık kullanılan değerler: özellik süre zamanlama gecikme.
+Örnek:
+.btn { transition: background-color .2s ease, transform .2s ease; }
+
+Soru: CSS'te transition nedir?
+Cevap: transition özelliği özellik değişimlerinin yumuşak bir geçişle olmasını sağlar.
+Sık kullanılan değerler: özellik süre zamanlama gecikme.
+Örnek:
+.btn { transition: background-color .2s ease, transform .2s ease; }
+
+Soru: transition nasıl kullanılır?
+Cevap: transition özelliği özellik değişimlerinin yumuşak bir geçişle olmasını sağlar.
+Sık kullanılan değerler: özellik süre zamanlama gecikme.
+Örnek:
+.btn { transition: background-color .2s ease, transform .2s ease; }
+
+Soru: transform özelliği ne işe yarar?
+Cevap: transform özelliği elemanı taşır, döndürür, ölçekler veya eğer; akışı etkilemez ve animasyonlarda performanslıdır.
+Sık kullanılan değerler: translate(), rotate(), scale(), skew().
+Örnek:
+.kart:hover { transform: translateY(-4px) scale(1.02); }
+
+Soru: CSS'te transform nedir?
+Cevap: transform özelliği elemanı taşır, döndürür, ölçekler veya eğer; akışı etkilemez ve animasyonlarda performanslıdır.
+Sık kullanılan değerler: translate(), rotate(), scale(), skew().
+Örnek:
+.kart:hover { transform: translateY(-4px) scale(1.02); }
+
+Soru: transform nasıl kullanılır?
+Cevap: transform özelliği elemanı taşır, döndürür, ölçekler veya eğer; akışı etkilemez ve animasyonlarda performanslıdır.
+Sık kullanılan değerler: translate(), rotate(), scale(), skew().
+Örnek:
+.kart:hover { transform: translateY(-4px) scale(1.02); }
+
+Soru: transform-origin özelliği ne işe yarar?
+Cevap: transform-origin özelliği dönüşümün merkez noktasını belirler.
+Sık kullanılan değerler: center, top left, yüzdeler.
+Örnek:
+.ibre { transform-origin: bottom center; }
+
+Soru: CSS'te transform-origin nedir?
+Cevap: transform-origin özelliği dönüşümün merkez noktasını belirler.
+Sık kullanılan değerler: center, top left, yüzdeler.
+Örnek:
+.ibre { transform-origin: bottom center; }
+
+Soru: transform-origin nasıl kullanılır?
+Cevap: transform-origin özelliği dönüşümün merkez noktasını belirler.
+Sık kullanılan değerler: center, top left, yüzdeler.
+Örnek:
+.ibre { transform-origin: bottom center; }
+
+Soru: animation özelliği ne işe yarar?
+Cevap: animation özelliği @keyframes ile tanımlanan animasyonu elemana uygular.
+Sık kullanılan değerler: ad süre zamanlama gecikme tekrar yön.
+Örnek:
+.yukleniyor { animation: don 1s linear infinite; }
+
+Soru: CSS'te animation nedir?
+Cevap: animation özelliği @keyframes ile tanımlanan animasyonu elemana uygular.
+Sık kullanılan değerler: ad süre zamanlama gecikme tekrar yön.
+Örnek:
+.yukleniyor { animation: don 1s linear infinite; }
+
+Soru: animation nasıl kullanılır?
+Cevap: animation özelliği @keyframes ile tanımlanan animasyonu elemana uygular.
+Sık kullanılan değerler: ad süre zamanlama gecikme tekrar yön.
+Örnek:
+.yukleniyor { animation: don 1s linear infinite; }
+
+Soru: filter özelliği ne işe yarar?
+Cevap: filter özelliği elemana bulanıklık, parlaklık, gri ton gibi görsel filtreler uygular.
+Sık kullanılan değerler: blur(), brightness(), grayscale(), contrast(), drop-shadow().
+Örnek:
+img.pasif { filter: grayscale(100%); }
+
+Soru: CSS'te filter nedir?
+Cevap: filter özelliği elemana bulanıklık, parlaklık, gri ton gibi görsel filtreler uygular.
+Sık kullanılan değerler: blur(), brightness(), grayscale(), contrast(), drop-shadow().
+Örnek:
+img.pasif { filter: grayscale(100%); }
+
+Soru: filter nasıl kullanılır?
+Cevap: filter özelliği elemana bulanıklık, parlaklık, gri ton gibi görsel filtreler uygular.
+Sık kullanılan değerler: blur(), brightness(), grayscale(), contrast(), drop-shadow().
+Örnek:
+img.pasif { filter: grayscale(100%); }
+
+Soru: backdrop-filter özelliği ne işe yarar?
+Cevap: backdrop-filter özelliği elemanın arkasında kalan alana filtre uygular; buzlu cam efekti için kullanılır.
+Sık kullanılan değerler: blur(), saturate().
+Örnek:
+.cam { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); }
+
+Soru: CSS'te backdrop-filter nedir?
+Cevap: backdrop-filter özelliği elemanın arkasında kalan alana filtre uygular; buzlu cam efekti için kullanılır.
+Sık kullanılan değerler: blur(), saturate().
+Örnek:
+.cam { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); }
+
+Soru: backdrop-filter nasıl kullanılır?
+Cevap: backdrop-filter özelliği elemanın arkasında kalan alana filtre uygular; buzlu cam efekti için kullanılır.
+Sık kullanılan değerler: blur(), saturate().
+Örnek:
+.cam { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); }
+
+Soru: object-fit özelliği ne işe yarar?
+Cevap: object-fit özelliği resim ve videonun kutusuna nasıl sığacağını belirler.
+Sık kullanılan değerler: fill, cover, contain, none, scale-down.
+Örnek:
+.kart img { width: 100%; height: 200px; object-fit: cover; }
+
+Soru: CSS'te object-fit nedir?
+Cevap: object-fit özelliği resim ve videonun kutusuna nasıl sığacağını belirler.
+Sık kullanılan değerler: fill, cover, contain, none, scale-down.
+Örnek:
+.kart img { width: 100%; height: 200px; object-fit: cover; }
+
+Soru: object-fit nasıl kullanılır?
+Cevap: object-fit özelliği resim ve videonun kutusuna nasıl sığacağını belirler.
+Sık kullanılan değerler: fill, cover, contain, none, scale-down.
+Örnek:
+.kart img { width: 100%; height: 200px; object-fit: cover; }
+
+Soru: object-position özelliği ne işe yarar?
+Cevap: object-position özelliği object-fit ile sığdırılan içeriğin konumunu belirler.
+Sık kullanılan değerler: center, top, yüzdeler.
+Örnek:
+img { object-fit: cover; object-position: top; }
+
+Soru: CSS'te object-position nedir?
+Cevap: object-position özelliği object-fit ile sığdırılan içeriğin konumunu belirler.
+Sık kullanılan değerler: center, top, yüzdeler.
+Örnek:
+img { object-fit: cover; object-position: top; }
+
+Soru: object-position nasıl kullanılır?
+Cevap: object-position özelliği object-fit ile sığdırılan içeriğin konumunu belirler.
+Sık kullanılan değerler: center, top, yüzdeler.
+Örnek:
+img { object-fit: cover; object-position: top; }
+
+Soru: aspect-ratio özelliği ne işe yarar?
+Cevap: aspect-ratio özelliği elemanın en-boy oranını sabitler.
+Sık kullanılan değerler: 16 / 9, 4 / 3, 1.
+Örnek:
+.video { aspect-ratio: 16 / 9; width: 100%; }
+
+Soru: CSS'te aspect-ratio nedir?
+Cevap: aspect-ratio özelliği elemanın en-boy oranını sabitler.
+Sık kullanılan değerler: 16 / 9, 4 / 3, 1.
+Örnek:
+.video { aspect-ratio: 16 / 9; width: 100%; }
+
+Soru: aspect-ratio nasıl kullanılır?
+Cevap: aspect-ratio özelliği elemanın en-boy oranını sabitler.
+Sık kullanılan değerler: 16 / 9, 4 / 3, 1.
+Örnek:
+.video { aspect-ratio: 16 / 9; width: 100%; }
+
+Soru: content özelliği ne işe yarar?
+Cevap: content özelliği ::before ve ::after sözde elemanlarına içerik ekler.
+Sık kullanılan değerler: "metin", "", attr(), counter().
+Örnek:
+.yeni::after { content: "Yeni"; }
+
+Soru: CSS'te content nedir?
+Cevap: content özelliği ::before ve ::after sözde elemanlarına içerik ekler.
+Sık kullanılan değerler: "metin", "", attr(), counter().
+Örnek:
+.yeni::after { content: "Yeni"; }
+
+Soru: content nasıl kullanılır?
+Cevap: content özelliği ::before ve ::after sözde elemanlarına içerik ekler.
+Sık kullanılan değerler: "metin", "", attr(), counter().
+Örnek:
+.yeni::after { content: "Yeni"; }
+
+Soru: resize özelliği ne işe yarar?
+Cevap: resize özelliği kullanıcının elemanı yeniden boyutlandırıp boyutlandıramayacağını belirler.
+Sık kullanılan değerler: none, both, horizontal, vertical.
+Örnek:
+textarea { resize: vertical; }
+
+Soru: CSS'te resize nedir?
+Cevap: resize özelliği kullanıcının elemanı yeniden boyutlandırıp boyutlandıramayacağını belirler.
+Sık kullanılan değerler: none, both, horizontal, vertical.
+Örnek:
+textarea { resize: vertical; }
+
+Soru: resize nasıl kullanılır?
+Cevap: resize özelliği kullanıcının elemanı yeniden boyutlandırıp boyutlandıramayacağını belirler.
+Sık kullanılan değerler: none, both, horizontal, vertical.
+Örnek:
+textarea { resize: vertical; }
+
+Soru: scroll-behavior özelliği ne işe yarar?
+Cevap: scroll-behavior özelliği kaydırma davranışını belirler; smooth ile yumuşak kaydırma yapılır.
+Sık kullanılan değerler: auto, smooth.
+Örnek:
+html { scroll-behavior: smooth; }
+
+Soru: CSS'te scroll-behavior nedir?
+Cevap: scroll-behavior özelliği kaydırma davranışını belirler; smooth ile yumuşak kaydırma yapılır.
+Sık kullanılan değerler: auto, smooth.
+Örnek:
+html { scroll-behavior: smooth; }
+
+Soru: scroll-behavior nasıl kullanılır?
+Cevap: scroll-behavior özelliği kaydırma davranışını belirler; smooth ile yumuşak kaydırma yapılır.
+Sık kullanılan değerler: auto, smooth.
+Örnek:
+html { scroll-behavior: smooth; }
+
+Soru: scroll-margin-top özelliği ne işe yarar?
+Cevap: scroll-margin-top özelliği bağlantıyla kaydırılan hedefin üstünde boşluk bırakır; sabit header altında kalmayı önler.
+Sık kullanılan değerler: px, rem.
+Örnek:
+section { scroll-margin-top: 80px; }
+
+Soru: CSS'te scroll-margin-top nedir?
+Cevap: scroll-margin-top özelliği bağlantıyla kaydırılan hedefin üstünde boşluk bırakır; sabit header altında kalmayı önler.
+Sık kullanılan değerler: px, rem.
+Örnek:
+section { scroll-margin-top: 80px; }
+
+Soru: scroll-margin-top nasıl kullanılır?
+Cevap: scroll-margin-top özelliği bağlantıyla kaydırılan hedefin üstünde boşluk bırakır; sabit header altında kalmayı önler.
+Sık kullanılan değerler: px, rem.
+Örnek:
+section { scroll-margin-top: 80px; }
+
+Soru: accent-color özelliği ne işe yarar?
+Cevap: accent-color özelliği checkbox, radio ve range gibi form kontrollerinin vurgu rengini değiştirir.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { accent-color: #4f46e5; }
+
+Soru: CSS'te accent-color nedir?
+Cevap: accent-color özelliği checkbox, radio ve range gibi form kontrollerinin vurgu rengini değiştirir.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { accent-color: #4f46e5; }
+
+Soru: accent-color nasıl kullanılır?
+Cevap: accent-color özelliği checkbox, radio ve range gibi form kontrollerinin vurgu rengini değiştirir.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { accent-color: #4f46e5; }
+
+Soru: caret-color özelliği ne işe yarar?
+Cevap: caret-color özelliği metin alanındaki yanıp sönen imlecin rengini belirler.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { caret-color: #4f46e5; }
+
+Soru: CSS'te caret-color nedir?
+Cevap: caret-color özelliği metin alanındaki yanıp sönen imlecin rengini belirler.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { caret-color: #4f46e5; }
+
+Soru: caret-color nasıl kullanılır?
+Cevap: caret-color özelliği metin alanındaki yanıp sönen imlecin rengini belirler.
+Sık kullanılan değerler: renk değerleri.
+Örnek:
+input { caret-color: #4f46e5; }
+
+Soru: table-layout özelliği ne işe yarar?
+Cevap: table-layout özelliği tablo sütun genişliklerinin nasıl hesaplanacağını belirler; fixed hızlı ve öngörülebilirdir.
+Sık kullanılan değerler: auto, fixed.
+Örnek:
+table { table-layout: fixed; width: 100%; }
+
+Soru: CSS'te table-layout nedir?
+Cevap: table-layout özelliği tablo sütun genişliklerinin nasıl hesaplanacağını belirler; fixed hızlı ve öngörülebilirdir.
+Sık kullanılan değerler: auto, fixed.
+Örnek:
+table { table-layout: fixed; width: 100%; }
+
+Soru: table-layout nasıl kullanılır?
+Cevap: table-layout özelliği tablo sütun genişliklerinin nasıl hesaplanacağını belirler; fixed hızlı ve öngörülebilirdir.
+Sık kullanılan değerler: auto, fixed.
+Örnek:
+table { table-layout: fixed; width: 100%; }
+
+Soru: border-collapse özelliği ne işe yarar?
+Cevap: border-collapse özelliği tablo hücre kenarlıklarının birleşip birleşmeyeceğini belirler.
+Sık kullanılan değerler: collapse, separate.
+Örnek:
+table { border-collapse: collapse; }
+
+Soru: CSS'te border-collapse nedir?
+Cevap: border-collapse özelliği tablo hücre kenarlıklarının birleşip birleşmeyeceğini belirler.
+Sık kullanılan değerler: collapse, separate.
+Örnek:
+table { border-collapse: collapse; }
+
+Soru: border-collapse nasıl kullanılır?
+Cevap: border-collapse özelliği tablo hücre kenarlıklarının birleşip birleşmeyeceğini belirler.
+Sık kullanılan değerler: collapse, separate.
+Örnek:
+table { border-collapse: collapse; }
+
+Soru: columns özelliği ne işe yarar?
+Cevap: columns özelliği metni gazete gibi birden fazla sütuna böler.
+Sık kullanılan değerler: sütun sayısı, genişlik.
+Örnek:
+.makale { columns: 2 300px; column-gap: 32px; }
+
+Soru: CSS'te columns nedir?
+Cevap: columns özelliği metni gazete gibi birden fazla sütuna böler.
+Sık kullanılan değerler: sütun sayısı, genişlik.
+Örnek:
+.makale { columns: 2 300px; column-gap: 32px; }
+
+Soru: columns nasıl kullanılır?
+Cevap: columns özelliği metni gazete gibi birden fazla sütuna böler.
+Sık kullanılan değerler: sütun sayısı, genişlik.
+Örnek:
+.makale { columns: 2 300px; column-gap: 32px; }
+
+Soru: mix-blend-mode özelliği ne işe yarar?
+Cevap: mix-blend-mode özelliği elemanın altındaki içerikle renk karışım modunu belirler.
+Sık kullanılan değerler: normal, multiply, screen, overlay, difference.
+Örnek:
+.yazi { mix-blend-mode: difference; }
+
+Soru: CSS'te mix-blend-mode nedir?
+Cevap: mix-blend-mode özelliği elemanın altındaki içerikle renk karışım modunu belirler.
+Sık kullanılan değerler: normal, multiply, screen, overlay, difference.
+Örnek:
+.yazi { mix-blend-mode: difference; }
+
+Soru: mix-blend-mode nasıl kullanılır?
+Cevap: mix-blend-mode özelliği elemanın altındaki içerikle renk karışım modunu belirler.
+Sık kullanılan değerler: normal, multiply, screen, overlay, difference.
+Örnek:
+.yazi { mix-blend-mode: difference; }
+
+Soru: clip-path özelliği ne işe yarar?
+Cevap: clip-path özelliği elemanı belirli bir şekle göre kırpar.
+Sık kullanılan değerler: circle(), polygon(), inset().
+Örnek:
+.ucgen { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+Soru: CSS'te clip-path nedir?
+Cevap: clip-path özelliği elemanı belirli bir şekle göre kırpar.
+Sık kullanılan değerler: circle(), polygon(), inset().
+Örnek:
+.ucgen { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+Soru: clip-path nasıl kullanılır?
+Cevap: clip-path özelliği elemanı belirli bir şekle göre kırpar.
+Sık kullanılan değerler: circle(), polygon(), inset().
+Örnek:
+.ucgen { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+Soru: will-change özelliği ne işe yarar?
+Cevap: will-change özelliği tarayıcıya hangi özelliğin değişeceğini önceden bildirerek animasyonu optimize eder; sadece gerektiğinde kullanılmalıdır.
+Sık kullanılan değerler: transform, opacity.
+Örnek:
+.kayan { will-change: transform; }
+
+Soru: CSS'te will-change nedir?
+Cevap: will-change özelliği tarayıcıya hangi özelliğin değişeceğini önceden bildirerek animasyonu optimize eder; sadece gerektiğinde kullanılmalıdır.
+Sık kullanılan değerler: transform, opacity.
+Örnek:
+.kayan { will-change: transform; }
+
+Soru: will-change nasıl kullanılır?
+Cevap: will-change özelliği tarayıcıya hangi özelliğin değişeceğini önceden bildirerek animasyonu optimize eder; sadece gerektiğinde kullanılmalıdır.
+Sık kullanılan değerler: transform, opacity.
+Örnek:
+.kayan { will-change: transform; }
+
+Soru: container-type özelliği ne işe yarar?
+Cevap: container-type özelliği elemanı container query için kapsayıcı yapar.
+Sık kullanılan değerler: inline-size, size, normal.
+Örnek:
+.kart-alani { container-type: inline-size; }
+
+Soru: CSS'te container-type nedir?
+Cevap: container-type özelliği elemanı container query için kapsayıcı yapar.
+Sık kullanılan değerler: inline-size, size, normal.
+Örnek:
+.kart-alani { container-type: inline-size; }
+
+Soru: container-type nasıl kullanılır?
+Cevap: container-type özelliği elemanı container query için kapsayıcı yapar.
+Sık kullanılan değerler: inline-size, size, normal.
+Örnek:
+.kart-alani { container-type: inline-size; }
