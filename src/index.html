@@ -4,20 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kozalak — Yerel Dil Modeli Stüdyosu</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5v2.2' stroke='%236B4A2B' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M12 3.5c4.6 0 6.6 4 6.2 8.4-.4 4.7-3.4 8.5-6.2 10.1-2.8-1.6-5.8-5.4-6.2-10.1C5.4 7.5 7.4 3.5 12 3.5z' fill='%23B8692E'/%3E%3Cg fill='none' stroke='%23F5E6D8' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 7.6 12 9.8l3.4-2.2M7 11.4l5 3.2 5-3.2M8.4 15.5l3.6 2.4 3.6-2.4M12 9.8v4.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="__FAVICON_URI__">
 <style>/*__STYLE__*/</style>
 </head>
 <body>
 <!-- ================= İKON SETİ ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-logo" viewBox="0 0 24 24">
-    <path d="M12 1.5v2.2" stroke="#6B4A2B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-    <path d="M12 3.5c4.6 0 6.6 4 6.2 8.4-.4 4.7-3.4 8.5-6.2 10.1-2.8-1.6-5.8-5.4-6.2-10.1C5.4 7.5 7.4 3.5 12 3.5z" fill="#B8692E"/>
-    <path d="M12 3.5c4.6 0 6.6 4 6.2 8.4-.4 4.7-3.4 8.5-6.2 10.1z" fill="#000" opacity=".14"/>
-    <g fill="none" stroke="#F5E6D8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8.6 7.6 12 9.8l3.4-2.2M7 11.4l5 3.2 5-3.2M8.4 15.5l3.6 2.4 3.6-2.4M12 9.8v4.8"/>
-    </g>
-  </symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="i-create" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M12 9v6M9 12h6"/></symbol>
   <symbol id="i-library" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
@@ -54,7 +46,7 @@
 <div class="app">
 <!-- ================= BAŞLIK ÇUBUĞU ================= -->
 <header class="titlebar">
-  <svg class="logo"><use href="#i-logo"/></svg>
+  <span class="logo" role="img" aria-label="Kozalak logosu"></span>
   <span class="app-name" data-go="home">Kozalak</span>
   <span class="app-sub">Yerel Dil Modeli Stüdyosu</span>
   <span class="tb-spacer"></span>
@@ -73,7 +65,7 @@
   <!-- ================= BAŞLANGIÇ ================= -->
   <section id="scr-home" class="screen active">
     <div class="start-banner">
-      <svg class="logo"><use href="#i-logo"/></svg>
+      <span class="logo" role="img" aria-label="Kozalak logosu"></span>
       <div>
         <h1>Kozalak<span>Yerel Dil Modeli Stüdyosu</span></h1>
         <p>Kendi verilerinizle, kendi bilgisayarınızda, sıfırdan bir dil modeli eğitin ve onunla sohbet edin.</p>

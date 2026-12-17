@@ -58,7 +58,8 @@ pre { font-family: var(--mono); font-size: .84rem; background: var(--surface); p
   color: #fff; background: linear-gradient(180deg, var(--title-2), var(--title-1));
   border-bottom: 2px solid var(--copper); user-select: none;
 }
-.titlebar .logo { width: 22px; height: 22px; }
+.logo { display: inline-block; flex: none; background: url("__LOGO_URI__") center / contain no-repeat; }
+.titlebar .logo { width: 24px; height: 24px; filter: drop-shadow(0 1px 1px #0008); }
 .app-name { font-weight: 700; letter-spacing: .02em; cursor: pointer; }
 .app-sub { color: #B9C7D8; font-size: .86rem; padding-left: 10px; border-left: 1px solid #4B6585; }
 .tb-spacer { flex: 1; }
@@ -188,7 +189,7 @@ details > summary:hover { text-decoration: underline; }
     linear-gradient(115deg, var(--title-1), var(--title-2) 55%, var(--accent));
   border: 1px solid #13202F; border-bottom: 3px solid var(--copper);
 }
-.start-banner .logo { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 2px 4px #0006); }
+.start-banner .logo { width: 88px; height: 88px; filter: drop-shadow(0 4px 6px #0007); }
 .start-banner h1 { font-size: 1.9rem; margin: 0; letter-spacing: .01em; }
 .start-banner h1 span { font-weight: 400; color: #B9C7D8; font-size: 1.1rem; margin-left: 8px; }
 .start-banner p { margin: 6px 0 12px; color: #D8E2EC; max-width: 640px; }
@@ -290,6 +291,7 @@ details > summary:hover { text-decoration: underline; }
 .mcard { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--edge-soft); border-radius: 3px; }
 .mcard:hover { border-color: var(--accent-line); }
 .mcard .m-ico { display: grid; place-items: center; width: 46px; height: 46px; color: var(--copper); background: var(--copper-l); border: 1px solid #E2BF9F; border-radius: 3px; }
+.mcard .m-ico .logo { width: 34px; height: 34px; }
 .mcard h3 { margin: 0; font-size: 1.05rem; }
 .mmeta { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 18px; margin: 8px 0 12px; font-size: .84rem; color: var(--muted); }
 .mmeta b { color: var(--text); font-weight: 500; }

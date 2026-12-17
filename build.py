@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""src/ klasöründeki dosyaları tek bir Kozalak.html dosyasında birleştirir."""
+"""src/ klasöründeki dosyaları ve assets/ içindeki logoyu tek bir Kozalak.html dosyasında birleştirir."""
+import base64
 from pathlib import Path
 root = Path(__file__).parent
 src = root / 'src'
@@ -8,5 +9,9 @@ for key, name in (('/*__STYLE__*/', 'style.css'), ('/*__ENGINE__*/', 'engine.js'
     part = (src / name).read_text(encoding='utf-8')
     assert '</script' not in part.lower() and '</style' not in part.lower(), name
     html = html.replace(key, part, 1)
+for key, name, mime in (('__LOGO_URI__', 'kozalak-logo.webp', 'image/webp'), ('__FAVICON_URI__', 'kozalak-favicon.png', 'image/png')):
+    data = base64.b64encode((root / 'assets' / name).read_bytes()).decode('ascii')
+    assert key in html, key
+    html = html.replace(key, f'data:{mime};base64,{data}')
 (root / 'Kozalak.html').write_text(html, encoding='utf-8')
 print('Kozalak.html oluşturuldu:', len(html) // 1024, 'KB')

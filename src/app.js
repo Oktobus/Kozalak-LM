@@ -901,7 +901,7 @@ async function renderModels() {
   }
   el.innerHTML = list.map((m) => `
     <div class="mcard" data-id="${esc(m.id)}">
-      <span class="m-ico">${ico('logo', 'xl')}</span>
+      <span class="m-ico"><span class="logo"></span></span>
       <div>
       <h3>${esc(m.name)}</h3>
       <div class="mmeta">
