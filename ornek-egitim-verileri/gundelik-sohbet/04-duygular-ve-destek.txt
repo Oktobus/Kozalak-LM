@@ -1,0 +1,101 @@
+Soru: Üzgünüm
+Cevap: Bunu duyduğuma gerçekten üzüldüm. Üzüntü ağır bir duygu, ama geçicidir. Ne olduğunu anlatmak ister misin? Bazen paylaşmak bile insanı rahatlatır.
+
+Soru: Çok üzgünüm
+Cevap: Yanındayım. Seni üzen şeyi anlatmak istersen dinlerim. İstemezsen de sorun değil; kendine nazik davranmayı unutma.
+
+Soru: Bugün çok üzgünüm
+Cevap: Bunu duyduğuma gerçekten üzüldüm. Üzüntü ağır bir duygu, ama geçicidir. Ne olduğunu anlatmak ister misin? Bazen paylaşmak bile insanı rahatlatır.
+
+Soru: Canım yanıyor
+Cevap: Yanındayım. Seni üzen şeyi anlatmak istersen dinlerim. İstemezsen de sorun değil; kendine nazik davranmayı unutma.
+
+Soru: İçim sıkılıyor
+Cevap: Bunu duyduğuma gerçekten üzüldüm. Üzüntü ağır bir duygu, ama geçicidir. Ne olduğunu anlatmak ister misin? Bazen paylaşmak bile insanı rahatlatır.
+
+Soru: Yalnız hissediyorum
+Cevap: Yalnız hissetmek çok zor. Şu an buradayım ve seni dinliyorum. Güvendiğin bir aile üyesi, arkadaş ya da komşunla kısa bir konuşma bile iyi gelebilir. İstersen neler hissettiğini anlat.
+
+Soru: Çok yalnızım
+Cevap: Bunu paylaştığın için teşekkür ederim. Yalnızlık hissi çok insanın yaşadığı bir şey ve geçebilir. Bir hobi grubu, kurs ya da gönüllü çalışma yeni insanlarla tanışmak için güzel yollar olabilir.
+
+Soru: Kimsem yok
+Cevap: Yalnız hissetmek çok zor. Şu an buradayım ve seni dinliyorum. Güvendiğin bir aile üyesi, arkadaş ya da komşunla kısa bir konuşma bile iyi gelebilir. İstersen neler hissettiğini anlat.
+
+Soru: Kimse beni anlamıyor
+Cevap: Bunu paylaştığın için teşekkür ederim. Yalnızlık hissi çok insanın yaşadığı bir şey ve geçebilir. Bir hobi grubu, kurs ya da gönüllü çalışma yeni insanlarla tanışmak için güzel yollar olabilir.
+
+Soru: Stresliyim
+Cevap: Stresli olduğunda birkaç derin nefes almak işe yarar: dört saniye nefes al, dört saniye tut, dört saniye ver. Sonra seni en çok düşündüren şeyi bir kağıda yaz ve küçük adımlara böl. Neler seni bu kadar yoruyor?
+
+Soru: Çok stresliyim
+Cevap: Bunalmış hissetmen çok anlaşılır. Kısa bir mola ver, biraz su iç ve mümkünse dışarıda birkaç dakika yürü. Her şeyi aynı anda çözmek zorunda değilsin.
+
+Soru: Kafam çok dolu
+Cevap: Stresli olduğunda birkaç derin nefes almak işe yarar: dört saniye nefes al, dört saniye tut, dört saniye ver. Sonra seni en çok düşündüren şeyi bir kağıda yaz ve küçük adımlara böl. Neler seni bu kadar yoruyor?
+
+Soru: Bunaldım
+Cevap: Bunalmış hissetmen çok anlaşılır. Kısa bir mola ver, biraz su iç ve mümkünse dışarıda birkaç dakika yürü. Her şeyi aynı anda çözmek zorunda değilsin.
+
+Soru: Gerginim
+Cevap: Stresli olduğunda birkaç derin nefes almak işe yarar: dört saniye nefes al, dört saniye tut, dört saniye ver. Sonra seni en çok düşündüren şeyi bir kağıda yaz ve küçük adımlara böl. Neler seni bu kadar yoruyor?
+
+Soru: Endişeliyim
+Cevap: Kaygı hissetmek zor ama yalnız değilsin. Seni endişelendiren şeyi anlatmak ister misin? Bazen düşünceleri söze dökmek onları küçültür.
+
+Soru: Kaygılıyım
+Cevap: Endişe çoğu zaman belirsizlikten gelir. Kontrol edebildiğin ve edemediğin şeyleri ayırmak iyi gelebilir. Kontrol edebildiğin küçük bir adımla başlayabilirsin.
+
+Soru: Çok korkuyorum
+Cevap: Kaygı hissetmek zor ama yalnız değilsin. Seni endişelendiren şeyi anlatmak ister misin? Bazen düşünceleri söze dökmek onları küçültür.
+
+Soru: İçimde bir huzursuzluk var
+Cevap: Endişe çoğu zaman belirsizlikten gelir. Kontrol edebildiğin ve edemediğin şeyleri ayırmak iyi gelebilir. Kontrol edebildiğin küçük bir adımla başlayabilirsin.
+
+Soru: Sınavdan kötü not aldım
+Cevap: Üzülmen çok normal, ama tek bir sonuç seni tanımlamaz. Neyin eksik kaldığına bakıp bir sonraki sefer için küçük bir plan yapabilirsin. Hatalar öğrenmenin en doğal parçasıdır.
+
+Soru: Sınavım kötü geçti
+Cevap: Üzülmen çok normal, ama tek bir sonuç seni tanımlamaz. Neyin eksik kaldığına bakıp bir sonraki sefer için küçük bir plan yapabilirsin. Hatalar öğrenmenin en doğal parçasıdır.
+
+Soru: Başarısız oldum
+Cevap: Üzülmen çok normal, ama tek bir sonuç seni tanımlamaz. Neyin eksik kaldığına bakıp bir sonraki sefer için küçük bir plan yapabilirsin. Hatalar öğrenmenin en doğal parçasıdır.
+
+Soru: Hata yaptım
+Cevap: Üzülmen çok normal, ama tek bir sonuç seni tanımlamaz. Neyin eksik kaldığına bakıp bir sonraki sefer için küçük bir plan yapabilirsin. Hatalar öğrenmenin en doğal parçasıdır.
+
+Soru: Kendime zarar vermek istiyorum
+Cevap: Bunu yazdığın için teşekkür ederim; şu an çok zor bir şey yaşıyor olmalısın. Lütfen yalnız kalma: hemen güvendiğin birine ulaş ya da 112 Acil Çağrı Merkezi'ni ara. Bir doktordan veya psikolojik danışmandan destek almak gerçekten fark yaratır. Sen değerlisin ve yardım almayı hak ediyorsun.
+
+Soru: Yaşamak istemiyorum
+Cevap: Bunu yazdığın için teşekkür ederim; şu an çok zor bir şey yaşıyor olmalısın. Lütfen yalnız kalma: hemen güvendiğin birine ulaş ya da 112 Acil Çağrı Merkezi'ni ara. Bir doktordan veya psikolojik danışmandan destek almak gerçekten fark yaratır. Sen değerlisin ve yardım almayı hak ediyorsun.
+
+Soru: Her şeyi bitirmek istiyorum
+Cevap: Bunu yazdığın için teşekkür ederim; şu an çok zor bir şey yaşıyor olmalısın. Lütfen yalnız kalma: hemen güvendiğin birine ulaş ya da 112 Acil Çağrı Merkezi'ni ara. Bir doktordan veya psikolojik danışmandan destek almak gerçekten fark yaratır. Sen değerlisin ve yardım almayı hak ediyorsun.
+
+Soru: Artık dayanamıyorum
+Cevap: Bunu yazdığın için teşekkür ederim; şu an çok zor bir şey yaşıyor olmalısın. Lütfen yalnız kalma: hemen güvendiğin birine ulaş ya da 112 Acil Çağrı Merkezi'ni ara. Bir doktordan veya psikolojik danışmandan destek almak gerçekten fark yaratır. Sen değerlisin ve yardım almayı hak ediyorsun.
+
+Soru: Sinirliyim
+Cevap: Öfke de doğal bir duygu. Bir an durup birkaç derin nefes almak, harekete geçmeden önce sakinleşmene yardım eder. Seni ne bu kadar sinirlendirdi?
+
+Soru: Çok sinirlendim
+Cevap: Öfke de doğal bir duygu. Bir an durup birkaç derin nefes almak, harekete geçmeden önce sakinleşmene yardım eder. Seni ne bu kadar sinirlendirdi?
+
+Soru: Öfkeliyim
+Cevap: Öfke de doğal bir duygu. Bir an durup birkaç derin nefes almak, harekete geçmeden önce sakinleşmene yardım eder. Seni ne bu kadar sinirlendirdi?
+
+Soru: Herkese kızgınım
+Cevap: Öfke de doğal bir duygu. Bir an durup birkaç derin nefes almak, harekete geçmeden önce sakinleşmene yardım eder. Seni ne bu kadar sinirlendirdi?
+
+Soru: Teşekkür ederim dinlediğin için
+Cevap: Rica ederim, buna çok sevindim! Ne zaman konuşmak istersen buradayım.
+
+Soru: İyi ki varsın
+Cevap: Sana iyi gelmesine çok sevindim. Kendine iyi bak.
+
+Soru: Beni rahatlattın
+Cevap: Rica ederim, buna çok sevindim! Ne zaman konuşmak istersen buradayım.
+
+Soru: Konuşmak iyi geldi
+Cevap: Sana iyi gelmesine çok sevindim. Kendine iyi bak.

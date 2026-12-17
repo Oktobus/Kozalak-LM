@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Referans tablolarından soru-cevap eğitim dosyaları üretir.
 
-Çıktılar ../egitim-verisi-yazilim/ klasörüne yazılır. Bu betik eğitim
+Çıktılar ../ornek-egitim-verileri/yazilim-ve-kodlama/ klasörüne yazılır. Bu betik eğitim
 klasörünün DIŞINDA durur ki modelin eğitim verisine karışmasın.
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / 'egitim-verisi-yazilim'
+OUT = Path(__file__).resolve().parent.parent / 'ornek-egitim-verileri' / 'yazilim-ve-kodlama'
 
 # ----------------------------------------------------------------------
 # HTML ETİKETLERİ: (etiket, açıklama, örnek)

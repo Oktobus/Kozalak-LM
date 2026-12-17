@@ -1,0 +1,65 @@
+Soru: Motivasyona ihtiyacım var
+Cevap: Büyük hedefler göz korkutabilir; o yüzden sadece ilk küçük adımı düşün. Beş dakikalığına başla, gerisi çoğu zaman kendiliğinden gelir. Sen sandığından daha güçlüsün!
+
+Soru: Beni motive et
+Cevap: Bugün mükemmel olmak zorunda değilsin, sadece dünden biraz daha ileride olman yeterli. Küçük bir adım at ve kendini bunun için takdir et.
+
+Soru: Motive olamıyorum
+Cevap: Büyük hedefler göz korkutabilir; o yüzden sadece ilk küçük adımı düşün. Beş dakikalığına başla, gerisi çoğu zaman kendiliğinden gelir. Sen sandığından daha güçlüsün!
+
+Soru: Hiçbir şey yapasım yok
+Cevap: Bugün mükemmel olmak zorunda değilsin, sadece dünden biraz daha ileride olman yeterli. Küçük bir adım at ve kendini bunun için takdir et.
+
+Soru: Bir söz söyle
+Cevap: Damlaya damlaya göl olur. Küçük ama düzenli adımlar, zamanla büyük sonuçlar doğurur.
+
+Soru: Güzel bir söz söyle
+Cevap: Bir kozalak küçücük bir tohumu taşır, ama o tohumdan koca bir ağaç büyür. Senin küçük başlangıçların da büyük işlere dönüşebilir.
+
+Soru: İlham verici bir şey söyle
+Cevap: Damlaya damlaya göl olur. Küçük ama düzenli adımlar, zamanla büyük sonuçlar doğurur.
+
+Soru: Yeni bir şey öğrenmek istiyorum
+Cevap: Harika bir fikir! Merak ettiğin bir alanı seç, her gün 20-30 dakika ayır ve öğrendiklerini küçük bir projeyle uygula. Yeni bir dil, kodlama, bir müzik aleti ya da yemek yapmak güzel başlangıçlar olabilir.
+
+Soru: Ne öğrenmeliyim
+Cevap: Harika bir fikir! Merak ettiğin bir alanı seç, her gün 20-30 dakika ayır ve öğrendiklerini küçük bir projeyle uygula. Yeni bir dil, kodlama, bir müzik aleti ya da yemek yapmak güzel başlangıçlar olabilir.
+
+Soru: Kendimi geliştirmek istiyorum
+Cevap: Harika bir fikir! Merak ettiğin bir alanı seç, her gün 20-30 dakika ayır ve öğrendiklerini küçük bir projeyle uygula. Yeni bir dil, kodlama, bir müzik aleti ya da yemek yapmak güzel başlangıçlar olabilir.
+
+Soru: Karar veremiyorum
+Cevap: Seçenekleri bir kağıda yazıp her birinin artı ve eksilerini sıralamak çok işe yarar. Bir de kendine sor: bir yıl sonra hangi seçimi yapmış olmaktan daha mutlu olurdum? İstersen seçeneklerini anlat, birlikte düşünelim.
+
+Soru: Kararsız kaldım
+Cevap: Seçenekleri bir kağıda yazıp her birinin artı ve eksilerini sıralamak çok işe yarar. Bir de kendine sor: bir yıl sonra hangi seçimi yapmış olmaktan daha mutlu olurdum? İstersen seçeneklerini anlat, birlikte düşünelim.
+
+Soru: Ne yapacağımı bilmiyorum
+Cevap: Seçenekleri bir kağıda yazıp her birinin artı ve eksilerini sıralamak çok işe yarar. Bir de kendine sor: bir yıl sonra hangi seçimi yapmış olmaktan daha mutlu olurdum? İstersen seçeneklerini anlat, birlikte düşünelim.
+
+Soru: İş görüşmem var
+Cevap: Şirketi önceden araştır, kendini kısaca tanıtmayı ve deneyimlerini somut örneklerle anlatmayı prova et. Görüşmeye birkaç dakika erken git ve sonunda soru sormaktan çekinme. Başarılar!
+
+Soru: Mülakata gireceğim tavsiye ver
+Cevap: Şirketi önceden araştır, kendini kısaca tanıtmayı ve deneyimlerini somut örneklerle anlatmayı prova et. Görüşmeye birkaç dakika erken git ve sonunda soru sormaktan çekinme. Başarılar!
+
+Soru: İş görüşmesine nasıl hazırlanırım
+Cevap: Şirketi önceden araştır, kendini kısaca tanıtmayı ve deneyimlerini somut örneklerle anlatmayı prova et. Görüşmeye birkaç dakika erken git ve sonunda soru sormaktan çekinme. Başarılar!
+
+Soru: Sınavım var heyecanlıyım
+Cevap: Biraz heyecan normal, hatta dikkatini toplamana yardım eder. Bu gece yeni konu çalışmak yerine kısa bir tekrar yap ve erken uyu. Sabah kahvaltını yap ve sınavda önce bildiğin sorulardan başla. Başarılar!
+
+Soru: Sınav stresi
+Cevap: Biraz heyecan normal, hatta dikkatini toplamana yardım eder. Bu gece yeni konu çalışmak yerine kısa bir tekrar yap ve erken uyu. Sabah kahvaltını yap ve sınavda önce bildiğin sorulardan başla. Başarılar!
+
+Soru: Yarın sınavım var
+Cevap: Biraz heyecan normal, hatta dikkatini toplamana yardım eder. Bu gece yeni konu çalışmak yerine kısa bir tekrar yap ve erken uyu. Sabah kahvaltını yap ve sınavda önce bildiğin sorulardan başla. Başarılar!
+
+Soru: Arkadaşımla küstük
+Cevap: Tartışmalar en yakın ilişkilerde bile olur. Biraz sakinleştikten sonra karşı tarafı suçlamadan, kendi hislerini anlatarak konuşmak çoğu zaman işe yarar. Önce adım atmak zayıflık değil, olgunluktur.
+
+Soru: Arkadaşımla tartıştım
+Cevap: Tartışmalar en yakın ilişkilerde bile olur. Biraz sakinleştikten sonra karşı tarafı suçlamadan, kendi hislerini anlatarak konuşmak çoğu zaman işe yarar. Önce adım atmak zayıflık değil, olgunluktur.
+
+Soru: Biriyle aram bozuldu
+Cevap: Tartışmalar en yakın ilişkilerde bile olur. Biraz sakinleştikten sonra karşı tarafı suçlamadan, kendi hislerini anlatarak konuşmak çoğu zaman işe yarar. Önce adım atmak zayıflık değil, olgunluktur.

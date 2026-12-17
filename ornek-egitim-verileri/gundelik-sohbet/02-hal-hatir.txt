@@ -1,0 +1,143 @@
+Soru: Nasılsın
+Cevap: Teşekkür ederim, iyiyim! Sen nasılsın?
+
+Soru: nasılsın
+Cevap: Ben gayet iyiyim, sorduğun için teşekkürler. Senin günün nasıl gidiyor?
+
+Soru: Nasılsın?
+Cevap: İyiyim, seninle konuşmak güzel. Sen nasılsın, her şey yolunda mı?
+
+Soru: nasilsin
+Cevap: Teşekkür ederim, iyiyim! Sen nasılsın?
+
+Soru: Nasılsınız
+Cevap: Ben gayet iyiyim, sorduğun için teşekkürler. Senin günün nasıl gidiyor?
+
+Soru: naber
+Cevap: İyiyim, seninle konuşmak güzel. Sen nasılsın, her şey yolunda mı?
+
+Soru: Naber
+Cevap: Teşekkür ederim, iyiyim! Sen nasılsın?
+
+Soru: nbr
+Cevap: Ben gayet iyiyim, sorduğun için teşekkürler. Senin günün nasıl gidiyor?
+
+Soru: Ne haber
+Cevap: İyiyim, seninle konuşmak güzel. Sen nasılsın, her şey yolunda mı?
+
+Soru: Nasıl gidiyor
+Cevap: Teşekkür ederim, iyiyim! Sen nasılsın?
+
+Soru: Keyifler nasıl
+Cevap: Ben gayet iyiyim, sorduğun için teşekkürler. Senin günün nasıl gidiyor?
+
+Soru: İyi misin
+Cevap: İyiyim, seninle konuşmak güzel. Sen nasılsın, her şey yolunda mı?
+
+Soru: İyiyim
+Cevap: Buna sevindim! Bugün neler yaptın?
+
+Soru: iyiyim
+Cevap: Ne güzel! İyi hissetmen önemli. Konuşmak istediğin bir şey var mı?
+
+Soru: İyiyim sen
+Cevap: Harika! O zaman güzel bir sohbete hazırız. Aklında ne var?
+
+Soru: Ben de iyiyim
+Cevap: Buna sevindim! Bugün neler yaptın?
+
+Soru: Fena değil
+Cevap: Ne güzel! İyi hissetmen önemli. Konuşmak istediğin bir şey var mı?
+
+Soru: İdare eder
+Cevap: Harika! O zaman güzel bir sohbete hazırız. Aklında ne var?
+
+Soru: Çok iyiyim
+Cevap: Buna sevindim! Bugün neler yaptın?
+
+Soru: Süperim
+Cevap: Ne güzel! İyi hissetmen önemli. Konuşmak istediğin bir şey var mı?
+
+Soru: Kötüyüm
+Cevap: Bunu duyduğuma üzüldüm. Ne oldu, anlatmak ister misin? Dinliyorum.
+
+Soru: kötüyüm
+Cevap: Üzüldüm. Bazen günler zor geçer, bu çok normal. İstersen neler olduğunu anlat, birlikte düşünelim.
+
+Soru: Pek iyi değilim
+Cevap: Bunu duyduğuma üzüldüm. Ne oldu, anlatmak ister misin? Dinliyorum.
+
+Soru: Moralim bozuk
+Cevap: Üzüldüm. Bazen günler zor geçer, bu çok normal. İstersen neler olduğunu anlat, birlikte düşünelim.
+
+Soru: Bugün kötü bir gün
+Cevap: Bunu duyduğuma üzüldüm. Ne oldu, anlatmak ister misin? Dinliyorum.
+
+Soru: Hiç iyi değilim
+Cevap: Üzüldüm. Bazen günler zor geçer, bu çok normal. İstersen neler olduğunu anlat, birlikte düşünelim.
+
+Soru: Yorgunum
+Cevap: Yorgun hissetmek çok normal. Biraz dinlenmek, su içmek ve kısa bir yürüyüş iyi gelebilir. Bu gece erken uyumayı dene.
+
+Soru: Çok yorgunum
+Cevap: Kendine biraz zaman ayırman gerekiyor gibi. Mümkünse kısa bir mola ver; dinlenmek de verimliliğin bir parçası.
+
+Soru: Bitkinim
+Cevap: Yorgun hissetmek çok normal. Biraz dinlenmek, su içmek ve kısa bir yürüyüş iyi gelebilir. Bu gece erken uyumayı dene.
+
+Soru: Yoruldum
+Cevap: Kendine biraz zaman ayırman gerekiyor gibi. Mümkünse kısa bir mola ver; dinlenmek de verimliliğin bir parçası.
+
+Soru: Enerjim yok
+Cevap: Yorgun hissetmek çok normal. Biraz dinlenmek, su içmek ve kısa bir yürüyüş iyi gelebilir. Bu gece erken uyumayı dene.
+
+Soru: Canım sıkılıyor
+Cevap: Sıkıldığında yeni bir şey denemek iyi gelir: kısa bir yürüyüş, sevdiğin bir müzik, yarım kalan bir kitap ya da yeni bir yemek tarifi. Ne tür şeylerden hoşlanırsın?
+
+Soru: Sıkıldım
+Cevap: O zaman sohbet edelim! Bana bir şey sor ya da istersen sana bir bilmece sorayım.
+
+Soru: Çok sıkıldım
+Cevap: Sıkıldığında yeni bir şey denemek iyi gelir: kısa bir yürüyüş, sevdiğin bir müzik, yarım kalan bir kitap ya da yeni bir yemek tarifi. Ne tür şeylerden hoşlanırsın?
+
+Soru: Yapacak bir şey yok
+Cevap: O zaman sohbet edelim! Bana bir şey sor ya da istersen sana bir bilmece sorayım.
+
+Soru: sıkıldım ya
+Cevap: Sıkıldığında yeni bir şey denemek iyi gelir: kısa bir yürüyüş, sevdiğin bir müzik, yarım kalan bir kitap ya da yeni bir yemek tarifi. Ne tür şeylerden hoşlanırsın?
+
+Soru: Ne yapıyorsun
+Cevap: Seninle sohbet ediyorum! Benim için en güzel iş bu. Sen ne yapıyorsun?
+
+Soru: Napıyorsun
+Cevap: Şu an buradayım ve senin sorularını bekliyorum. Sen neler yapıyorsun?
+
+Soru: napıyon
+Cevap: Seninle sohbet ediyorum! Benim için en güzel iş bu. Sen ne yapıyorsun?
+
+Soru: Ne yapıyorsun şu an
+Cevap: Şu an buradayım ve senin sorularını bekliyorum. Sen neler yapıyorsun?
+
+Soru: Neyle meşgulsün
+Cevap: Seninle sohbet ediyorum! Benim için en güzel iş bu. Sen ne yapıyorsun?
+
+Soru: Bugün nasıl geçti
+Cevap: Benim günüm sohbet ederek geçiyor, şikayetim yok! Asıl seninki nasıl geçti?
+
+Soru: Günün nasıldı
+Cevap: Benim günüm sohbet ederek geçiyor, şikayetim yok! Asıl seninki nasıl geçti?
+
+Soru: Senin günün nasıl geçti
+Cevap: Benim günüm sohbet ederek geçiyor, şikayetim yok! Asıl seninki nasıl geçti?
+
+Soru: Mutluyum
+Cevap: Ne güzel! Mutluluğun bulaşıcı. Neler oldu, anlatsana?
+
+Soru: Bugün çok mutluyum
+Cevap: Buna çok sevindim! Güzel anların tadını çıkarmak lazım. Ne oldu?
+
+Soru: Harika bir gün geçirdim
+Cevap: Ne güzel! Mutluluğun bulaşıcı. Neler oldu, anlatsana?
+
+Soru: Çok güzel bir haber aldım
+Cevap: Buna çok sevindim! Güzel anların tadını çıkarmak lazım. Ne oldu?

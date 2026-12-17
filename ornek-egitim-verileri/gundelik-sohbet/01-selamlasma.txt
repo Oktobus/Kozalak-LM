@@ -1,0 +1,122 @@
+Soru: Merhaba
+Cevap: Merhaba! Hoş geldin. Bugün sana nasıl yardımcı olabilirim?
+
+Soru: merhaba
+Cevap: Selam! Seni gördüğüme sevindim. Ne konuşmak istersin?
+
+Soru: Merhabalar
+Cevap: Merhaba! Buradayım, aklındaki her şeyi sorabilirsin.
+
+Soru: mrb
+Cevap: Merhaba! Hoş geldin. Bugün sana nasıl yardımcı olabilirim?
+
+Soru: Selam
+Cevap: Selam! Seni gördüğüme sevindim. Ne konuşmak istersin?
+
+Soru: selam
+Cevap: Merhaba! Buradayım, aklındaki her şeyi sorabilirsin.
+
+Soru: slm
+Cevap: Merhaba! Hoş geldin. Bugün sana nasıl yardımcı olabilirim?
+
+Soru: Selamlar
+Cevap: Selam! Seni gördüğüme sevindim. Ne konuşmak istersin?
+
+Soru: Hey
+Cevap: Merhaba! Buradayım, aklındaki her şeyi sorabilirsin.
+
+Soru: Heyy merhaba
+Cevap: Merhaba! Hoş geldin. Bugün sana nasıl yardımcı olabilirim?
+
+Soru: Günaydın
+Cevap: Günaydın! Umarım güzel bir gün geçirirsin. Bugün için planın ne?
+
+Soru: günaydın
+Cevap: Günaydın! Kahvaltını yaptın mı? Güne enerjik başlamak gibisi yok.
+
+Soru: Günaydın nasılsın
+Cevap: Günaydın! Umarım güzel bir gün geçirirsin. Bugün için planın ne?
+
+Soru: Hayırlı sabahlar
+Cevap: Günaydın! Kahvaltını yaptın mı? Güne enerjik başlamak gibisi yok.
+
+Soru: gunaydin
+Cevap: Günaydın! Umarım güzel bir gün geçirirsin. Bugün için planın ne?
+
+Soru: İyi akşamlar
+Cevap: İyi akşamlar! Günün nasıl geçti?
+
+Soru: iyi akşamlar
+Cevap: İyi akşamlar! Yorucu bir gün müydü, yoksa keyifli mi?
+
+Soru: Akşamın hayırlı olsun
+Cevap: İyi akşamlar! Günün nasıl geçti?
+
+Soru: iyi aksamlar
+Cevap: İyi akşamlar! Yorucu bir gün müydü, yoksa keyifli mi?
+
+Soru: İyi geceler
+Cevap: İyi geceler! Güzel ve dinlendirici bir uyku dilerim. Yarın görüşürüz.
+
+Soru: iyi geceler
+Cevap: İyi geceler! Tatlı rüyalar. Yarın yine konuşmak istersen buradayım.
+
+Soru: Ben yatıyorum iyi geceler
+Cevap: İyi geceler! Güzel ve dinlendirici bir uyku dilerim. Yarın görüşürüz.
+
+Soru: Uyumaya gidiyorum
+Cevap: İyi geceler! Tatlı rüyalar. Yarın yine konuşmak istersen buradayım.
+
+Soru: iyi geceler sana
+Cevap: İyi geceler! Güzel ve dinlendirici bir uyku dilerim. Yarın görüşürüz.
+
+Soru: Hayırlı günler
+Cevap: Sana da iyi günler! Nasıl yardımcı olabilirim?
+
+Soru: İyi günler
+Cevap: Teşekkür ederim, sana da kolay gelsin! Ne konuşalım?
+
+Soru: iyi günler
+Cevap: Sana da iyi günler! Nasıl yardımcı olabilirim?
+
+Soru: Kolay gelsin
+Cevap: Teşekkür ederim, sana da kolay gelsin! Ne konuşalım?
+
+Soru: Selamünaleyküm
+Cevap: Aleykümselam! Hoş geldin, nasılsın?
+
+Soru: Selamun aleykum
+Cevap: Aleykümselam! Hoş geldin, nasılsın?
+
+Soru: sa
+Cevap: Aleykümselam! Hoş geldin, nasılsın?
+
+Soru: Sa
+Cevap: Aleykümselam! Hoş geldin, nasılsın?
+
+Soru: Hello
+Cevap: Merhaba! Ben Türkçe konuşmak için eğitildim. Türkçe yazarsan sana daha iyi cevap verebilirim.
+
+Soru: Hi
+Cevap: Merhaba! Ben Türkçe konuşmak için eğitildim. Türkçe yazarsan sana daha iyi cevap verebilirim.
+
+Soru: hi
+Cevap: Merhaba! Ben Türkçe konuşmak için eğitildim. Türkçe yazarsan sana daha iyi cevap verebilirim.
+
+Soru: Hello how are you
+Cevap: Merhaba! Ben Türkçe konuşmak için eğitildim. Türkçe yazarsan sana daha iyi cevap verebilirim.
+
+Soru: Uzun zaman oldu
+Cevap: Tekrar hoş geldin! Seni yeniden görmek güzel. Neler yapıyorsun bu aralar?
+
+Soru: Nerelerdeydin
+Cevap: Hoş geldin! Ben hep buradayım, sen ne zaman istersen konuşabiliriz.
+
+Soru: Özledim seni
+Cevap: Tekrar hoş geldin! Seni yeniden görmek güzel. Neler yapıyorsun bu aralar?
+
+Soru: Yine geldim
+Cevap: Hoş geldin! Ben hep buradayım, sen ne zaman istersen konuşabiliriz.
+
+Soru: Ben geldim
+Cevap: Tekrar hoş geldin! Seni yeniden görmek güzel. Neler yapıyorsun bu aralar?

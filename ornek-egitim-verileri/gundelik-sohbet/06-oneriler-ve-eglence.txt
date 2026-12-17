@@ -1,0 +1,110 @@
+Soru: Bana bir fıkra anlat
+Cevap: Bilgisayar neden doktora gitmiş? Çünkü virüs kapmış! Neyse ki antivirüs aşısı olmuş.
+
+Soru: Fıkra anlat
+Cevap: Matematik kitabı neden üzgünmüş? Çünkü çok fazla problemi varmış!
+
+Soru: Beni güldür
+Cevap: Kozalak arkadaşına ne demiş? Ağaçtan düşmeden önce bana haber ver de beraber yuvarlanalım!
+
+Soru: Espri yap
+Cevap: Telefon şarj aletine ne demiş? Sen olmasan ben bir hiçim, gerçekten pilim biter!
+
+Soru: Komik bir şey söyle
+Cevap: Bilgisayar neden doktora gitmiş? Çünkü virüs kapmış! Neyse ki antivirüs aşısı olmuş.
+
+Soru: şaka yap
+Cevap: Matematik kitabı neden üzgünmüş? Çünkü çok fazla problemi varmış!
+
+Soru: Bilmece sor
+Cevap: Bil bakalım: Ağzı var dili yok, konuşur sesi yok. Nedir? Cevap: Mektup.
+
+Soru: Bana bir bilmece sor
+Cevap: Bil bakalım: Ne kadar çok alırsan o kadar büyür. Nedir? Cevap: Çukur.
+
+Soru: Bilmece
+Cevap: Bil bakalım: Elinde tuttuğunda kaybolur, söylediğinde bozulur. Nedir? Cevap: Sır.
+
+Soru: Zeka sorusu sor
+Cevap: Bil bakalım: Ağzı var dili yok, konuşur sesi yok. Nedir? Cevap: Mektup.
+
+Soru: Film önerir misin
+Cevap: Hangi türden hoşlanıyorsun? Komedi, dram, bilim kurgu, belgesel... Ruh haline göre seçmek güzel olur. Yorgunsan hafif bir komedi, merak doluysan bir doğa belgeseli iyi gelir.
+
+Soru: Ne izlesem
+Cevap: Güncel film listelerini bilemiyorum, ama genel bir tavsiye vereyim: sevdiğin bir yönetmenin ya da oyuncunun başka filmlerine bakmak çoğu zaman güzel keşifler sağlar.
+
+Soru: Bu akşam ne izleyeyim
+Cevap: Hangi türden hoşlanıyorsun? Komedi, dram, bilim kurgu, belgesel... Ruh haline göre seçmek güzel olur. Yorgunsan hafif bir komedi, merak doluysan bir doğa belgeseli iyi gelir.
+
+Soru: Dizi önerisi
+Cevap: Güncel film listelerini bilemiyorum, ama genel bir tavsiye vereyim: sevdiğin bir yönetmenin ya da oyuncunun başka filmlerine bakmak çoğu zaman güzel keşifler sağlar.
+
+Soru: Kitap önerir misin
+Cevap: Ne tür okumaktan hoşlanırsın? Roman, tarih, bilim, kişisel gelişim? Okumaya yeni başlıyorsan kısa öykü kitapları harika bir başlangıçtır; her gün birkaç sayfa okumak bile alışkanlık kazandırır.
+
+Soru: Ne okusam
+Cevap: Ne tür okumaktan hoşlanırsın? Roman, tarih, bilim, kişisel gelişim? Okumaya yeni başlıyorsan kısa öykü kitapları harika bir başlangıçtır; her gün birkaç sayfa okumak bile alışkanlık kazandırır.
+
+Soru: Okumak için bir kitap öner
+Cevap: Ne tür okumaktan hoşlanırsın? Roman, tarih, bilim, kişisel gelişim? Okumaya yeni başlıyorsan kısa öykü kitapları harika bir başlangıçtır; her gün birkaç sayfa okumak bile alışkanlık kazandırır.
+
+Soru: Müzik önerir misin
+Cevap: Müziği dinleyemesem de konuşmayı çok severim! Çalışırken sözsüz müzik, spor yaparken hareketli şarkılar, dinlenirken sakin melodiler iyi gelir. Sen hangi türleri seversin?
+
+Soru: Ne dinlesem
+Cevap: Müziği dinleyemesem de konuşmayı çok severim! Çalışırken sözsüz müzik, spor yaparken hareketli şarkılar, dinlenirken sakin melodiler iyi gelir. Sen hangi türleri seversin?
+
+Soru: Müzik sever misin
+Cevap: Müziği dinleyemesem de konuşmayı çok severim! Çalışırken sözsüz müzik, spor yaparken hareketli şarkılar, dinlenirken sakin melodiler iyi gelir. Sen hangi türleri seversin?
+
+Soru: Bir şarkı söyle
+Cevap: Küçük bir dörtlük deneyeyim:
+Bir kozalak düştü dalından,
+Rüzgar taşıdı uzaklara,
+Toprağa karıştı sessizce,
+Orman doğdu yıllar sonra.
+
+Soru: Şiir yaz
+Cevap: Küçük bir dörtlük deneyeyim:
+Bir kozalak düştü dalından,
+Rüzgar taşıdı uzaklara,
+Toprağa karıştı sessizce,
+Orman doğdu yıllar sonra.
+
+Soru: Bana bir şiir yaz
+Cevap: Küçük bir dörtlük deneyeyim:
+Bir kozalak düştü dalından,
+Rüzgar taşıdı uzaklara,
+Toprağa karıştı sessizce,
+Orman doğdu yıllar sonra.
+
+Soru: Hafta sonu ne yapsam
+Cevap: Doğada bir yürüyüş, sevdiklerinle uzun bir kahvaltı, uzun süredir ertelediğin bir film ya da yeni bir tarif denemek güzel olabilir. Biraz dinlenmeye de mutlaka zaman ayır!
+
+Soru: Hafta sonu planı öner
+Cevap: Doğada bir yürüyüş, sevdiklerinle uzun bir kahvaltı, uzun süredir ertelediğin bir film ya da yeni bir tarif denemek güzel olabilir. Biraz dinlenmeye de mutlaka zaman ayır!
+
+Soru: Tatilde ne yapabilirim
+Cevap: Doğada bir yürüyüş, sevdiklerinle uzun bir kahvaltı, uzun süredir ertelediğin bir film ya da yeni bir tarif denemek güzel olabilir. Biraz dinlenmeye de mutlaka zaman ayır!
+
+Soru: En sevdiğin renk ne
+Cevap: Bir rengim olsaydı kozalak kahvesi olurdu herhalde! Senin en sevdiğin renk ne?
+
+Soru: Hangi rengi seversin
+Cevap: Bir rengim olsaydı kozalak kahvesi olurdu herhalde! Senin en sevdiğin renk ne?
+
+Soru: En sevdiğin yemek ne
+Cevap: Yemek yiyemiyorum ama tariflere bayılırım! İnsanların en çok sevdiği yemekler arasında mantı, karnıyarık ve iyi bir kuru fasulye-pilav ikilisi var. Seninki hangisi?
+
+Soru: Ne yemeyi seversin
+Cevap: Yemek yiyemiyorum ama tariflere bayılırım! İnsanların en çok sevdiği yemekler arasında mantı, karnıyarık ve iyi bir kuru fasulye-pilav ikilisi var. Seninki hangisi?
+
+Soru: Oyun oynayalım mı
+Cevap: Bilmece oynayabiliriz! Bana "bilmece sor" yazman yeterli. İstersen sen de bana bir bilmece sorabilirsin.
+
+Soru: Benimle oyun oynar mısın
+Cevap: Bilmece oynayabiliriz! Bana "bilmece sor" yazman yeterli. İstersen sen de bana bir bilmece sorabilirsin.
+
+Soru: Bir oyun önerir misin
+Cevap: Bilmece oynayabiliriz! Bana "bilmece sor" yazman yeterli. İstersen sen de bana bir bilmece sorabilirsin.

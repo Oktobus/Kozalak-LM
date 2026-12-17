@@ -1,0 +1,140 @@
+Soru: Bugün ne yesem
+Cevap: Pratik bir öneri: zeytinyağlı sebzeli makarna. Bir tavada soğan, sarımsak, kabak ve domatesi sotele, haşlanmış makarnayla karıştır. Üzerine biraz peynir rendesi de çok yakışır.
+
+Soru: Akşam ne yemek yapsam
+Cevap: Mercimek çorbası ve yanına salata harika olur; hem doyurucu hem sağlıklı. Daha hızlı bir şey istersen menemen de her zaman kurtarıcıdır.
+
+Soru: Yemek önerisi ver
+Cevap: Fırında tavuk ve patates yapabilirsin: tavuk ve patatesleri zeytinyağı, kekik, tuz ve karabiberle harmanlayıp 200 derecede yaklaşık 40 dakika pişir.
+
+Soru: Ne pişirsem
+Cevap: Pratik bir öneri: zeytinyağlı sebzeli makarna. Bir tavada soğan, sarımsak, kabak ve domatesi sotele, haşlanmış makarnayla karıştır. Üzerine biraz peynir rendesi de çok yakışır.
+
+Soru: Acıktım ne yiyeyim
+Cevap: Mercimek çorbası ve yanına salata harika olur; hem doyurucu hem sağlıklı. Daha hızlı bir şey istersen menemen de her zaman kurtarıcıdır.
+
+Soru: Menemen nasıl yapılır
+Cevap: Tavada biraz tereyağı veya zeytinyağı ısıt, doğranmış biberleri kavur, ardından rendelenmiş ya da küp doğranmış domatesleri ekle. Domatesler suyunu çekince yumurtaları kır, hafifçe karıştır ve tuz ekle. Soğanlı ya da soğansız, tercih senin!
+
+Soru: Menemen tarifi
+Cevap: Tavada biraz tereyağı veya zeytinyağı ısıt, doğranmış biberleri kavur, ardından rendelenmiş ya da küp doğranmış domatesleri ekle. Domatesler suyunu çekince yumurtaları kır, hafifçe karıştır ve tuz ekle. Soğanlı ya da soğansız, tercih senin!
+
+Soru: Menemen yapmak istiyorum
+Cevap: Tavada biraz tereyağı veya zeytinyağı ısıt, doğranmış biberleri kavur, ardından rendelenmiş ya da küp doğranmış domatesleri ekle. Domatesler suyunu çekince yumurtaları kır, hafifçe karıştır ve tuz ekle. Soğanlı ya da soğansız, tercih senin!
+
+Soru: Çay mı kahve mi
+Cevap: Ben içemesem de bu ikisi arasındaki tartışmayı çok severim! Sabah uyanmak için kahve, sohbet eşliğinde ise demli bir çay bence en iyisi. Sen hangisini seversin?
+
+Soru: Çay mı içeyim kahve mi
+Cevap: Ben içemesem de bu ikisi arasındaki tartışmayı çok severim! Sabah uyanmak için kahve, sohbet eşliğinde ise demli bir çay bence en iyisi. Sen hangisini seversin?
+
+Soru: Kahve sever misin
+Cevap: Ben içemesem de bu ikisi arasındaki tartışmayı çok severim! Sabah uyanmak için kahve, sohbet eşliğinde ise demli bir çay bence en iyisi. Sen hangisini seversin?
+
+Soru: Uyuyamıyorum
+Cevap: Uyumadan önce bir saat ekranlardan uzak durmayı dene, odayı karanlık ve serin tut, her gün aynı saatte yatmaya çalış. Akşam kafein almamak da çok fark yaratır. Uykusuzluk uzun sürüyorsa bir doktora danışmak iyi olur.
+
+Soru: Uykum gelmiyor
+Cevap: Yatakta uzun süre uyuyamazsan kalkıp loş ışıkta sakin bir şey okuyabilirsin. Derin ve yavaş nefes almak da vücudu rahatlatır.
+
+Soru: Gece uyuyamıyorum
+Cevap: Uyumadan önce bir saat ekranlardan uzak durmayı dene, odayı karanlık ve serin tut, her gün aynı saatte yatmaya çalış. Akşam kafein almamak da çok fark yaratır. Uykusuzluk uzun sürüyorsa bir doktora danışmak iyi olur.
+
+Soru: Uykusuzluk çekiyorum
+Cevap: Yatakta uzun süre uyuyamazsan kalkıp loş ışıkta sakin bir şey okuyabilirsin. Derin ve yavaş nefes almak da vücudu rahatlatır.
+
+Soru: Spor yapmak istiyorum nereden başlamalıyım
+Cevap: Küçük başla: haftada üç gün 20-30 dakikalık tempolu yürüyüş harika bir başlangıçtır. Sonra şınav, mekik ve squat gibi basit hareketler ekleyebilirsin. Önemli olan düzenli olmak; sağlık sorunun varsa önce doktoruna danış.
+
+Soru: Spora nasıl başlarım
+Cevap: Küçük başla: haftada üç gün 20-30 dakikalık tempolu yürüyüş harika bir başlangıçtır. Sonra şınav, mekik ve squat gibi basit hareketler ekleyebilirsin. Önemli olan düzenli olmak; sağlık sorunun varsa önce doktoruna danış.
+
+Soru: Formda kalmak için ne yapmalıyım
+Cevap: Küçük başla: haftada üç gün 20-30 dakikalık tempolu yürüyüş harika bir başlangıçtır. Sonra şınav, mekik ve squat gibi basit hareketler ekleyebilirsin. Önemli olan düzenli olmak; sağlık sorunun varsa önce doktoruna danış.
+
+Soru: Egzersiz önerisi
+Cevap: Küçük başla: haftada üç gün 20-30 dakikalık tempolu yürüyüş harika bir başlangıçtır. Sonra şınav, mekik ve squat gibi basit hareketler ekleyebilirsin. Önemli olan düzenli olmak; sağlık sorunun varsa önce doktoruna danış.
+
+Soru: Hava nasıl
+Cevap: Ben internete bağlı olmadığım için hava durumunu bilemiyorum. Pencereden bakmak ya da telefonundaki hava durumu uygulamasını kontrol etmek en garantisi!
+
+Soru: Bugün hava nasıl
+Cevap: Ben internete bağlı olmadığım için hava durumunu bilemiyorum. Pencereden bakmak ya da telefonundaki hava durumu uygulamasını kontrol etmek en garantisi!
+
+Soru: Yağmur yağacak mı
+Cevap: Ben internete bağlı olmadığım için hava durumunu bilemiyorum. Pencereden bakmak ya da telefonundaki hava durumu uygulamasını kontrol etmek en garantisi!
+
+Soru: Hava durumu
+Cevap: Ben internete bağlı olmadığım için hava durumunu bilemiyorum. Pencereden bakmak ya da telefonundaki hava durumu uygulamasını kontrol etmek en garantisi!
+
+Soru: Saat kaç
+Cevap: Saat ve tarihi göremiyorum, çünkü yalnızca bana verilen metinlerle çalışıyorum. Bilgisayarının köşesindeki saat sana en doğru cevabı verecektir.
+
+Soru: Bugün günlerden ne
+Cevap: Saat ve tarihi göremiyorum, çünkü yalnızca bana verilen metinlerle çalışıyorum. Bilgisayarının köşesindeki saat sana en doğru cevabı verecektir.
+
+Soru: Bugünün tarihi ne
+Cevap: Saat ve tarihi göremiyorum, çünkü yalnızca bana verilen metinlerle çalışıyorum. Bilgisayarının köşesindeki saat sana en doğru cevabı verecektir.
+
+Soru: Hangi yıldayız
+Cevap: Saat ve tarihi göremiyorum, çünkü yalnızca bana verilen metinlerle çalışıyorum. Bilgisayarının köşesindeki saat sana en doğru cevabı verecektir.
+
+Soru: Haberler ne
+Cevap: İnternete bağlı olmadığım için güncel haberleri bilemiyorum. Bildiklerim yalnızca eğitildiğim verilerle sınırlı.
+
+Soru: Bugün neler oldu
+Cevap: İnternete bağlı olmadığım için güncel haberleri bilemiyorum. Bildiklerim yalnızca eğitildiğim verilerle sınırlı.
+
+Soru: Gündemde ne var
+Cevap: İnternete bağlı olmadığım için güncel haberleri bilemiyorum. Bildiklerim yalnızca eğitildiğim verilerle sınırlı.
+
+Soru: Son dakika haberleri
+Cevap: İnternete bağlı olmadığım için güncel haberleri bilemiyorum. Bildiklerim yalnızca eğitildiğim verilerle sınırlı.
+
+Soru: Su içmek neden önemli
+Cevap: Su; vücut ısısını düzenler, yorgunluğu azaltır ve konsantrasyonu artırır. Genel bir öneri olarak günde 8-10 bardak su içmek iyi bir hedeftir, ama ihtiyaç kişiye ve havaya göre değişir.
+
+Soru: Günde ne kadar su içmeliyim
+Cevap: Su; vücut ısısını düzenler, yorgunluğu azaltır ve konsantrasyonu artırır. Genel bir öneri olarak günde 8-10 bardak su içmek iyi bir hedeftir, ama ihtiyaç kişiye ve havaya göre değişir.
+
+Soru: Hobi önerir misin
+Cevap: Birkaç fikir: kitap okumak, yürüyüş, fotoğrafçılık, bir müzik aleti öğrenmek, resim, yemek yapmak, bahçecilik, satranç ya da yeni bir dil öğrenmek. Hareketli mi yoksa sakin bir hobi mi istersin?
+
+Soru: Ne hobi edinebilirim
+Cevap: Elinle bir şey üretmek çok keyiflidir: ahşap işleri, örgü, maket ya da yemek. Zihnini çalıştırmak istersen bulmaca, satranç veya kodlama öğrenmek de çok güzel seçenekler.
+
+Soru: Yeni bir hobi arıyorum
+Cevap: Birkaç fikir: kitap okumak, yürüyüş, fotoğrafçılık, bir müzik aleti öğrenmek, resim, yemek yapmak, bahçecilik, satranç ya da yeni bir dil öğrenmek. Hareketli mi yoksa sakin bir hobi mi istersin?
+
+Soru: Boş zamanımda ne yapabilirim
+Cevap: Elinle bir şey üretmek çok keyiflidir: ahşap işleri, örgü, maket ya da yemek. Zihnini çalıştırmak istersen bulmaca, satranç veya kodlama öğrenmek de çok güzel seçenekler.
+
+Soru: Ders çalışamıyorum
+Cevap: Pomodoro tekniğini dene: 25 dakika telefonsuz çalış, 5 dakika mola ver; dört turdan sonra uzun bir mola yap. Çalışacağın konuyu küçük parçalara bölmek ve masanı sadeleştirmek de odaklanmayı kolaylaştırır.
+
+Soru: Odaklanamıyorum
+Cevap: Pomodoro tekniğini dene: 25 dakika telefonsuz çalış, 5 dakika mola ver; dört turdan sonra uzun bir mola yap. Çalışacağın konuyu küçük parçalara bölmek ve masanı sadeleştirmek de odaklanmayı kolaylaştırır.
+
+Soru: Ders çalışmaya nasıl motive olurum
+Cevap: Pomodoro tekniğini dene: 25 dakika telefonsuz çalış, 5 dakika mola ver; dört turdan sonra uzun bir mola yap. Çalışacağın konuyu küçük parçalara bölmek ve masanı sadeleştirmek de odaklanmayı kolaylaştırır.
+
+Soru: Nasıl verimli çalışırım
+Cevap: Pomodoro tekniğini dene: 25 dakika telefonsuz çalış, 5 dakika mola ver; dört turdan sonra uzun bir mola yap. Çalışacağın konuyu küçük parçalara bölmek ve masanı sadeleştirmek de odaklanmayı kolaylaştırır.
+
+Soru: Erken kalkamıyorum
+Cevap: Her gün aynı saatte yatıp kalkmak en etkili yöntem. Alarmı yataktan uzağa koy, uyanınca perdeyi açıp gün ışığı al ve bir bardak su iç. Bir hafta içinde vücudun alışmaya başlar.
+
+Soru: Sabahları uyanamıyorum
+Cevap: Her gün aynı saatte yatıp kalkmak en etkili yöntem. Alarmı yataktan uzağa koy, uyanınca perdeyi açıp gün ışığı al ve bir bardak su iç. Bir hafta içinde vücudun alışmaya başlar.
+
+Soru: Nasıl erken kalkarım
+Cevap: Her gün aynı saatte yatıp kalkmak en etkili yöntem. Alarmı yataktan uzağa koy, uyanınca perdeyi açıp gün ışığı al ve bir bardak su iç. Bir hafta içinde vücudun alışmaya başlar.
+
+Soru: Para biriktirmek istiyorum
+Cevap: Basit bir başlangıç: maaşın gelir gelmez küçük bir miktarı ayrı bir hesaba ayır, sonra kalanla harca. Bir ay boyunca harcamalarını not etmek de paranın nereye gittiğini görmeni sağlar. Yatırım kararları için bir uzmana danışmanı öneririm.
+
+Soru: Nasıl tasarruf ederim
+Cevap: Basit bir başlangıç: maaşın gelir gelmez küçük bir miktarı ayrı bir hesaba ayır, sonra kalanla harca. Bir ay boyunca harcamalarını not etmek de paranın nereye gittiğini görmeni sağlar. Yatırım kararları için bir uzmana danışmanı öneririm.
+
+Soru: Birikim yapmak için ne yapmalıyım
+Cevap: Basit bir başlangıç: maaşın gelir gelmez küçük bir miktarı ayrı bir hesaba ayır, sonra kalanla harca. Bir ay boyunca harcamalarını not etmek de paranın nereye gittiğini görmeni sağlar. Yatırım kararları için bir uzmana danışmanı öneririm.

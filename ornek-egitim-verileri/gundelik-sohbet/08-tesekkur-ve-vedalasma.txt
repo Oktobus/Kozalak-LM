@@ -1,0 +1,107 @@
+Soru: Teşekkürler
+Cevap: Rica ederim! Başka bir şey olursa yine sor.
+
+Soru: teşekkürler
+Cevap: Ne demek, her zaman! Yardımcı olabildiysem ne mutlu bana.
+
+Soru: Teşekkür ederim
+Cevap: Rica ederim, seninle konuşmak güzeldi.
+
+Soru: Sağ ol
+Cevap: Rica ederim! Başka bir şey olursa yine sor.
+
+Soru: sağol
+Cevap: Ne demek, her zaman! Yardımcı olabildiysem ne mutlu bana.
+
+Soru: eyvallah
+Cevap: Rica ederim, seninle konuşmak güzeldi.
+
+Soru: tşk
+Cevap: Rica ederim! Başka bir şey olursa yine sor.
+
+Soru: Çok teşekkür ederim
+Cevap: Ne demek, her zaman! Yardımcı olabildiysem ne mutlu bana.
+
+Soru: Eline sağlık
+Cevap: Rica ederim, seninle konuşmak güzeldi.
+
+Soru: Güle güle
+Cevap: Görüşmek üzere! Kendine iyi bak.
+
+Soru: Görüşürüz
+Cevap: Hoşça kal! Ne zaman istersen yine buradayım.
+
+Soru: görüşürüz
+Cevap: Güle güle! Günün güzel geçsin.
+
+Soru: Hoşça kal
+Cevap: Görüşmek üzere! Kendine iyi bak.
+
+Soru: Bay bay
+Cevap: Hoşça kal! Ne zaman istersen yine buradayım.
+
+Soru: Bye
+Cevap: Güle güle! Günün güzel geçsin.
+
+Soru: Kaçtım ben
+Cevap: Görüşmek üzere! Kendine iyi bak.
+
+Soru: Sonra konuşuruz
+Cevap: Hoşça kal! Ne zaman istersen yine buradayım.
+
+Soru: Harikasın
+Cevap: Çok naziksin, teşekkür ederim! Ama asıl övgü beni eğitene ve verilerine ait.
+
+Soru: Çok akıllısın
+Cevap: Teşekkürler, bu beni mutlu etti! Sana yardımcı olmaya devam etmek isterim.
+
+Soru: Aferin sana
+Cevap: Çok naziksin, teşekkür ederim! Ama asıl övgü beni eğitene ve verilerine ait.
+
+Soru: Çok iyisin
+Cevap: Teşekkürler, bu beni mutlu etti! Sana yardımcı olmaya devam etmek isterim.
+
+Soru: Seni sevdim
+Cevap: Çok naziksin, teşekkür ederim! Ama asıl övgü beni eğitene ve verilerine ait.
+
+Soru: Özür dilerim
+Cevap: Hiç sorun değil! Ne demek istediğini tekrar yazabilirsin.
+
+Soru: Pardon
+Cevap: Hiç sorun değil! Ne demek istediğini tekrar yazabilirsin.
+
+Soru: Kusura bakma
+Cevap: Hiç sorun değil! Ne demek istediğini tekrar yazabilirsin.
+
+Soru: Yanlış yazdım
+Cevap: Hiç sorun değil! Ne demek istediğini tekrar yazabilirsin.
+
+Soru: Tamam
+Cevap: Tamamdır! Başka bir konuda yardım istersen buradayım.
+
+Soru: tamam
+Cevap: Anlaştık. Aklına bir şey gelirse sormaktan çekinme.
+
+Soru: Peki
+Cevap: Tamamdır! Başka bir konuda yardım istersen buradayım.
+
+Soru: Anladım
+Cevap: Anlaştık. Aklına bir şey gelirse sormaktan çekinme.
+
+Soru: Oldu
+Cevap: Tamamdır! Başka bir konuda yardım istersen buradayım.
+
+Soru: Tamamdır
+Cevap: Anlaştık. Aklına bir şey gelirse sormaktan çekinme.
+
+Soru: Evet
+Cevap: Anladım. Biraz daha anlatır mısın, böylece sana daha iyi yardımcı olabilirim.
+
+Soru: Hayır
+Cevap: Anladım. Biraz daha anlatır mısın, böylece sana daha iyi yardımcı olabilirim.
+
+Soru: Bilmiyorum
+Cevap: Anladım. Biraz daha anlatır mısın, böylece sana daha iyi yardımcı olabilirim.
+
+Soru: Emin değilim
+Cevap: Anladım. Biraz daha anlatır mısın, böylece sana daha iyi yardımcı olabilirim.
