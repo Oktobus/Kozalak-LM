@@ -17,6 +17,8 @@ const fmtDur = (sec) => {
 const fmtDate = (t) => new Date(t).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
+const ico = (n, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
 function toast(msg, kind = '') {
   const d = document.createElement('div');
   d.className = 'toast ' + kind;
@@ -627,7 +629,7 @@ function samplePrompt(rec) {
   return { label: 'Başlangıç: "' + start + '…"', parts: [{ text: start }], stop: [TOK_SON], prefix: start };
 }
 
-function setPhase(t) { $('#tr-phase').textContent = t; }
+function setPhase(t) { $('#tr-phase').textContent = t; $('#sb-text').textContent = t; }
 function setBar(f) { $('#tr-bar').style.width = Math.max(0, Math.min(100, f * 100)).toFixed(1) + '%'; }
 
 function drawChart() {
@@ -640,25 +642,26 @@ function drawChart() {
   g.scale(dpr, dpr);
   g.clearRect(0, 0, w, h);
   const H = Train.hist;
-  g.fillStyle = '#8b93a7'; g.font = '12px system-ui';
+  g.fillStyle = '#5E6A77'; g.font = '12px "Segoe UI", "Noto Sans", sans-serif';
   if (H.length < 2) { g.fillText('Kayıp grafiği eğitim başlayınca çizilir', 14, 24); return; }
   // yumuşatılmış seri
   const sm = []; let e = H[0];
   for (const x of H) { e = 0.9 * e + 0.1 * x; sm.push(e); }
   const maxV = Math.max(...sm.slice(Math.min(3, sm.length - 1))) * 1.05, minV = Math.max(0, Math.min(...sm) * 0.9);
   const pad = 34, X = (i) => pad + (i / (sm.length - 1)) * (w - pad - 10), Y = (v) => 10 + (1 - (v - minV) / (maxV - minV || 1)) * (h - 30);
-  g.strokeStyle = '#2c3243'; g.lineWidth = 1;
+  g.strokeStyle = '#E3E7EB'; g.lineWidth = 1;
   for (let k = 0; k <= 4; k++) {
     const v = minV + (maxV - minV) * k / 4, y = Y(v);
     g.beginPath(); g.moveTo(pad, y); g.lineTo(w - 10, y); g.stroke();
     g.fillText(v.toFixed(1), 4, y + 4);
   }
-  g.strokeStyle = '#3a3f55'; g.beginPath();
+  g.strokeStyle = '#C9D3DC'; g.beginPath();
   H.forEach((v, i) => { const y = Y(Math.min(maxV, v)); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
-  const grd = g.createLinearGradient(0, 0, w, 0); grd.addColorStop(0, '#7c6cff'); grd.addColorStop(1, '#22c3a6');
-  g.strokeStyle = grd; g.lineWidth = 2.2; g.beginPath();
+  g.beginPath(); sm.forEach((v, i) => { const y = Y(v); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); });
+  g.lineTo(X(sm.length - 1), h - 20); g.lineTo(X(0), h - 20); g.closePath(); g.fillStyle = 'rgba(31,111,139,0.08)'; g.fill();
+  g.strokeStyle = '#1F6F8B'; g.lineWidth = 2; g.beginPath();
   sm.forEach((v, i) => { const y = Y(v); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
-  g.fillStyle = '#8b93a7'; g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
+  g.fillStyle = '#5E6A77'; g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
 }
 
 async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
@@ -755,7 +758,8 @@ async function runTraining(job) {
   $('#create-form').classList.add('hidden');
   $('#train-panel').classList.remove('hidden');
   $('#tr-done').classList.add('hidden');
-  $('#tr-done-msg').textContent = '✅ Model kaydedildi!';
+  $('#tr-done-msg').textContent = 'Model kaydedildi.';
+  $('#tr-done').classList.remove('fail');
   $('#btn-done-chat').classList.remove('hidden');
   $('#btn-stop').classList.remove('hidden');
   $('#btn-stop').disabled = false;
@@ -814,7 +818,8 @@ async function runTraining(job) {
     setPhase('Hata: ' + e.message.split('\n')[0]);
     toast('Eğitim hatası: ' + e.message.split('\n')[0], 'err');
     if (!rec || !rec.stats || !rec.stats.steps) {
-      $('#tr-done-msg').textContent = '❌ Eğitim tamamlanamadı, model kaydedilmedi.';
+      $('#tr-done-msg').textContent = 'Eğitim tamamlanamadı, model kaydedilmedi.';
+      $('#tr-done').classList.add('fail');
       $('#btn-done-chat').classList.add('hidden');
       $('#tr-done').classList.remove('hidden');
     }
@@ -889,13 +894,15 @@ async function importModelFile(file) {
 async function renderModels() {
   const list = (await DB.listMeta()).sort((a, b) => b.updated - a.updated);
   const el = $('#model-list');
-  if (!DB.ok) $('#storage-note').innerHTML = '<span class="warn">⚠ Tarayıcı yerel depoya izin vermiyor. Modeller sayfa kapanınca silinir, lütfen dışa aktararak kaydedin.</span>';
+  if (!DB.ok) $('#storage-note').innerHTML = '<span class="warn">' + ico('warn') + 'Tarayıcı yerel depoya izin vermiyor. Modeller sayfa kapanınca silinir; lütfen dışa aktararak kaydedin.</span>';
   if (!list.length) {
-    el.innerHTML = '<div class="empty">Henüz model yok.<br><br><button class="btn primary" data-go="create">🧠 İlk modelini oluştur</button> veya bir .yzm dosyasını içe aktar.</div>';
+    el.innerHTML = '<div class="empty">Kitaplıkta henüz model yok.<br><br><button class="btn primary" data-go="create">' + ico('create') + 'İlk Modeli Oluştur</button><br><br>veya bir .yzm dosyasını içe aktarın.</div>';
     return;
   }
   el.innerHTML = list.map((m) => `
     <div class="mcard" data-id="${esc(m.id)}">
+      <span class="m-ico">${ico('logo', 'xl')}</span>
+      <div>
       <h3>${esc(m.name)}</h3>
       <div class="mmeta">
         <span>Boyut: <b>${esc((PRESETS[m.preset] || {}).label || '?')} · ${fmtParams(m.nParams)} parametre</b></span>
@@ -907,11 +914,12 @@ async function renderModels() {
         <span>Güncellendi: <b>${fmtDate(m.updated)}</b></span>
       </div>
       <div class="mbtns">
-        <button class="btn primary sm" data-act="chat">💬 Sohbet Et</button>
-        <button class="btn sm" data-act="export">⬇ Dışa Aktar</button>
-        <button class="btn sm" data-act="continue">⏩ Eğitime Devam Et</button>
-        <button class="btn sm" data-act="rename">✏️ Yeniden Adlandır</button>
-        <button class="btn danger sm" data-act="delete">🗑 Sil</button>
+        <button class="btn primary sm" data-act="chat">${ico('chat')}Sohbet Et</button>
+        <button class="btn sm" data-act="export">${ico('download')}Dışa Aktar</button>
+        <button class="btn sm" data-act="continue">${ico('forward')}Eğitime Devam Et</button>
+        <button class="btn sm" data-act="rename">${ico('edit')}Yeniden Adlandır</button>
+        <button class="btn danger sm" data-act="delete">${ico('trash')}Sil</button>
+      </div>
       </div>
     </div>`).join('');
 }
@@ -929,7 +937,7 @@ async function refreshChatModels(selectId) {
   if (want && list.some((m) => m.id === want)) sel.value = want;
   if (!list.length) {
     $('#chat-log').innerHTML = '';
-    addSys('Henüz bir modelin yok. Önce "Model Oluştur" bölümünden bir model eğit veya "İçe / Dışa Aktar" bölümünden bir .yzm dosyası yükle.');
+    addSys('Henüz bir model yok. "Model Oluştur" sekmesinden bir model eğitin veya "Model Kitaplığı" sekmesinden bir .yzm dosyası içe aktarın.');
     Chat.id = null; Chat.rec = null;
     return;
   }
@@ -954,7 +962,7 @@ async function _loadChatModel(id) {
     Chat.rec = rec;
     sys.textContent = `"${rec.name}" hazır. ${fmtParams(rec.params.length)} parametre, ${fmtNum(rec.qa.length)} soru-cevap, ${fmtNum(rec.chunks.length)} belge parçası. ` +
       `Eğitim kaybı: ${rec.stats.loss != null ? rec.stats.loss.toFixed(2) : '–'} (${qualityLabel(rec.stats.loss)}).` +
-      (rec.qa.length ? '' : '\nİpucu: Bu model yalnızca belgelerle eğitildi. Sorulara verindeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için eğitim verisine soru-cevap örnekleri ekle.');
+      (rec.qa.length ? '' : '\nİpucu: Bu model yalnızca belgelerle eğitildi. Sorulara verinizdeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için eğitim verisine soru-cevap örnekleri ekleyin.');
   } catch (e) {
     sys.textContent = 'Model yüklenemedi: ' + e.message;
   }
@@ -977,7 +985,7 @@ function addMsg(role, text) {
   return d;
 }
 function scrollChat() { const l = $('#chat-log'); l.scrollTop = l.scrollHeight; }
-function setBadge(d, cls, text) { const b = $('.badge', d); b.className = 'badge ' + cls; b.textContent = text; }
+function setBadge(d, cls, text, icon) { const b = $('.badge', d); b.className = 'badge ' + cls; b.innerHTML = (icon ? ico(icon) : '') + '<span></span>'; $('span', b).textContent = text; }
 
 function tidyGenerated(t) {
   t = t.trim();
@@ -1004,7 +1012,7 @@ async function generateInto(d, question, docHits, lowConf) {
     parts.push({ text: question.trim() + '\n', max: Math.floor(T * 0.3), keepEnd: true });
     stop = [TOK_SON];
   }
-  setBadge(d, lowConf ? 'low' : 'gen', lowConf ? '✨ Model üretti · düşük güven (verinde bu konu az geçiyor)' : '✨ Model üretti');
+  setBadge(d, lowConf ? 'low' : 'gen', lowConf ? 'Model üretti · düşük güven (verinizde bu konu az geçiyor)' : 'Model üretti', 'spark');
   const body = $('.body', d);
   body.classList.add('typing');
   body.textContent = '';
@@ -1027,7 +1035,7 @@ async function sendChat() {
   const text = ta.value.trim();
   if (!text || Chat.busy) return;
   if (!Chat.rec && Chat.loading) await Chat.loading;
-  if (!Chat.rec) { toast('Önce bir model seç veya oluştur.', 'err'); return; }
+  if (!Chat.rec) { toast('Önce bir model seçin veya oluşturun.', 'err'); return; }
   ta.value = ''; autoGrow();
   addMsg('user', text);
   const d = addMsg('bot', '');
@@ -1052,7 +1060,7 @@ async function answer(d, text, mode) {
   const docScore = docHits[0] ? docHits[0].s : 0;
   const showQA = () => {
     const p = rec.qa[qaHit.i];
-    setBadge(d, 'exact', qaScore > 0.97 ? '📚 Eğitim verisinden (birebir eşleşme)' : `📚 Eğitim verisinden (benzer soru, %${Math.round(qaScore * 100)} eşleşme)`);
+    setBadge(d, 'exact', qaScore > 0.97 ? 'Eğitim verisinden (birebir eşleşme)' : `Eğitim verisinden (benzer soru, %${Math.round(qaScore * 100)} eşleşme)`, 'book');
     $('.body', d).textContent = p.a;
     $('.src', d).textContent = (qaScore > 0.97 ? '' : 'Eşleşen soru: "' + p.q + '" · ') + 'Kaynak: ' + p.src;
     addRegenButton(d, text, docHits);
@@ -1060,8 +1068,8 @@ async function answer(d, text, mode) {
   const showDocs = (unsure) => {
     const ans = extractiveAnswer(Chat.chunkIdx, rec.chunks, text, docHits);
     if (!ans || !ans.text) return false;
-    if (unsure) setBadge(d, 'low', '🔎 Tam emin değilim, verindeki en yakın bilgi');
-    else setBadge(d, 'exact', '🔎 Belgelerinden bulundu');
+    if (unsure) setBadge(d, 'low', 'Tam emin değilim, verinizdeki en yakın bilgi', 'search');
+    else setBadge(d, 'exact', 'Belgelerinizden bulundu', 'search');
     $('.body', d).textContent = ans.text;
     $('.src', d).textContent = 'Kaynak: ' + ans.sources.join(', ');
     addRegenButton(d, text, docHits);
@@ -1071,8 +1079,8 @@ async function answer(d, text, mode) {
   if (mode === 'search') {
     if (qaScore >= 0.3 && qaScore >= docScore) return showQA();
     if (docScore >= 0.08 && showDocs()) return;
-    setBadge(d, 'low', '🔎 Bulunamadı');
-    $('.body', d).textContent = 'Verilerinde bu soruyla ilgili bir bilgi bulamadım.';
+    setBadge(d, 'low', 'Bulunamadı', 'search');
+    $('.body', d).textContent = 'Verilerinizde bu soruyla ilgili bir bilgi bulamadım.';
     return;
   }
   // Akıllı (hibrit) mod: en güvenilir kaynağı seç
@@ -1081,10 +1089,10 @@ async function answer(d, text, mode) {
   if (qaScore >= 0.2) return generateInto(d, text, docHits, true);
   if (docScore >= 0.05 && showDocs(true)) return;
   // verinde ilgili hiçbir şey yok: uydurmak yerine dürüstçe söyle
-  setBadge(d, 'low', '🤔 Verinde bulunamadı');
-  $('.body', d).textContent = 'Eğitim verilerinde bu konuyla ilgili bir bilgi bulamadım. Ben yalnızca bana verdiğin verilerden öğrendiklerimi bilebilirim.';
+  setBadge(d, 'low', 'Verinizde bulunamadı', 'question');
+  $('.body', d).textContent = 'Eğitim verilerinde bu konuyla ilgili bir bilgi bulamadım. Yalnızca bana verdiğiniz verilerden öğrendiklerimi bilebilirim.';
   const act = $('.act', d);
-  act.innerHTML = '<button class="btn sm">✨ Yine de model bir şey üretsin</button>';
+  act.innerHTML = '<button class="btn sm">' + ico('spark') + 'Yine de model bir cevap üretsin</button>';
   $('button', act).onclick = async () => {
     if (Chat.busy) return;
     act.innerHTML = '';
@@ -1096,7 +1104,7 @@ async function answer(d, text, mode) {
 
 function addRegenButton(d, text, docHits) {
   const act = $('.act', d);
-  act.innerHTML = '<button class="btn sm">✨ Bunu modelin kendisi üretsin</button>';
+  act.innerHTML = '<button class="btn sm">' + ico('spark') + 'Bunu modelin kendisi üretsin</button>';
   $('button', act).onclick = async () => {
     if (Chat.busy) return;
     act.innerHTML = '';
@@ -1123,15 +1131,15 @@ async function onFilesChosen(fileList, label) {
   const parsed = await readFiles(files, (i, n) => { sum.innerHTML = `<p class="muted">Dosyalar okunuyor... ${i}/${n}</p>`; });
   Train.parsed = parsed;
   $('#folder-label').textContent = label;
-  if (!$('#in-name').value.trim()) $('#in-name').value = label.replace(/^📁\s*/, '').replace(/\s*\(.*$/, '');
+  if (!$('#in-name').value.trim()) $('#in-name').value = label.replace(/\s*\(.*$/, '');
   const okFiles = parsed.files.filter((f) => f.status === 'ok');
   const rows = parsed.files.slice().sort((a, b) => (a.status === 'ok' ? 0 : 1) - (b.status === 'ok' ? 0 : 1)).slice(0, 1000).map((f) => `
     <tr><td>${esc(f.name)}</td><td>${esc(f.kind)}</td><td>${f.status === 'ok' ? fmtNum(f.chars) : ''}</td><td>${f.nQA ? fmtNum(f.nQA) : ''}</td>
-    <td class="${f.status === 'ok' ? (f.note ? 'warn' : 'ok') : 'bad'}">${f.status === 'ok' ? (f.note ? '⚠ ' + esc(f.note) : '✓ Kullanılacak') : '✗ ' + esc(f.note)}</td></tr>`).join('');
+    <td class="${f.status === 'ok' ? (f.note ? 'warn' : 'ok') : 'bad'}">${f.status === 'ok' ? (f.note ? ico('warn') + esc(f.note) : ico('check') + 'Kullanılacak') : ico('x') + esc(f.note)}</td></tr>`).join('');
   let notice = '';
-  if (!parsed.chars) notice = '<div class="notice">Kullanılabilir metin bulunamadı. Lütfen .txt, .md, .docx gibi metin dosyaları içeren bir klasör seç.</div>';
-  else if (parsed.chars < 5000) notice = '<div class="notice">Veri çok az (5.000 karakterden az). Model çalışır ama dil yeteneği sınırlı kalır. Daha fazla metin veya soru-cevap eklemen önerilir.</div>';
-  else if (!parsed.qa.length) notice = '<div class="notice">Soru-cevap verisi bulunamadı. Model belgelerinden dil öğrenir ve sorulara belgelerindeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için "Soru: / Cevap:" biçiminde bir dosya eklemen önerilir.</div>';
+  if (!parsed.chars) notice = '<div class="notice">Kullanılabilir metin bulunamadı. Lütfen .txt, .md, .docx gibi metin dosyaları içeren bir klasör seçin.</div>';
+  else if (parsed.chars < 5000) notice = '<div class="notice">Veri çok az (5.000 karakterden az). Model çalışır ama dil yeteneği sınırlı kalır. Daha fazla metin veya soru-cevap eklemeniz önerilir.</div>';
+  else if (!parsed.qa.length) notice = '<div class="notice">Soru-cevap verisi bulunamadı. Model belgelerinizden dil öğrenir ve sorulara belgelerinizdeki ilgili cümlelerle cevap verir. Sohbet tarzı cevaplar için "Soru: / Cevap:" biçiminde bir dosya eklemeniz önerilir.</div>';
   sum.innerHTML = `
     <div class="sumgrid">
       <div><span>Kullanılacak dosya</span><b>${fmtNum(okFiles.length)} / ${fmtNum(parsed.files.length)}</b></div>
@@ -1182,13 +1190,13 @@ async function modelAction(id, act) {
       const n = prompt('Yeni model adı:', meta.name);
       if (n && n.trim()) { meta.name = n.trim().slice(0, 60); await DB.saveMeta(meta); renderModels(); if (Chat.id === id) Chat.id = null; }
     } else if (act === 'delete') {
-      if (confirm(`"${meta.name}" modeli kalıcı olarak silinsin mi?\nDışa aktarmadıysan bu işlem geri alınamaz.`)) {
+      if (confirm(`"${meta.name}" modeli kalıcı olarak silinsin mi?\nDışa aktarmadıysanız bu işlem geri alınamaz.`)) {
         await DB.del(id); if (Chat.id === id) { Chat.id = null; Chat.rec = null; } renderModels(); toast('Model silindi');
       }
     } else if (act === 'continue') {
       if (Train.running) { toast('Zaten bir eğitim sürüyor.', 'err'); return; }
       const dlg = $('#dlg-continue');
-      $('#dlg-cont-name').textContent = `"${meta.name}" — şimdiye kadar ${fmtDur(meta.stats.seconds)} eğitildi, kayıp ${meta.stats.loss != null ? meta.stats.loss.toFixed(3) : '–'}. Aynı veriyle eğitmeye devam eder.`;
+      $('#dlg-cont-name').textContent = `"${meta.name}" — şimdiye kadar ${fmtDur(meta.stats.seconds)} eğitildi, kayıp ${meta.stats.loss != null ? meta.stats.loss.toFixed(3) : '–'}. Aynı veriyle eğitime devam edilir.`;
       dlg.returnValue = '';
       dlg.showModal();
       dlg.onclose = () => {
@@ -1205,6 +1213,7 @@ function init() {
   const hc = navigator.hardwareConcurrency || 4;
   $('#in-cores').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}${i + 1 === defaultCores() ? ' (önerilen)' : ''}</option>`).join('');
   $('#in-cores').value = defaultCores();
+  $('#sb-cores').textContent = hc + ' işlemci çekirdeği';
   updatePresetInfo();
 
   $('#btn-folder').onclick = () => $('#in-folder').click();
@@ -1213,7 +1222,7 @@ function init() {
     const f = e.target.files;
     if (!f.length) return;
     const root = (f[0].webkitRelativePath || '').split('/')[0] || 'Klasör';
-    onFilesChosen(f, '📁 ' + root + ` (${f.length} dosya)`);
+    onFilesChosen(f, root + ` (${f.length} dosya)`);
     e.target.value = '';
   };
   $('#in-files').onchange = (e) => {
