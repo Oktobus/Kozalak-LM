@@ -1,11 +1,26 @@
 <!DOCTYPE html>
+<!--
+  Kozalak — Yerel Dil Modeli Stüdyosu
+  Copyright (C) 2026 Oktobus
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kozalak — Yerel Dil Modeli Stüdyosu</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
-<style>/* =====================================================================
+<style>/*
+ * Kozalak — Yerel Dil Modeli Stüdyosu
+ * Copyright (C) 2026 Oktobus
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Bu program özgür yazılımdır: GNU Genel Kamu Lisansı (GPL) sürüm 3 veya
+ * (tercihinize göre) daha sonraki bir sürümünün koşulları altında yeniden
+ * dağıtabilir ve/veya değiştirebilirsiniz. Program hiçbir garanti olmaksızın
+ * dağıtılır. Ayrıntılar için LICENSE dosyasına bakın.
+ */
+/* =====================================================================
    Kozalak — arayüz teması
    Klasik masaüstü uygulaması dili (başlık çubuğu, sekmeler, grup kutuları,
    özellik tablosu, durum çubuğu) modern ve sade bir yorumla.
@@ -228,6 +243,8 @@ details > summary:hover { text-decoration: underline; }
 }
 .steps b { display: block; }
 .steps p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+.footnote a { color: var(--accent-d); }
+.footnote + .footnote { margin-top: 6px; padding-top: 0; border-top: 0; }
 .footnote { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--edge-soft); font-size: .84rem; }
 
 /* ---------------- Model oluştur ---------------- */
@@ -485,6 +502,7 @@ dialog form > p { margin-top: 0; }
           <li><div><b>Cevaplama (RAG)</b><p>Sohbette önce verinizde ilgili bilgi aranır, ardından cevap bu bilgiye dayanarak verilir.</p></div></li>
         </ol>
         <p class="footnote muted">Büyük ticari modeller milyarlarca parametreyle eğitilir. Buradaki modeller 1 ile 6 milyon parametre arasındadır; cevap kalitesi büyük ölçüde verinin kalitesine, miktarına ve eğitim süresine bağlıdır.</p>
+        <p class="footnote muted">Kozalak özgür yazılımdır ve <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a> lisansıyla, hiçbir garanti olmaksızın dağıtılır. © 2026 Oktobus</p>
       </div>
     </div>
   </section>
@@ -668,7 +686,17 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
 
 <div id="toasts"></div>
 
-<script id="engine-src">'use strict';
+<script id="engine-src">/*
+ * Kozalak — Yerel Dil Modeli Stüdyosu
+ * Copyright (C) 2026 Oktobus
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Bu program özgür yazılımdır: GNU Genel Kamu Lisansı (GPL) sürüm 3 veya
+ * (tercihinize göre) daha sonraki bir sürümünün koşulları altında yeniden
+ * dağıtabilir ve/veya değiştirebilirsiniz. Program hiçbir garanti olmaksızın
+ * dağıtılır. Ayrıntılar için LICENSE dosyasına bakın.
+ */
+'use strict';
 /* =====================================================================
    YEREL YZ - MOTOR
    Sıfırdan yazılmış: BPE tokenizer + GPT (Transformer) eğitimi ve çıkarımı.
@@ -1491,7 +1519,17 @@ if (_isWorker) {
   };
 }
 </script>
-<script>'use strict';
+<script>/*
+ * Kozalak — Yerel Dil Modeli Stüdyosu
+ * Copyright (C) 2026 Oktobus
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Bu program özgür yazılımdır: GNU Genel Kamu Lisansı (GPL) sürüm 3 veya
+ * (tercihinize göre) daha sonraki bir sürümünün koşulları altında yeniden
+ * dağıtabilir ve/veya değiştirebilirsiniz. Program hiçbir garanti olmaksızın
+ * dağıtılır. Ayrıntılar için LICENSE dosyasına bakın.
+ */
+'use strict';
 /* =====================================================================
    YEREL YZ - UYGULAMA
    ===================================================================== */

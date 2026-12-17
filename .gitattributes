@@ -1,0 +1,12 @@
+# Satır sonları her sistemde LF
+* text=auto eol=lf
+
+# Görseller
+*.png binary
+*.webp binary
+
+# Kozalak.html, src/ klasöründen build.py ile üretilir; dil istatistiklerine sayılmasın
+Kozalak.html linguist-generated=true
+
+# Örnek eğitim verileri kod değil, belge sayılsın
+ornek-egitim-verileri/** linguist-documentation=true

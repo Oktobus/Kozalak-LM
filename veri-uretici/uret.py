@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Kozalak — Copyright (C) 2026 Oktobus
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Referans tablolarından soru-cevap eğitim dosyaları üretir.
 
 Çıktılar ../ornek-egitim-verileri/yazilim-ve-kodlama/ klasörüne yazılır. Bu betik eğitim

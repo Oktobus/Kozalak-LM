@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Kozalak — Copyright (C) 2026 Oktobus
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Gündelik sohbet eğitim verisini üretir.
 
 Her konu (niyet) için kullanıcıların aynı şeyi sorabileceği farklı söyleyişler

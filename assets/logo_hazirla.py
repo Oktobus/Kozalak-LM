@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Kozalak — Copyright (C) 2026 Oktobus
+# SPDX-License-Identifier: GPL-3.0-or-later
 """kozalak-kaynak.webp görselinden uygulama logosunu üretir.
 
 Görselin arka planı zaten saydamdır. Betik kozalağı kırpar, kare bir alana

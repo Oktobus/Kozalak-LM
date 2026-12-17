@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Kozalak — Copyright (C) 2026 Oktobus
+# SPDX-License-Identifier: GPL-3.0-or-later
 """src/ klasöründeki dosyaları ve assets/ içindeki logoyu tek bir Kozalak.html dosyasında birleştirir."""
 import base64
 from pathlib import Path

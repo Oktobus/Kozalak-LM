@@ -1,4 +1,6 @@
 #!/bin/sh
+# Kozalak — Copyright (C) 2026 Oktobus
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Kozalak'ı yerel bir adresten (localhost) açar. İnternet kullanılmaz.
 # Normalde Kozalak.html dosyasına çift tıklamak yeterlidir; tarayıcınız
 # dosyadan açılan sayfalarda modelleri kaydetmiyorsa bu betiği kullanın.

@@ -1,3 +1,13 @@
+/*
+ * Kozalak — Yerel Dil Modeli Stüdyosu
+ * Copyright (C) 2026 Oktobus
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Bu program özgür yazılımdır: GNU Genel Kamu Lisansı (GPL) sürüm 3 veya
+ * (tercihinize göre) daha sonraki bir sürümünün koşulları altında yeniden
+ * dağıtabilir ve/veya değiştirebilirsiniz. Program hiçbir garanti olmaksızın
+ * dağıtılır. Ayrıntılar için LICENSE dosyasına bakın.
+ */
 'use strict';
 /* =====================================================================
    YEREL YZ - MOTOR
