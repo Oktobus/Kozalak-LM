@@ -34,7 +34,7 @@ Adı, içinde tohum taşıyan kozalaktan gelir: verdiğiniz veri tohumdur, Kozal
 - **Çok çekirdekli eğitim.** İşlemcinin tüm çekirdeklerini Web Worker'larla paralel kullanır.
 - **Geniş dosya desteği.** `.txt`, `.md`, `.docx`, `.odt`, `.pptx`, `.pdf`, `.html`, `.rtf`, `.csv`, `.json` ve `.jsonl` dosyalarını okur.
 - **Akıllı cevaplama.** Soru-cevap verisini ve belgelerinizi arar; emin değilse bunu söyler, uydurmaz.
-- **Taşınabilir modeller.** Eğittiğiniz modeli tek bir `.yzm` dosyası olarak dışa aktarıp başka bir bilgisayarda içe aktarabilir, eğitime kaldığı yerden devam edebilirsiniz.
+- **Taşınabilir modeller.** Eğittiğiniz modeli tek bir `.kzm` dosyası olarak dışa aktarıp başka bir bilgisayarda içe aktarabilir, eğitime kaldığı yerden devam edebilirsiniz.
 
 ## Ekran görüntüleri
 
@@ -50,7 +50,7 @@ Adı, içinde tohum taşıyan kozalaktan gelir: verdiğiniz veri tohumdur, Kozal
 
 1. Bu depoyu indirin (**Code → Download ZIP**) veya klonlayın:
    ```bash
-   git clone https://github.com/KULLANICI_ADI/kozalak.git
+   git clone https://github.com/Oktobus/kozalak.git
    ```
 2. `Kozalak.html` dosyasını güncel bir tarayıcıda (Firefox, Chrome, Edge) açın.
 3. **Model Oluştur** sekmesinde bir klasör seçin. Denemek için `ornek-egitim-verileri/gundelik-sohbet` klasörünü kullanabilirsiniz.
@@ -105,7 +105,7 @@ flowchart LR
     A[Klasör seçimi] --> B[Dosya okuyucu<br>txt, docx, pdf, csv...]
     B --> C[BPE tokenizer<br>kendi sözlüğünü kurar]
     C --> D[Transformer eğitimi<br>çok çekirdekli]
-    D --> E[(Model<br>IndexedDB / .yzm)]
+    D --> E[(Model<br>IndexedDB / .kzm)]
     E --> F[Sohbet]
     B --> G[Arama dizini<br>TF-IDF]
     G --> F
@@ -117,9 +117,9 @@ flowchart LR
 4. **Eğitim:** Model metindeki bir sonraki parçayı tahmin etmeyi öğrenir. AdamW, gradyan kırpma, ısınma ve kosinüs öğrenme oranı kullanılır. Her çekirdek verinin bir kısmını işler, gradyanlar birleştirilir.
 5. **Sohbet:** Önce soru-cevap verisinde ve belgelerde arama yapılır (RAG). Güvenilir bir eşleşme yoksa model cevabı kelime kelime üretir ve bunu "düşük güven" olarak işaretler.
 
-## `.yzm` model dosyası
+## `.kzm` model dosyası
 
-Kozalak'a özel, basit bir ikili biçimdir: `YZM1` imzası, JSON başlık (model ayarları, sözlük, soru-cevap listesi, belge parçaları) ve ardından 4 bayta hizalanmış ham diziler (ağırlıklar ve token dizileri). Dosya, modeli başka bir bilgisayarda hem sohbet için hem de eğitime devam etmek için kullanmaya yeter.
+Kozalak'a özel, basit bir ikili biçimdir: `KZM1` imzası, JSON başlık (model ayarları, sözlük, soru-cevap listesi, belge parçaları) ve ardından 4 bayta hizalanmış ham diziler (ağırlıklar ve token dizileri). Dosya, modeli başka bir bilgisayarda hem sohbet için hem de eğitime devam etmek için kullanmaya yeter. Önceki sürümlerin ürettiği `.yzm` dosyaları da içe aktarılabilir.
 
 ## Proje yapısı
 
@@ -154,7 +154,7 @@ Motorun doğruluğunu kontrol etmek için proje klasöründe yerel bir sunucu ba
 - Modeller birkaç milyon parametrelidir; büyük ticari sohbet modellerinin yerini tutmaz. Cevap kalitesi büyük ölçüde verinin kalitesine, miktarına ve eğitim süresine bağlıdır.
 - Eğitim işlemcide yapılır; ekran kartı kullanılmaz.
 - PDF desteği temel düzeydedir. Taranmış veya karmaşık PDF'ler için metni `.txt` olarak kaydetmeniz önerilir.
-- Modeller tarayıcının yerel deposunda saklanır. Tarayıcı verilerini silmeden önce modellerinizi `.yzm` olarak dışa aktarın.
+- Modeller tarayıcının yerel deposunda saklanır. Tarayıcı verilerini silmeden önce modellerinizi `.kzm` olarak dışa aktarın.
 
 ## Lisans
 
@@ -168,4 +168,4 @@ Kozalak, [GNU Genel Kamu Lisansı sürüm 3 (GPL v3)](LICENSE) ile dağıtılan 
 - Yaptığınız değişikliklerin kaynak kodunu da aynı GPL v3 lisansıyla açık kaynak olarak paylaşmalısınız.
 - Değişiklik yaptığınızı ve ne zaman yaptığınızı belirtmelisiniz.
 
-Önerilen atıf: `Bu proje Kozalak (https://github.com/KULLANICI_ADI/kozalak) tabanlıdır.`
+Önerilen atıf: `Bu proje Kozalak (https://github.com/Oktobus/kozalak) tabanlıdır.`

@@ -482,7 +482,7 @@ dialog form > p { margin-top: 0; }
           </button>
           <button class="bigcard" data-go="models">
             <span class="ico"><svg class="i lg"><use href="#i-library"/></svg></span>
-            <span><h3>Model Kitaplığı</h3><p>Modellerinizi tek bir .yzm dosyası olarak dışa aktarın, başka bilgisayara taşıyın, içe aktarın veya eğitime devam edin.</p></span>
+            <span><h3>Model Kitaplığı</h3><p>Modellerinizi tek bir .kzm dosyası olarak dışa aktarın, başka bilgisayara taşıyın, içe aktarın veya eğitime devam edin.</p></span>
             <svg class="i go"><use href="#i-chevron"/></svg>
           </button>
           <button class="bigcard" data-go="chat">
@@ -621,11 +621,11 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
   <section id="scr-models" class="screen">
     <div class="doc-head">
       <span class="doc-ico"><svg class="i lg"><use href="#i-library"/></svg></span>
-      <div class="grow"><h2>Model Kitaplığı</h2><p>Bu bilgisayarda kayıtlı modeller. Dışa aktarılan .yzm dosyası başka bir bilgisayarda içe aktarılabilir.</p></div>
-      <button class="btn primary" id="btn-import"><svg class="i"><use href="#i-upload"/></svg>İçe Aktar (.yzm)...</button>
-      <input type="file" id="in-import" accept=".yzm" multiple hidden>
+      <div class="grow"><h2>Model Kitaplığı</h2><p>Bu bilgisayarda kayıtlı modeller. Dışa aktarılan .kzm dosyası başka bir bilgisayarda içe aktarılabilir.</p></div>
+      <button class="btn primary" id="btn-import"><svg class="i"><use href="#i-upload"/></svg>İçe Aktar (.kzm)...</button>
+      <input type="file" id="in-import" accept=".kzm,.yzm" multiple hidden>
     </div>
-    <p class="muted" id="storage-note">Modeller bu tarayıcının yerel deposunda saklanır. Yedeklemek veya taşımak için "Dışa Aktar" ile .yzm dosyası oluşturun.</p>
+    <p class="muted" id="storage-note">Modeller bu tarayıcının yerel deposunda saklanır. Yedeklemek veya taşımak için "Dışa Aktar" ile .kzm dosyası oluşturun.</p>
     <div id="model-list" class="model-list"></div>
   </section>
 
@@ -1679,7 +1679,7 @@ class EngineWorker {
    ===================================================================== */
 const BIN_EXT = new Set(('png jpg jpeg gif bmp webp ico tif tiff psd svg heic mp3 wav ogg flac m4a aac opus mp4 avi mkv mov webm wmv ' +
   'zip rar 7z gz tgz bz2 xz tar exe msi dll so dylib bin iso img dmg apk woff woff2 ttf otf eot doc ppt xls ' +
-  'db sqlite sqlite3 class jar pyc o a lib obj yzm pkl pt pth onnx safetensors gguf npy npz h5 ds_store lnk').split(' '));
+  'db sqlite sqlite3 class jar pyc o a lib obj kzm yzm pkl pt pth onnx safetensors gguf npy npz h5 ds_store lnk').split(' '));
 
 function decodeText(buf) {
   let u8 = new Uint8Array(buf);
@@ -2364,15 +2364,16 @@ async function runTraining(job) {
 }
 
 /* =====================================================================
-   İÇE / DIŞA AKTARMA (.yzm dosya biçimi)
-   [ 'YZM1' | uint32 başlık uzunluğu | JSON başlık | dolgu | ikili diziler ]
+   İÇE / DIŞA AKTARMA (.kzm dosya biçimi)
+   [ 'KZM1' | uint32 başlık uzunluğu | JSON başlık | dolgu | ikili diziler ]
+   Eski sürümlerin ürettiği .yzm dosyaları ('YZM1') da içe aktarılabilir.
    ===================================================================== */
 async function exportModel(id) {
   const rec = await DB.getFull(id);
   const arrays = [['params', rec.params], ['docTokens', rec.docTokens], ['qaTokens', rec.qaTokens], ['qaStarts', rec.qaStarts]];
   const meta = {};
   for (const k of Object.keys(rec)) if (!DATA_KEYS.includes(k)) meta[k] = rec[k];
-  const header = { format: 'yerel-yz-model', version: 1, meta, merges: rec.merges, qa: rec.qa, chunks: rec.chunks, arrays: [] };
+  const header = { format: 'kozalak-model', version: 1, meta, merges: rec.merges, qa: rec.qa, chunks: rec.chunks, arrays: [] };
   let off = 0;
   for (const [name, arr] of arrays) {
     const type = arr instanceof Float32Array ? 'f32' : arr instanceof Uint16Array ? 'u16' : 'i32';
@@ -2381,7 +2382,7 @@ async function exportModel(id) {
   }
   const hb = new TextEncoder().encode(JSON.stringify(header));
   const pre = new Uint8Array(8);
-  pre.set([0x59, 0x5A, 0x4D, 0x31]); // YZM1
+  pre.set([0x4B, 0x5A, 0x4D, 0x31]); // KZM1
   new DataView(pre.buffer).setUint32(4, hb.length, true);
   const pad = (4 - ((8 + hb.length) % 4)) % 4;
   const parts = [pre, hb, new Uint8Array(pad)];
@@ -2392,7 +2393,7 @@ async function exportModel(id) {
   const blob = new Blob(parts, { type: 'application/octet-stream' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = rec.name.replace(/[\\/:*?"<>|]+/g, '_') + '.yzm';
+  a.download = rec.name.replace(/[\\/:*?"<>|]+/g, '_') + '.kzm';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   toast(`Dışa aktarıldı: ${a.download} (${fmtBytes(blob.size)})`, 'ok');
@@ -2401,10 +2402,11 @@ async function exportModel(id) {
 async function importModelFile(file) {
   const buf = await file.arrayBuffer();
   const u8 = new Uint8Array(buf);
-  if (!(u8[0] === 0x59 && u8[1] === 0x5A && u8[2] === 0x4D && u8[3] === 0x31)) throw new Error(file.name + ': geçerli bir .yzm model dosyası değil');
+  const magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+  if (magic !== 'KZM1' && magic !== 'YZM1') throw new Error(file.name + ': geçerli bir .kzm model dosyası değil');
   const hlen = new DataView(buf).getUint32(4, true);
   const header = JSON.parse(new TextDecoder().decode(u8.subarray(8, 8 + hlen)));
-  if (header.format !== 'yerel-yz-model') throw new Error('Bilinmeyen model biçimi');
+  if (header.format !== 'kozalak-model' && header.format !== 'yerel-yz-model') throw new Error('Bilinmeyen model biçimi');
   const base = 8 + hlen + ((4 - ((8 + hlen) % 4)) % 4);
   const rec = Object.assign({}, header.meta, { merges: header.merges, qa: header.qa, chunks: header.chunks });
   for (const a of header.arrays) {
@@ -2427,7 +2429,7 @@ async function renderModels() {
   const el = $('#model-list');
   if (!DB.ok) $('#storage-note').innerHTML = '<span class="warn">' + ico('warn') + 'Tarayıcı yerel depoya izin vermiyor. Modeller sayfa kapanınca silinir; lütfen dışa aktararak kaydedin.</span>';
   if (!list.length) {
-    el.innerHTML = '<div class="empty">Kitaplıkta henüz model yok.<br><br><button class="btn primary" data-go="create">' + ico('create') + 'İlk Modeli Oluştur</button><br><br>veya bir .yzm dosyasını içe aktarın.</div>';
+    el.innerHTML = '<div class="empty">Kitaplıkta henüz model yok.<br><br><button class="btn primary" data-go="create">' + ico('create') + 'İlk Modeli Oluştur</button><br><br>veya bir .kzm dosyasını içe aktarın.</div>';
     return;
   }
   el.innerHTML = list.map((m) => `
@@ -2468,7 +2470,7 @@ async function refreshChatModels(selectId) {
   if (want && list.some((m) => m.id === want)) sel.value = want;
   if (!list.length) {
     $('#chat-log').innerHTML = '';
-    addSys('Henüz bir model yok. "Model Oluştur" sekmesinden bir model eğitin veya "Model Kitaplığı" sekmesinden bir .yzm dosyası içe aktarın.');
+    addSys('Henüz bir model yok. "Model Oluştur" sekmesinden bir model eğitin veya "Model Kitaplığı" sekmesinden bir .kzm dosyası içe aktarın.');
     Chat.id = null; Chat.rec = null;
     return;
   }

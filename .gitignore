@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 
 # Dışa aktarılmış model dosyaları (büyük ikili dosyalar)
+*.kzm
 *.yzm
