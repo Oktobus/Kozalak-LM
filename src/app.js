@@ -652,26 +652,27 @@ function drawChart() {
   g.scale(dpr, dpr);
   g.clearRect(0, 0, w, h);
   const H = Train.hist;
-  g.fillStyle = '#5E6A77'; g.font = '12px "Segoe UI", "Noto Sans", sans-serif';
+  const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue(n).trim();
+  g.fillStyle = c('--muted'); g.font = '12px "Segoe UI", "Noto Sans", sans-serif';
   if (H.length < 2) { g.fillText('Kayıp grafiği eğitim başlayınca çizilir', 14, 24); return; }
   // yumuşatılmış seri
   const sm = []; let e = H[0];
   for (const x of H) { e = 0.9 * e + 0.1 * x; sm.push(e); }
   const maxV = Math.max(...sm.slice(Math.min(3, sm.length - 1))) * 1.05, minV = Math.max(0, Math.min(...sm) * 0.9);
   const pad = 34, X = (i) => pad + (i / (sm.length - 1)) * (w - pad - 10), Y = (v) => 10 + (1 - (v - minV) / (maxV - minV || 1)) * (h - 30);
-  g.strokeStyle = '#E3E7EB'; g.lineWidth = 1;
+  g.strokeStyle = c('--chart-grid'); g.lineWidth = 1;
   for (let k = 0; k <= 4; k++) {
     const v = minV + (maxV - minV) * k / 4, y = Y(v);
     g.beginPath(); g.moveTo(pad, y); g.lineTo(w - 10, y); g.stroke();
     g.fillText(v.toFixed(1), 4, y + 4);
   }
-  g.strokeStyle = '#C9D3DC'; g.beginPath();
+  g.strokeStyle = c('--chart-raw'); g.beginPath();
   H.forEach((v, i) => { const y = Y(Math.min(maxV, v)); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
   g.beginPath(); sm.forEach((v, i) => { const y = Y(v); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); });
-  g.lineTo(X(sm.length - 1), h - 20); g.lineTo(X(0), h - 20); g.closePath(); g.fillStyle = 'rgba(31,111,139,0.08)'; g.fill();
-  g.strokeStyle = '#1F6F8B'; g.lineWidth = 2; g.beginPath();
+  g.lineTo(X(sm.length - 1), h - 20); g.lineTo(X(0), h - 20); g.closePath(); g.fillStyle = c('--chart-fill'); g.fill();
+  g.strokeStyle = c('--accent-d'); g.lineWidth = 2; g.beginPath();
   sm.forEach((v, i) => { const y = Y(v); i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); }); g.stroke();
-  g.fillStyle = '#5E6A77'; g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
+  g.fillStyle = c('--muted'); g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
 }
 
 async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
@@ -1220,7 +1221,38 @@ async function modelAction(id, act) {
   } catch (e) { toast('Hata: ' + e.message, 'err'); }
 }
 
+/* =====================================================================
+   TEMA (açık / koyu)
+   Seçim tarayıcıda saklanır; hiç seçilmediyse sistem ayarı izlenir.
+   ===================================================================== */
+const THEME_KEY = 'kozalak-tema';
+function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+function applyTheme(t, animate) {
+  if (animate) {
+    document.body.classList.add('theme-anim');
+    clearTimeout(applyTheme.timer);
+    applyTheme.timer = setTimeout(() => document.body.classList.remove('theme-anim'), 300);
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  const dark = t === 'dark', b = $('#btn-theme');
+  b.innerHTML = ico(dark ? 'sun' : 'moon') + `<span>${dark ? 'Açık tema' : 'Koyu tema'}</span>`;
+  b.title = dark ? 'Açık temaya geç' : 'Koyu temaya geç';
+  b.setAttribute('aria-label', b.title);
+  if (!$('#train-panel').classList.contains('hidden')) drawChart();
+}
+function initTheme() {
+  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  $('#btn-theme').onclick = () => {
+    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    applyTheme(t, true);
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', (e) => { if (!storedTheme()) applyTheme(e.matches ? 'dark' : 'light', true); });
+}
+
 function init() {
+  initTheme();
   // çekirdek seçimi
   const hc = navigator.hardwareConcurrency || 4;
   $('#in-cores').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}${i + 1 === defaultCores() ? ' (önerilen)' : ''}</option>`).join('');

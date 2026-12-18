@@ -35,6 +35,7 @@ Adı, içinde tohum taşıyan kozalaktan gelir: verdiğiniz veri tohumdur, Kozal
 - **Geniş dosya desteği.** `.txt`, `.md`, `.docx`, `.odt`, `.pptx`, `.pdf`, `.html`, `.rtf`, `.csv`, `.json` ve `.jsonl` dosyalarını okur.
 - **Akıllı cevaplama.** Soru-cevap verisini ve belgelerinizi arar; emin değilse bunu söyler, uydurmaz.
 - **Taşınabilir modeller.** Eğittiğiniz modeli tek bir `.kzm` dosyası olarak dışa aktarıp başka bir bilgisayarda içe aktarabilir, eğitime kaldığı yerden devam edebilirsiniz.
+- **Açık ve koyu tema.** Göz yormayan yumuşak renkler; tema ilk açılışta sistem ayarınızı izler, başlık çubuğundaki düğmeyle değiştirilebilir ve seçiminiz hatırlanır.
 
 ## Ekran görüntüleri
 
@@ -45,6 +46,14 @@ Adı, içinde tohum taşıyan kozalaktan gelir: verdiğiniz veri tohumdur, Kozal
 | <img src="docs/ekran-goruntuleri/egitim.png" alt="Eğitim ekranı ve kayıp grafiği"> | <img src="docs/ekran-goruntuleri/kitaplik.png" alt="Model kitaplığı"> |
 
 <p align="center"><b>Sohbet</b><br><img src="docs/ekran-goruntuleri/sohbet.png" width="860" alt="Sohbet ekranı"></p>
+
+### Koyu tema
+
+| Başlangıç | Sohbet |
+|:---:|:---:|
+| <img src="docs/ekran-goruntuleri/baslangic-koyu.png" alt="Koyu temada başlangıç ekranı"> | <img src="docs/ekran-goruntuleri/sohbet-koyu.png" alt="Koyu temada sohbet ekranı"> |
+| **Model oluşturma** | **Model kitaplığı** |
+| <img src="docs/ekran-goruntuleri/model-olustur-koyu.png" alt="Koyu temada model oluşturma ekranı"> | <img src="docs/ekran-goruntuleri/kitaplik-koyu.png" alt="Koyu temada model kitaplığı"> |
 
 ## Hızlı başlangıç
 
