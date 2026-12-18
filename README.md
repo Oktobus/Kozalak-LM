@@ -63,7 +63,7 @@ Ekran görüntülerindeki modeller, `ornek-egitim-verileri/` klasöründeki veri
 
 1. Depoyu indirin (**Code → Download ZIP**) veya klonlayın:
    ```bash
-   git clone https://github.com/Oktobus/kozalak.git
+   git clone https://github.com/Oktobus/Kozalak-LM.git
    ```
 2. `Kozalak.html` dosyasını bir tarayıcıda açın. Uygulama Firefox ve Chromium tabanlı tarayıcılarda denenmiştir.
 3. **Model Oluştur** sekmesinde bir klasör seçin. Denemek için `ornek-egitim-verileri/gundelik-sohbet` klasörünü kullanabilirsiniz.
