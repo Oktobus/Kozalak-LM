@@ -29,8 +29,11 @@ Modeller yaklaşık 0,9 ile 6,3 milyon parametre arasındadır. Bu boyuttaki bir
 
 ## Özellikler
 
-- **Eğitim:** Klasör veya dosya seçerek model oluşturma; üç model boyutu; eğitim süresi ve kullanılacak çekirdek sayısı seçimi; canlı kayıp grafiği ve ara örnek çıktılar.
-- **Paralel hesaplama:** Eğitim, Web Worker'lar ile birden çok işlemci çekirdeğinde yürütülür. Ekran kartı kullanılmaz.
+- **Eğitim:** Klasör veya dosya seçerek model oluşturma; üç model boyutu; eğitim süresi seçimi; canlı kayıp grafiği ve ara örnek çıktılar.
+- **Hesaplama kaynakları:** Eğitim işlemcide, ekran kartında (WebGPU) veya ikisinde birden (hibrit) yapılabilir. Çekirdek sayısı ve ekran kartı gücü (%10–100) ayarlanabilir. Kaynak seçimi ve bu ayarlar eğitim sırasında da değiştirilebilir; eğitim kesilmeden sürer.
+- **Hibrit dengeleme:** Hibrit modda ekran kartının her adımda işlediği yığın sayısı, işlemci çekirdekleriyle aynı anda bitecek şekilde ölçülerek ayarlanır. Eğitim ekranında her kaynağın hızı ve toplam işteki payı gösterilir.
+- **Cevap odaklı eğitim:** İsteğe bağlı olarak soru-cevap verisinde kayıp ağırlıklı olarak cevap tokenlarından hesaplanır (soru ve bağlam %10 ağırlıkla). Soru-cevap ile belge örneklerinin oranı ayarlanabilir.
+- **Model günlüğü:** Her eğitim oturumu (tarih, süre, adım, kayıp değişimi, kullanılan kaynak) kaydedilir ve "büyüme halkaları" olarak gösterilir. Eğitim boyunca üretilen örnek çıktılar adım ve kayıp bilgisiyle saklanır.
 - **Dosya okuma:** `.txt`, `.md`, `.html`, `.xml`, `.rtf`, `.csv`, `.tsv`, `.json`, `.jsonl`, `.docx`, `.odt`, `.odp`, `.pptx` ve metin içeren `.pdf` dosyaları.
 - **Sohbet:** Soru-cevap verisinde ve belgelerde arama yapan, gerektiğinde modelin kendi ürettiği cevaba geçen bir cevap modu. Her cevapta kaynağı ve eşleşme türü gösterilir.
 - **Model kitaplığı:** Modeller tarayıcıda saklanır; `.kzm` dosyası olarak dışa ve içe aktarılabilir, eğitimine daha sonra devam edilebilir.
@@ -114,7 +117,17 @@ Veri 5.000 karakterden azsa uygulama uyarı gösterir.
 
 Parametre sayısı, veri miktarına göre belirlenen sözlük boyutuna bağlıdır.
 
-Eğitim süresi veriye ve işlemciye göre değişir. Örnek olarak, 8 çekirdekli bir dizüstü işlemcide (AMD Ryzen 7 5700U) `gundelik-sohbet` verisiyle "Hızlı" model 4 dakikada 156–268 adım eğitildi ve kayıp 2,4 ile 1,0 arasına indi.
+Eğitim süresi veriye ve donanıma göre değişir. Örnek olarak, 8 çekirdekli bir dizüstü işlemcide (AMD Ryzen 7 5700U) `gundelik-sohbet` verisiyle "Hızlı" model 4 dakikada 156–268 adım eğitildi ve kayıp 2,4 ile 1,0 arasına indi.
+
+Aynı bilgisayarda, işlemcinin tümleşik ekran kartıyla (Firefox 162, WebGPU) `test/gpu-test.html` sayfasında ölçülen eğitim hızları:
+
+| Boyut | Ekran kartı | Tek işlemci çekirdeği |
+|---|---:|---:|
+| Hızlı | ~10.300 token/sn | ~390 token/sn |
+| Dengeli | ~5.100 token/sn | ~150 token/sn |
+| Güçlü | ~2.600 token/sn | ~70 token/sn |
+
+Aynı bilgisayarda "Hızlı" modelle yapılan bir eğitimde hibrit mod (4–6 çekirdek ve ekran kartı) saniyede yaklaşık 11.800–12.200 token, yalnızca ekran kartı yaklaşık 10.800 token işledi. Tümleşik ekran kartlarında işlemci ve ekran kartı güç ve bellek bant genişliğini paylaştığından hibrit modun kazancı donanıma göre değişir.
 
 ## Nasıl çalışır?
 
@@ -132,7 +145,7 @@ flowchart LR
 1. **Okuma:** Dosyalar tarayıcıda okunur; soru-cevap çiftleri ile düz metinler ayrılır.
 2. **Tokenizer:** Bayt düzeyinde BPE ile veriden bir sözlük oluşturulur.
 3. **Model:** Yalnızca kod çözücülü Transformer (çok başlı dikkat, LayerNorm, MLP). İleri ve geri yayılım elle yazılmıştır.
-4. **Eğitim:** Sonraki token tahmini. AdamW (ağırlık bozunumu 0,1), gradyan normu kırpma, ısınma ve kosinüs öğrenme oranı. Her worker ayrı bir veri yığını işler; gradyanların ortalaması alınır.
+4. **Eğitim:** Sonraki token tahmini. AdamW (ağırlık bozunumu 0,1), gradyan normu kırpma, ısınma ve kosinüs öğrenme oranı. Her işlemci worker'ı ve ekran kartı ayrı veri yığınları işler; gradyanlar kayıp ağırlıklarına göre birleştirilir ve parametreler tek bir yerde güncellenir. Ekran kartı tarafı aynı ileri ve geri yayılımı WGSL hesaplama gölgelendiricileriyle yapar; sonuçları işlemci sürümüyle karşılaştıran bir test vardır.
 5. **Sohbet:** Varsayılan "Akıllı" modda soru önce soru-cevap verisinde, sonra belge parçalarında TF-IDF ile aranır. Yeterince benzer bir soru varsa kayıtlı cevap, ilgili bir belge parçası varsa o parçadaki cümleler gösterilir. Eşleşme zayıfsa cevabı model üretir ve cevap "düşük güven" olarak işaretlenir. Hiç eşleşme yoksa bulunamadığı bildirilir. "Yalnızca verimde ara" ve "Yalnızca model üretsin" modları da vardır.
 
 ## `.kzm` dosya biçimi
@@ -147,12 +160,13 @@ src/
   index.html              Arayüz iskeleti ve ikonlar
   style.css               Açık ve koyu tema
   app.js                  Ekranlar, dosya okuma, arama, sohbet, eğitim döngüsü
-  engine.js               Tokenizer, Transformer, geri yayılım, AdamW, üretim
+  engine.js               Tokenizer, Transformer, geri yayılım (işlemci ve WebGPU), AdamW, üretim
 assets/                   Logo dosyaları ve logoyu hazırlayan betik
 docs/                     README görselleri
 ornek-egitim-verileri/    Örnek veri setleri
 veri-uretici/             Örnek veri setlerini üreten betikler
 test/test.html            Gradyan kontrolü, ezberleme testi ve hız ölçümü
+test/gpu-test.html        Ekran kartı ile işlemci sonuçlarının karşılaştırması ve hız ölçümü
 build.py                  src/ ve assets/ içeriğini Kozalak.html'de birleştirir
 baslat.sh                 Uygulamayı yerel bir adresten açar (Linux)
 ```
@@ -177,10 +191,14 @@ python3 veri-uretici/sohbet_uret.py
 
 `test/test.html` sayfası yerel bir sunucu üzerinden açıldığında gradyanları sayısal türevle karşılaştırır, küçük bir metni ezberletir ve işlem hızını ölçer.
 
+`test/gpu-test.html` sayfası WebGPU destekleyen bir tarayıcıda yerel sunucu üzerinden açıldığında ekran kartının ürettiği kayıp ve gradyanları işlemci sürümüyle karşılaştırır ve "Hızlı" boyutta hızı ölçer. Farklı boyutlar için tarayıcı konsolunda `karsilastir(cfg, B, mikroYigin)` ve `hiz(cfg, B, tekrar)` işlevleri kullanılabilir.
+
 ## Sınırlamalar
 
 - Modeller küçüktür; cevap kalitesi verinin miktarına, kalitesine ve eğitim süresine bağlıdır.
-- Eğitim yalnızca işlemcide yapılır.
+- Ekran kartıyla eğitim WebGPU gerektirir. WebGPU desteği tarayıcıya, sürüme ve işletim sistemine göre değişir; desteklenmeyen tarayıcılarda eğitim işlemcide yapılır. Linux'ta Firefox 162'de `about:config` sayfasındaki `dom.webgpu.enabled` ayarının açılması gerekti.
+- Sohbet sırasında cevap üretimi işlemcide yapılır.
+- Eğitime devam edilirken optimizer (AdamW) durumu sıfırdan başlar; bu nedenle devam eğitiminde öğrenme oranı yarıya indirilir ve kısa bir ısınma uygulanır.
 - PDF okuma temel düzeydedir; taranmış veya şifreli PDF'lerden metin çıkarılamaz.
 - `.xlsx` dosyaları okunmaz; CSV olarak kaydedilmeleri gerekir.
 - Modeller tarayıcının yerel deposunda (IndexedDB) saklanır. Tarayıcı verileri silinirse modeller de silinir; yedek için `.kzm` olarak dışa aktarın.
