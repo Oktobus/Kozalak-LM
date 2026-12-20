@@ -50,6 +50,9 @@
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 9l4 4 3-3 5 5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></symbol>
   <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></symbol>
+  <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/><circle cx="9" cy="12" r="2.6"/><path d="M14.5 10h4M14.5 14h4M5 17.5V20M8 17.5V20M11 17.5V20"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><path d="M4 12h6M14 12h6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -190,9 +193,17 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
               <option value="0">Siz durdurana kadar</option>
             </select>
           </label>
-          <label class="field inline">İşlemci çekirdeği <select id="in-cores"></select></label>
         </div>
-        <p class="muted small" style="margin:10px 0 0">Eğitim süresince bu sekmeyi açık tutun. Bilgisayar yavaşlarsa çekirdek sayısını azaltın. Eğitimi istediğiniz an durdurabilirsiniz; o ana kadar öğrenilenler kaydedilir.</p>
+        <div class="sub-h">Hesaplama kaynakları</div>
+        <div class="res-box"></div>
+        <details class="adv">
+          <summary>Gelişmiş eğitim ayarları</summary>
+          <label class="check"><input type="checkbox" id="in-focus" checked>
+            <span><b>Cevaplara odaklan</b> — Soru-cevap verisinde kayıp ağırlıklı olarak cevap kısmından hesaplanır; soru ve bağlam metni %10 ağırlıkla öğrenilir. Modelin sınırlı kapasitesi cevap üretmeye ayrılır.</span></label>
+          <label class="rs wide"><span>Soru-cevap payı</span><input type="range" id="in-mix" min="10" max="90" step="10" value="60"><b id="in-mix-v">%60</b></label>
+          <p class="muted small">Veride hem belge hem soru-cevap varsa, her eğitim adımındaki örneklerin yüzde kaçının soru-cevaplardan seçileceğini belirler. Geri kalanı belgelerden seçilir.</p>
+        </details>
+        <p class="muted small" style="margin:10px 0 0">Eğitim süresince bu sekmeyi açık tutun. Bilgisayar yavaşlarsa çekirdek sayısını veya ekran kartı gücünü azaltın; bu ayarlar eğitim sırasında da değiştirilebilir. Eğitimi istediğiniz an durdurabilirsiniz; o ana kadar öğrenilenler kaydedilir.</p>
       </div>
 
       <div class="row end" style="margin-top:16px">
@@ -220,6 +231,20 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
         <div><span>Hız</span><b id="st-speed">–</b></div>
         <div><span>Geçen süre</span><b id="st-elapsed">0:00</b></div>
         <div><span>Kalan süre</span><b id="st-eta">–</b></div>
+      </div>
+      <div class="res-live">
+        <div class="frame-title"><svg class="i"><use href="#i-mix"/></svg>Hesaplama kaynakları · eğitim sırasında değiştirilebilir</div>
+        <div class="res-live-body">
+          <div class="res-box"></div>
+          <div class="mix">
+            <div class="mix-bar" aria-hidden="true"><i id="mx-bcpu"></i><i id="mx-bgpu"></i></div>
+            <div class="mix-leg">
+              <span><i class="sw cpu"></i>İşlemci <b id="mx-cpu">–</b></span>
+              <span><i class="sw gpu"></i>Ekran kartı <b id="mx-gpu">–</b></span>
+            </div>
+            <div class="muted small" id="mx-bal"></div>
+          </div>
+        </div>
       </div>
       <div class="frame-title"><svg class="i"><use href="#i-chart"/></svg>Kayıp grafiği · aşağı indikçe model öğreniyor</div>
       <canvas id="loss-chart" height="180"></canvas>
@@ -300,10 +325,19 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
         <option value="480">8 saat</option><option value="0">Siz durdurana kadar</option>
       </select>
     </label>
+    <p class="muted small">Eğitim, Yeni Model ekranında seçili hesaplama kaynaklarıyla başlar; kaynaklar eğitim sırasında da değiştirilebilir.</p>
     <div class="row end">
       <button class="btn" value="cancel">Vazgeç</button>
       <button class="btn primary" value="ok">Başlat</button>
     </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-log" class="wide">
+  <div class="dlg-title"><svg class="i"><use href="#i-rings"/></svg><span id="dlg-log-title">Model günlüğü</span></div>
+  <form method="dialog">
+    <div id="log-body"></div>
+    <div class="row end"><button class="btn primary" value="ok">Kapat</button></div>
   </form>
 </dialog>
 

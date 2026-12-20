@@ -675,60 +675,242 @@ function drawChart() {
   g.fillStyle = c('--muted'); g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
 }
 
-async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
-  const cfg = rec.cfg;
-  const pool = Train.pool = [];
-  setPhase(`${nWorkers} işlemci çekirdeği hazırlanıyor...`);
-  for (let i = 0; i < nWorkers; i++) pool.push(new EngineWorker());
-  await Promise.all(pool.map((w, i) => w.run({
-    type: 'initTrain', cfg, B: preset.B, docTokens: rec.docTokens, qaTokens: rec.qaTokens, qaStarts: rec.qaStarts,
-    merges: rec.merges, seed: (Date.now() + i * 7919) & 0x7fffffff,
-  })));
+/* =====================================================================
+   HESAPLAMA KAYNAKLARI (işlemci / ekran kartı / hibrit)
+   Seçim eğitim sırasında değiştirilebilir; zamanlayıcı her adımın başında
+   işçileri (worker) yeni seçime göre ekler, kapatır veya ekran kartını açar.
+   ===================================================================== */
+const RES_KEY = 'kozalak-kaynak';
+const GPUInfo = { checked: false, ok: false, name: '', why: '' };
+const MODE_LABEL = { cpu: 'İşlemci', gpu: 'Ekran kartı', hibrit: 'Hibrit' };
+const GPU_MICRO = { hizli: 8, dengeli: 8, guclu: 4 };   // ekran kartı mikro-yığın boyu (dizi)
+const GPU_ONLY_SEQS = 16;                               // yalnız ekran kartında adım başına dizi
+
+function maxCores() { return navigator.hardwareConcurrency || 4; }
+function defaultCores() { return Math.max(1, Math.min(maxCores() - 1, 8)); }
+
+function loadRes() {
+  let r = null;
+  try { r = JSON.parse(localStorage.getItem(RES_KEY) || 'null'); } catch (e) { /* yok */ }
+  r = r && typeof r === 'object' ? r : {};
+  return {
+    mode: ['cpu', 'gpu', 'hibrit'].includes(r.mode) ? r.mode : 'cpu',
+    cores: Math.max(1, Math.min(maxCores(), parseInt(r.cores, 10) || defaultCores())),
+    gpuPct: Math.max(10, Math.min(100, parseInt(r.gpuPct, 10) || 100)),
+  };
+}
+Train.res = loadRes();
+Train.resDirty = false;
+
+async function probeGPU() {
+  try {
+    if (!navigator.gpu) throw new Error('Bu tarayıcıda WebGPU desteği yok veya kapalı.');
+    const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!a) throw new Error('Tarayıcı kullanılabilir bir ekran kartı bulamadı.');
+    const i = a.info || {};
+    GPUInfo.ok = true;
+    GPUInfo.name = [i.description, i.vendor].filter(Boolean).join(' · ') || 'WebGPU';
+  } catch (e) {
+    GPUInfo.ok = false; GPUInfo.why = e.message;
+  }
+  GPUInfo.checked = true;
+  if (!GPUInfo.ok && Train.res.mode !== 'cpu') Train.res.mode = 'cpu';
+  $('#sb-cores').textContent = `${maxCores()} çekirdek · ekran kartı ${GPUInfo.ok ? 'var' : 'yok'}`;
+  refreshRes();
+}
+
+function setRes(patch) {
+  Object.assign(Train.res, patch);
+  try { localStorage.setItem(RES_KEY, JSON.stringify(Train.res)); } catch (e) { /* yok */ }
+  if (Train.running) Train.resDirty = true;
+  refreshRes();
+}
+
+function buildResBox(el) {
+  el.innerHTML = `
+    <div class="seg" role="radiogroup" aria-label="Hesaplama birimi">
+      <button type="button" role="radio" data-mode="cpu">${ico('cpu')}İşlemci</button>
+      <button type="button" role="radio" data-mode="gpu">${ico('gpu')}Ekran kartı</button>
+      <button type="button" role="radio" data-mode="hibrit">${ico('mix')}Hibrit</button>
+    </div>
+    <div class="res-sliders">
+      <label class="rs" data-k="cores"><span>İşlemci çekirdeği</span><input type="range" min="1" max="${maxCores()}" step="1"><b></b></label>
+      <label class="rs" data-k="gpuPct"><span>Ekran kartı gücü</span><input type="range" min="10" max="100" step="10"><b></b></label>
+    </div>
+    <p class="muted small res-note"></p>`;
+  $$('.seg button', el).forEach((b) => (b.onclick = () => setRes({ mode: b.dataset.mode })));
+  $$('.rs', el).forEach((l) => {
+    const k = l.dataset.k, inp = $('input', l);
+    inp.oninput = () => setRes({ [k]: parseInt(inp.value, 10) });
+  });
+}
+
+function refreshRes() {
+  const r = Train.res;
+  for (const el of $$('.res-box')) {
+    $$('.seg button', el).forEach((b) => {
+      const gpuNeeded = b.dataset.mode !== 'cpu';
+      b.disabled = gpuNeeded && !GPUInfo.ok;
+      b.title = b.disabled ? 'Ekran kartı kullanılamıyor: ' + GPUInfo.why : '';
+      b.setAttribute('aria-checked', String(b.dataset.mode === r.mode));
+    });
+    const c = $('.rs[data-k=cores]', el), g = $('.rs[data-k=gpuPct]', el);
+    $('input', c).value = r.cores; $('b', c).textContent = r.cores + ' / ' + maxCores();
+    $('input', g).value = r.gpuPct; $('b', g).textContent = '%' + r.gpuPct;
+    c.classList.toggle('off', r.mode === 'gpu'); $('input', c).disabled = r.mode === 'gpu';
+    g.classList.toggle('off', r.mode === 'cpu' || !GPUInfo.ok); $('input', g).disabled = r.mode === 'cpu' || !GPUInfo.ok;
+    let note;
+    if (!GPUInfo.checked) note = 'Ekran kartı denetleniyor...';
+    else if (!GPUInfo.ok) note = ico('info') + esc('Ekran kartı kullanılamıyor: ' + GPUInfo.why + ' Eğitim işlemcide yapılır. WebGPU desteği tarayıcıya, sürüme ve işletim sistemine göre değişir; Firefox\'ta about:config sayfasındaki dom.webgpu.enabled ayarıyla açılabilir.');
+    else note = ico('gpu') + esc((GPUInfo.name && GPUInfo.name !== 'WebGPU' ? 'Ekran kartı: ' + GPUInfo.name + '. ' : 'Ekran kartı WebGPU ile kullanılabilir. ')) + esc({
+      cpu: 'Hesaplama yalnızca işlemci çekirdeklerinde yapılır.',
+      gpu: 'Hesaplama ekran kartında yapılır; işlemci büyük ölçüde boşta kalır.',
+      hibrit: 'İşlemci ve ekran kartı aynı anda çalışır. Ekran kartının her adımdaki iş miktarı, ikisi aynı anda bitecek şekilde otomatik ayarlanır.',
+    }[r.mode]);
+    $('.res-note', el).innerHTML = note;
+  }
+}
+
+function resSummary(cpuTok, gpuTok, cores) {
+  if (cpuTok && gpuTok) return 'hibrit';
+  if (gpuTok) return 'gpu';
+  return 'cpu';
+}
+
+/* =====================================================================
+   EĞİTİM ZAMANLAYICISI
+   Her adımda etkin birimler (işlemci işçileri ve/veya ekran kartı işçisi)
+   aynı parametrelerle kendi yığınlarının gradyanını hesaplar. Gradyanlar
+   kayıp ağırlıklarına göre birleştirilir ve AdamW tek kez uygulanır.
+   ===================================================================== */
+async function trainModel(rec, preset, minutes, isContinue) {
+  const cfg = rec.cfg, T = cfg.T;
+  const tset = rec.train || { qw: 1, pQA: 0.6 };
+  const gpuB = GPU_MICRO[rec.preset] || 8;
+  const U = Train.units = { cpu: [], gpu: null, gpuK: 1, gpuFail: null };
+  const mix = { cpu: 0, gpu: 0, cpuRate: 0, gpuRate: 0 };
+  let seedN = 0;
+  const initMsg = (gpu) => ({
+    type: 'initTrain', cfg, B: gpu ? gpuB : preset.B, gpu, docTokens: rec.docTokens, qaTokens: rec.qaTokens, qaStarts: rec.qaStarts,
+    merges: rec.merges, seed: (Date.now() + (++seedN) * 7919) & 0x7fffffff, qw: tset.qw, pQA: tset.pQA,
+  });
+  const dropGPU = (e) => {
+    if (U.gpu) U.gpu.terminate();
+    U.gpu = null;
+    U.gpuFail = (e && e.message ? e.message : String(e)).split('\n')[0];
+    toast('Ekran kartı kullanılamadı, eğitim işlemciyle sürüyor: ' + U.gpuFail, 'err');
+    if (Train.res.mode === 'gpu') setRes({ mode: 'cpu' });
+    Train.resDirty = true;
+  };
+  async function sync() {
+    const r = Train.res;
+    const wantGpu = r.mode !== 'cpu' && GPUInfo.ok && !U.gpuFail;
+    if (wantGpu && !U.gpu) {
+      setPhase('Ekran kartı hazırlanıyor...');
+      const w = new EngineWorker();
+      try { await w.run(initMsg(true)); U.gpu = w; U.gpuK = 1; }
+      catch (e) { w.terminate(); dropGPU(e); }
+    } else if (!wantGpu && U.gpu) { U.gpu.terminate(); U.gpu = null; }
+    if (!U.gpu) mix.gpuRate = 0;
+    const wantCpu = r.mode === 'gpu' && U.gpu ? 0 : r.cores;
+    while (U.cpu.length > wantCpu) U.cpu.pop().terminate();
+    if (!wantCpu) mix.cpuRate = 0;
+    if (U.cpu.length < wantCpu) {
+      setPhase(`${wantCpu} işlemci çekirdeği hazırlanıyor...`);
+      const add = [];
+      for (let i = U.cpu.length; i < wantCpu; i++) add.push(new EngineWorker());
+      await Promise.all(add.map((w) => w.run(initMsg(false))));
+      U.cpu.push(...add);
+    }
+    Train.pool = U.cpu.concat(U.gpu ? [U.gpu] : []);
+    setPhase('Eğitiliyor... Model metindeki bir sonraki parçayı tahmin etmeyi öğreniyor.');
+  }
+  await sync();
+
   const n = rec.params.length;
   const m = new Float32Array(n), v = new Float32Array(n), gsum = new Float32Array(n), ranges = decayRanges(cfg);
   const budget = minutes > 0 ? minutes * 60000 : Infinity;
   const peak = isContinue ? preset.lr * 0.5 : preset.lr, minLr = peak * 0.1;
   const warm = isContinue ? 10 : 40;
-  const tokPerStep = nWorkers * preset.B * cfg.T;
-  let total = Infinity, step = 0, ema = null;
+  let step = 0, ema = null;
   const t0 = performance.now();
   let lastUi = 0, lastSample = t0, lastSave = t0;
+  const sess = { t: Date.now(), from: rec.stats.loss, steps0: rec.stats.steps };
+  rec.stats.samples = rec.stats.samples || [];
+  rec.stats.sessions = rec.stats.sessions || [];
   Train.hist = rec.stats.lossHist ? rec.stats.lossHist.slice() : [];
-  setPhase('Eğitiliyor... Model metnindeki bir sonraki parçayı tahmin etmeyi öğreniyor.');
 
   const doSample = async () => {
+    const w = U.cpu[0] || U.gpu;
+    if (!w) return;
     const sp = samplePrompt(rec);
     try {
-      const r = await pool[0].run({ type: 'sample', cfg, params: rec.params, parts: sp.parts, stop: sp.stop, maxNew: 50, temperature: 0.5 });
-      $('#tr-sample').textContent = sp.label + '\n→ ' + (sp.prefix ? sp.prefix : '') + r.text;
+      const r = await w.run({ type: 'sample', cfg, params: rec.params, parts: sp.parts, stop: sp.stop, maxNew: 50, temperature: 0.5 });
+      const outText = (sp.prefix ? sp.prefix : '') + r.text;
+      $('#tr-sample').textContent = sp.label + '\n→ ' + outText;
+      const S = rec.stats.samples;
+      S.push({ s: rec.stats.steps, l: ema != null ? +ema.toFixed(3) : null, p: sp.label.slice(0, 160), o: outText.slice(0, 300), t: Date.now() });
+      // günlük büyüdükçe eski örnekler seyreltilir (ilk ve son örnekler korunur)
+      if (S.length > 60) rec.stats.samples = S.filter((_, i) => i === 0 || i >= S.length - 20 || i % 2 === 0);
     } catch (e) { /* örnek üretimi hatası eğitimi durdurmaz */ }
   };
 
   while (!Train.stopReq) {
+    if (Train.resDirty) { Train.resDirty = false; await sync(); continue; }
     const el = performance.now() - t0;
-    if (step === 4 && budget !== Infinity) total = Math.max(step + 1, Math.floor(budget / (el / step)));
     if (step > 0 && el >= budget) break;
-    if (step >= total) break;
     let lr;
     if (step < warm) lr = peak * (step + 1) / warm;
-    else if (total === Infinity) lr = peak;
-    else { const p = Math.min(1, (step - warm) / Math.max(1, total - warm)); lr = minLr + 0.5 * (peak - minLr) * (1 + Math.cos(Math.PI * p)); }
+    else if (budget === Infinity) lr = peak;
+    else { const p = Math.min(1, el / budget); lr = minLr + 0.5 * (peak - minLr) * (1 + Math.cos(Math.PI * p)); }
 
-    const res = await Promise.all(pool.map((w) => w.run({ type: 'step', params: rec.params })));
-    gsum.set(res[0].grads);
-    let loss = res[0].loss;
-    for (let k = 1; k < res.length; k++) { const g = res[k].grads; for (let i = 0; i < n; i++) gsum[i] += g[i]; loss += res[k].loss; }
-    loss /= res.length;
+    const r = Train.res, jobs = [];
+    for (const w of U.cpu) jobs.push(w.run({ type: 'step', params: rec.params }).then((x) => Object.assign(x, { dev: 'cpu' })));
+    let k = 0;
+    if (U.gpu) {
+      k = U.cpu.length ? U.gpuK : Math.max(1, Math.round(GPU_ONLY_SEQS / gpuB));
+      const g = U.gpu;
+      jobs.push(g.run({ type: 'step', params: rec.params, mb: k, pct: r.gpuPct })
+        .then((x) => Object.assign(x, { dev: 'gpu' }))
+        .catch((e) => { if (U.gpu === g) dropGPU(e); return null; }));
+    }
+    if (!jobs.length) { Train.resDirty = true; continue; }
+    const res = (await Promise.all(jobs)).filter(Boolean);
+    if (!res.length) continue;
+
+    let W = 0;
+    for (const x of res) W += x.wsum;
+    W = Math.max(1e-6, W);
+    gsum.fill(0);
+    let loss = 0;
+    for (const x of res) {
+      const f = x.wsum / W, g = x.grads;
+      for (let i = 0; i < n; i++) gsum[i] += g[i] * f;
+      loss += x.loss * f;
+    }
     if (!isFinite(loss)) throw new Error('Eğitim kararsızlaştı (kayıp sonsuz). Daha küçük bir model seçmeyi deneyin.');
-    const inv = 1 / res.length;
     let norm = 0;
-    for (let i = 0; i < n; i++) { gsum[i] *= inv; norm += gsum[i] * gsum[i]; }
+    for (let i = 0; i < n; i++) norm += gsum[i] * gsum[i];
     norm = Math.sqrt(norm);
     if (norm > 1) { const s = 1 / norm; for (let i = 0; i < n; i++) gsum[i] *= s; }
     adamw(rec.params, gsum, m, v, lr, step + 1, ranges, 0.1);
     step++;
     rec.stats.steps++;
-    rec.stats.tokensSeen += tokPerStep;
+
+    // katkı ve hız; hibritte ekran kartının iş miktarı işlemcinin süresine göre dengelenir
+    let cpuMs = 0, cpuTok = 0, gpuTok = 0, gpuMs = 0;
+    for (const x of res) {
+      if (x.dev === 'cpu') { cpuTok += x.seqs * T; cpuMs = Math.max(cpuMs, x.ms); }
+      else { gpuTok += x.seqs * T; gpuMs = x.ms; }
+    }
+    mix.cpu += cpuTok; mix.gpu += gpuTok;
+    if (cpuMs) mix.cpuRate = mix.cpuRate ? 0.8 * mix.cpuRate + 0.2 * (cpuTok / cpuMs * 1000) : cpuTok / cpuMs * 1000;
+    if (gpuMs) mix.gpuRate = mix.gpuRate ? 0.8 * mix.gpuRate + 0.2 * (gpuTok / gpuMs * 1000) : gpuTok / gpuMs * 1000;
+    if (U.gpu && U.cpu.length && gpuMs && cpuMs && k) {
+      const target = Math.max(1, Math.min(24, Math.round(cpuMs / (gpuMs / k))));
+      U.gpuK = Math.max(1, Math.round(0.5 * U.gpuK + 0.5 * target));
+    }
+    rec.stats.tokensSeen += cpuTok + gpuTok;
     ema = ema === null ? loss : 0.92 * ema + 0.08 * loss;
     Train.hist.push(+loss.toFixed(4));
     if (Train.hist.length > 4000) Train.hist = Train.hist.filter((_, i) => i % 2 === 0);
@@ -740,12 +922,13 @@ async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
       $('#st-step').textContent = fmtNum(rec.stats.steps);
       $('#st-loss').textContent = ema.toFixed(3);
       $('#st-qual').textContent = qualityLabel(ema);
-      $('#st-speed').textContent = fmtNum(step * tokPerStep / elapsed) + ' tok/sn';
+      $('#st-speed').textContent = fmtNum((mix.cpu + mix.gpu) / elapsed) + ' tok/sn';
       $('#st-elapsed').textContent = fmtDur(elapsed);
-      if (total !== Infinity) {
-        $('#st-eta').textContent = fmtDur((total - step) * elapsed / step);
-        setBar(step / total);
-      } else { $('#st-eta').textContent = budget === Infinity ? 'siz durdurana kadar' : 'hesaplanıyor'; setBar(0); }
+      if (budget !== Infinity) {
+        $('#st-eta').textContent = fmtDur((budget - (now - t0)) / 1000);
+        setBar((now - t0) / budget);
+      } else { $('#st-eta').textContent = 'siz durdurana kadar'; setBar(0); }
+      renderMix(mix, U, k, gpuB);
       drawChart();
     }
     if (now - lastSample > 40000 || step === 30) { lastSample = now; await doSample(); }
@@ -755,12 +938,35 @@ async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
       try { await DB.save(rec); } catch (e) { console.warn(e); }
     }
   }
-  rec.stats.seconds += (performance.now() - t0) / 1000;
+  const secs = (performance.now() - t0) / 1000;
+  rec.stats.seconds += secs;
   rec.stats.loss = ema;
   rec.stats.lossHist = Train.hist.slice(-1500);
   setBar(1);
   drawChart();
-  if (step > 0) await doSample();
+  if (step > 0) {
+    await doSample();
+    rec.stats.sessions.push({
+      t: sess.t, sec: Math.round(secs), steps: rec.stats.steps - sess.steps0, from: sess.from != null ? +sess.from.toFixed(3) : null,
+      to: ema != null ? +ema.toFixed(3) : null, cpuTok: mix.cpu, gpuTok: mix.gpu, dev: resSummary(mix.cpu, mix.gpu),
+    });
+  }
+}
+
+function renderMix(mix, U, k, gpuB) {
+  const tot = mix.cpu + mix.gpu || 1;
+  const pc = Math.round(mix.cpu / tot * 100), pg = 100 - pc;
+  $('#mx-bcpu').style.width = (mix.cpu / tot * 100) + '%';
+  $('#mx-bgpu').style.width = (mix.gpu / tot * 100) + '%';
+  // çalışıyorsa son hız, kapalıysa "kapalı"; yüzde bu oturumdaki toplam paydır
+  const lab = (on, rate, share, tok) => (on ? (rate ? fmtNum(rate) + ' tok/sn' : 'başlıyor') : 'kapalı') + (tok ? ` · pay %${share}` : '');
+  $('#mx-cpu').textContent = lab(U.cpu.length > 0, mix.cpuRate, pc, mix.cpu);
+  $('#mx-gpu').textContent = lab(!!U.gpu, mix.gpuRate, pg, mix.gpu);
+  let bal = '';
+  if (U.gpu && U.cpu.length) bal = `Dengeleyici: ekran kartı her adımda ${k} mikro-yığın (${k * gpuB} dizi) işliyor, ${U.cpu.length} çekirdek ${U.cpu.length * 2} dizi.`;
+  else if (U.gpu) bal = `Ekran kartı her adımda ${k} mikro-yığın işliyor.`;
+  else if (U.gpuFail) bal = 'Ekran kartı devre dışı: ' + U.gpuFail;
+  $('#mx-bal').textContent = bal;
 }
 
 async function runTraining(job) {
@@ -808,12 +1014,12 @@ async function runTraining(job) {
         id: uid(), name: job.name, created: Date.now(), updated: Date.now(), preset: job.preset, cfg,
         merges: prep.merges, params: initParams(cfg, (Date.now() & 0xffff) + 1),
         docTokens: prep.docTokens, qaTokens: prep.qaTokens, qaStarts: prep.qaStarts,
-        qa: qa.map(({ q, a, src }) => ({ q, a, src })), chunks,
+        qa: qa.map(({ q, a, src }) => ({ q, a, src })), chunks, train: job.train,
         stats: { files: parsed.files.filter((f) => f.status === 'ok').length, chars: parsed.chars, tokens: prep.docTokens.length + prep.qaTokens.length, steps: 0, tokensSeen: 0, seconds: 0, loss: null, lossHist: [] },
       };
       setPhase(`Sözlük hazır: ${fmtNum(cfg.V)} token · Veri: ${fmtNum(rec.stats.tokens)} token · Model: ${fmtParams(countParams(cfg))} parametre`);
     }
-    await trainModel(rec, PRESETS[rec.preset] || preset, job.minutes, job.cores, !!job.continueId);
+    await trainModel(rec, PRESETS[rec.preset] || preset, job.minutes, !!job.continueId);
     setPhase('Kaydediliyor...');
     rec.updated = Date.now();
     await DB.save(rec);
@@ -836,7 +1042,7 @@ async function runTraining(job) {
     }
   } finally {
     for (const w of Train.pool) w.terminate();
-    Train.pool = [];
+    Train.pool = []; Train.units = null; Train.resDirty = false;
     Train.running = false;
     $('#btn-stop').classList.add('hidden');
     if (Train.wake) { Train.wake.release().catch(() => {}); Train.wake = null; }
@@ -930,11 +1136,85 @@ async function renderModels() {
         <button class="btn primary sm" data-act="chat">${ico('chat')}Sohbet Et</button>
         <button class="btn sm" data-act="export">${ico('download')}Dışa Aktar</button>
         <button class="btn sm" data-act="continue">${ico('forward')}Eğitime Devam Et</button>
+        <button class="btn sm" data-act="log">${ico('rings')}Günlük</button>
         <button class="btn sm" data-act="rename">${ico('edit')}Yeniden Adlandır</button>
         <button class="btn danger sm" data-act="delete">${ico('trash')}Sil</button>
       </div>
       </div>
     </div>`).join('');
+}
+
+/* =====================================================================
+   MODEL GÜNLÜĞÜ
+   Büyüme halkaları: her eğitim oturumu, ağaç halkası gibi dışa doğru bir
+   halka ekler. Halkanın kalınlığı oturumdaki adım sayısıyla, rengi
+   kullanılan kaynakla (işlemci / ekran kartı / hibrit) belirlenir.
+   Gelişim günlüğü: eğitim boyunca üretilen örnek çıktılar.
+   ===================================================================== */
+const DEV_COLOR = { cpu: 'var(--accent)', gpu: 'var(--copper)' };
+
+function logSessions(meta) {
+  const st = meta.stats, list = (st.sessions || []).slice();
+  const known = list.reduce((s, x) => s + x.steps, 0);
+  // bu sürümden önceki eğitimler ayrıntı tutmadığından tek halka olarak gösterilir
+  if (st.steps > known) list.unshift({ legacy: true, steps: st.steps - known, sec: Math.max(0, Math.round(st.seconds - list.reduce((s, x) => s + x.sec, 0))), dev: 'cpu' });
+  return list;
+}
+
+function ringsSVG(list) {
+  const cx = 100, core = 9, room = 88 - core;
+  const shown = list.slice(-40);
+  // kalınlık adım sayısının logaritmasıyla artar; halkalar sığmazsa hepsi orantılı inceltilir
+  const ws = shown.map((x) => 4 + 6 * Math.log10(Math.max(1, x.steps)));
+  const k = Math.min(1, room / (ws.reduce((a, b) => a + b, 0) || 1));
+  let r = core, rings = '';
+  const circ = (rr, w, color, extra) => `<circle cx="${cx}" cy="${cx}" r="${rr.toFixed(2)}" style="stroke:${color}${extra || ''}" stroke-width="${w.toFixed(2)}"/>`;
+  shown.forEach((x, i) => {
+    const w = ws[i] * k, gap = Math.min(1.2, w * 0.15);
+    const tip = `${i + 1}. halka · ${x.legacy ? 'önceki eğitimler' : fmtDate(x.t)} · ${fmtNum(x.steps)} adım · ${MODE_LABEL[x.dev] || ''}`;
+    let body;
+    if (x.dev === 'hibrit') {
+      // iç yarı işlemci, dış yarı ekran kartı; bölünme oranı ekran kartının payıdır
+      const share = x.gpuTok / Math.max(1, x.gpuTok + x.cpuTok), wc = (w - gap) * (1 - share), wg = (w - gap) * share;
+      body = circ(r + wc / 2, wc, DEV_COLOR.cpu) + circ(r + wc + wg / 2, wg, DEV_COLOR.gpu);
+    } else body = circ(r + (w - gap) / 2, w - gap, DEV_COLOR[x.dev] || DEV_COLOR.cpu, x.legacy ? ';opacity:.45' : '');
+    rings += `<g><title>${esc(tip)}</title>${body}</g>`;
+    r += w;
+  });
+  return `<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Büyüme halkaları: ${shown.length} eğitim oturumu">` +
+    `<circle cx="${cx}" cy="${cx}" r="${(r + 1).toFixed(2)}" class="bark"/><circle cx="${cx}" cy="${cx}" r="${core - 2}" class="core"/>${rings}</svg>`;
+}
+
+async function showLog(id) {
+  const meta = await DB.getMeta(id);
+  if (!meta) return;
+  const st = meta.stats, list = logSessions(meta), samples = st.samples || [];
+  $('#dlg-log-title').textContent = 'Model günlüğü — ' + meta.name;
+  const rows = list.map((x) => `<tr><td>${x.legacy ? 'Önceki eğitimler' : esc(fmtDate(x.t))}</td><td>${fmtDur(x.sec)}</td><td>${fmtNum(x.steps)}</td>` +
+    `<td>${x.legacy ? '–' : (x.from != null ? x.from.toFixed(2) : 'başlangıç') + ' → ' + (x.to != null ? x.to.toFixed(2) : '–')}</td>` +
+    `<td>${x.legacy ? 'İşlemci' : esc(MODE_LABEL[x.dev] || '–')}${x.gpuTok && x.cpuTok ? ` <span class="muted">(ekran kartı payı %${Math.round(x.gpuTok / (x.gpuTok + x.cpuTok) * 100)})</span>` : ''}</td></tr>`).join('');
+  const tl = samples.length
+    ? samples.map((x) => `<div class="tl-item"><div class="tl-meta">Adım <b>${fmtNum(x.s)}</b>${x.l != null ? ` · kayıp <b>${x.l.toFixed(2)}</b> · ${esc(qualityLabel(x.l))}` : ''} · ${esc(fmtDate(x.t))}</div>` +
+      `<div class="tl-p">${esc(x.p)}</div><div class="tl-o">→ ${esc(x.o)}</div></div>`).join('')
+    : '<p class="muted small">Bu model için kayıtlı örnek yok. Örnekler eğitim sırasında yaklaşık 40 saniyede bir kaydedilir.</p>';
+  $('#log-body').innerHTML = `
+    <div class="log-top">
+      <div>${ringsSVG(list)}<p class="rings-cap">İçten dışa: ilk eğitimden son eğitime</p></div>
+      <div>
+        <div class="sumgrid">
+          <div><span>Toplam eğitim</span><b>${fmtDur(st.seconds)}</b></div>
+          <div><span>Adım</span><b>${fmtNum(st.steps)}</b></div>
+          <div><span>Görülen token</span><b>${fmtNum(st.tokensSeen || 0)}</b></div>
+          <div><span>Son kayıp</span><b>${st.loss != null ? st.loss.toFixed(3) : '–'}</b></div>
+        </div>
+        <div class="log-legend"><span><i class="sw cpu"></i>İşlemci</span><span><i class="sw gpu"></i>Ekran kartı</span><span><i class="sw hib"></i>Hibrit</span><span class="muted">Halka kalınlığı adım sayısıyla artar.</span></div>
+        <div class="log-h">Eğitim oturumları</div>
+        <div class="ftable"><table><thead><tr><th>Tarih</th><th>Süre</th><th>Adım</th><th>Kayıp</th><th>Kaynak</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Henüz eğitim yok</td></tr>'}</tbody></table></div>
+      </div>
+    </div>
+    <div class="log-h">Gelişim günlüğü · modelin eğitim boyunca ürettiği örnekler</div>
+    <div class="tl">${tl}</div>`;
+  $('#dlg-log').showModal();
 }
 
 /* =====================================================================
@@ -1174,7 +1454,6 @@ function updatePresetInfo() {
   }
 }
 
-function defaultCores() { const hc = navigator.hardwareConcurrency || 4; return Math.max(1, Math.min(hc - 1, 8)); }
 
 /* =====================================================================
    OLAYLAR / BAŞLANGIÇ
@@ -1199,6 +1478,7 @@ async function modelAction(id, act) {
   try {
     if (act === 'chat') { show('chat'); await refreshChatModels(id); if (Chat.id !== id) { $('#chat-model').value = id; await loadChatModel(id); } }
     else if (act === 'export') await exportModel(id);
+    else if (act === 'log') await showLog(id);
     else if (act === 'rename') {
       const n = prompt('Yeni model adı:', meta.name);
       if (n && n.trim()) { meta.name = n.trim().slice(0, 60); await DB.saveMeta(meta); renderModels(); if (Chat.id === id) Chat.id = null; }
@@ -1215,7 +1495,7 @@ async function modelAction(id, act) {
       dlg.onclose = () => {
         if (dlg.returnValue !== 'ok') return;
         show('create');
-        runTraining({ continueId: id, preset: meta.preset, minutes: parseInt($('#dlg-cont-min').value, 10), cores: parseInt($('#in-cores').value, 10) });
+        runTraining({ continueId: id, preset: meta.preset, minutes: parseInt($('#dlg-cont-min').value, 10) });
       };
     }
   } catch (e) { toast('Hata: ' + e.message, 'err'); }
@@ -1253,11 +1533,12 @@ function initTheme() {
 
 function init() {
   initTheme();
-  // çekirdek seçimi
-  const hc = navigator.hardwareConcurrency || 4;
-  $('#in-cores').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}${i + 1 === defaultCores() ? ' (önerilen)' : ''}</option>`).join('');
-  $('#in-cores').value = defaultCores();
-  $('#sb-cores').textContent = hc + ' işlemci çekirdeği';
+  // hesaplama kaynakları
+  $$('.res-box').forEach(buildResBox);
+  refreshRes();
+  $('#sb-cores').textContent = maxCores() + ' çekirdek';
+  probeGPU();
+  $('#in-mix').oninput = (e) => { $('#in-mix-v').textContent = '%' + e.target.value; };
   updatePresetInfo();
 
   $('#btn-folder').onclick = () => $('#in-folder').click();
@@ -1280,7 +1561,8 @@ function init() {
     const name = $('#in-name').value.trim() || 'Modelim';
     runTraining({
       name, parsed: Train.parsed, preset: $('input[name=preset]:checked').value,
-      minutes: parseInt($('#in-minutes').value, 10), cores: parseInt($('#in-cores').value, 10),
+      minutes: parseInt($('#in-minutes').value, 10),
+      train: { qw: $('#in-focus').checked ? 0.1 : 1, pQA: parseInt($('#in-mix').value, 10) / 100 },
     });
   };
   $('#btn-stop').onclick = () => {

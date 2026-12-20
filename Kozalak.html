@@ -460,6 +460,65 @@ dialog::backdrop { background: var(--backdrop); }
 dialog form { padding: 16px; }
 dialog form > p { margin-top: 0; }
 
+/* ---------------- Hesaplama kaynakları ---------------- */
+.sub-h { margin: 16px 0 8px; font-size: .86rem; font-weight: 600; color: var(--text-2); }
+.res-box { display: grid; gap: 10px; }
+.seg { display: inline-flex; width: max-content; max-width: 100%; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-s); overflow: hidden; }
+.seg button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; font: inherit; font-size: .88rem;
+  color: var(--text-2); background: transparent; border: 0; border-right: 1px solid var(--edge-soft); cursor: pointer;
+}
+.seg button:last-child { border-right: 0; }
+.seg button:hover:not(:disabled) { background: var(--hover); }
+.seg button[aria-checked="true"] { color: var(--on-accent); background: var(--accent); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.seg button:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+.res-sliders { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.rs { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--text-2); }
+.rs input { width: 170px; }
+.rs b { min-width: 44px; font-family: var(--mono); font-size: .82rem; font-weight: 500; color: var(--accent-d); }
+.rs.off { opacity: .45; }
+.rs.wide { margin-top: 12px; }
+.res-note { margin: 0; }
+.res-note .i { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+.adv { margin-top: 14px; }
+.adv[open] > summary { margin-bottom: 10px; }
+.check { display: flex; gap: 9px; align-items: flex-start; font-size: .88rem; color: var(--text-2); }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+.check b { color: var(--text); font-weight: 600; }
+.res-live { margin-bottom: 14px; }
+.res-live-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 14px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--edge); border-radius: 0 0 var(--r-s) var(--r-s);
+}
+.mix { display: grid; gap: 7px; align-content: start; }
+.mix-bar { display: flex; height: 12px; background: var(--surface-3); border: 1px solid var(--edge-soft); border-radius: 3px; overflow: hidden; }
+.mix-bar i { display: block; width: 0; transition: width .5s; }
+#mx-bcpu, .sw.cpu { background: var(--accent); }
+#mx-bgpu, .sw.gpu { background: var(--copper); }
+.mix-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; color: var(--text-2); }
+.mix-leg b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+
+/* ---------------- Model günlüğü ---------------- */
+dialog.wide { width: min(860px, 94vw); }
+#log-body { max-height: 70vh; overflow-y: auto; }
+.log-top { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: start; margin-bottom: 14px; }
+.rings { width: 210px; height: 210px; }
+.rings circle { fill: none; }
+.rings .core { fill: var(--copper); stroke: none; }
+.rings .bark { fill: var(--surface-2); stroke: var(--edge); stroke-width: 1; }
+.rings-cap { margin: 6px 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+.log-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: .8rem; color: var(--text-2); }
+.sw.hib { background: linear-gradient(90deg, var(--accent) 50%, var(--copper) 50%); }
+.log-h { margin: 16px 0 6px; font-size: .88rem; font-weight: 600; color: var(--text-2); }
+.tl { display: grid; gap: 8px; }
+.tl-item { padding: 8px 11px; background: var(--surface); border: 1px solid var(--edge-soft); border-left: 3px solid var(--copper); border-radius: var(--r-s); }
+.tl-item .tl-meta { font-size: .76rem; color: var(--muted); }
+.tl-item .tl-meta b { color: var(--accent-d); font-weight: 600; }
+.tl-item .tl-p { font-size: .8rem; color: var(--text-2); margin: 2px 0; }
+.tl-item .tl-o { font-family: var(--mono); font-size: .82rem; white-space: pre-wrap; word-break: break-word; }
+
 /* ---------------- Bildirimler ---------------- */
 #toasts { position: fixed; right: 18px; bottom: 38px; z-index: 20; display: flex; flex-direction: column; gap: 8px; }
 .toast {
@@ -483,6 +542,7 @@ dialog form > p { margin-top: 0; }
   .start-cols, .presets { grid-template-columns: 1fr; }
   .sumgrid { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: 1fr; }
+  .res-live-body, .log-top { grid-template-columns: 1fr; }
   .stats div { border-right: 0 !important; border-bottom: 1px solid var(--edge-soft) !important; }
   .app-sub, .sb-hide { display: none; }
   .start-banner { flex-direction: column; align-items: flex-start; }
@@ -526,6 +586,9 @@ dialog form > p { margin-top: 0; }
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 9l4 4 3-3 5 5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></symbol>
   <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></symbol>
+  <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/><circle cx="9" cy="12" r="2.6"/><path d="M14.5 10h4M14.5 14h4M5 17.5V20M8 17.5V20M11 17.5V20"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><path d="M4 12h6M14 12h6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -666,9 +729,17 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
               <option value="0">Siz durdurana kadar</option>
             </select>
           </label>
-          <label class="field inline">İşlemci çekirdeği <select id="in-cores"></select></label>
         </div>
-        <p class="muted small" style="margin:10px 0 0">Eğitim süresince bu sekmeyi açık tutun. Bilgisayar yavaşlarsa çekirdek sayısını azaltın. Eğitimi istediğiniz an durdurabilirsiniz; o ana kadar öğrenilenler kaydedilir.</p>
+        <div class="sub-h">Hesaplama kaynakları</div>
+        <div class="res-box"></div>
+        <details class="adv">
+          <summary>Gelişmiş eğitim ayarları</summary>
+          <label class="check"><input type="checkbox" id="in-focus" checked>
+            <span><b>Cevaplara odaklan</b> — Soru-cevap verisinde kayıp ağırlıklı olarak cevap kısmından hesaplanır; soru ve bağlam metni %10 ağırlıkla öğrenilir. Modelin sınırlı kapasitesi cevap üretmeye ayrılır.</span></label>
+          <label class="rs wide"><span>Soru-cevap payı</span><input type="range" id="in-mix" min="10" max="90" step="10" value="60"><b id="in-mix-v">%60</b></label>
+          <p class="muted small">Veride hem belge hem soru-cevap varsa, her eğitim adımındaki örneklerin yüzde kaçının soru-cevaplardan seçileceğini belirler. Geri kalanı belgelerden seçilir.</p>
+        </details>
+        <p class="muted small" style="margin:10px 0 0">Eğitim süresince bu sekmeyi açık tutun. Bilgisayar yavaşlarsa çekirdek sayısını veya ekran kartı gücünü azaltın; bu ayarlar eğitim sırasında da değiştirilebilir. Eğitimi istediğiniz an durdurabilirsiniz; o ana kadar öğrenilenler kaydedilir.</p>
       </div>
 
       <div class="row end" style="margin-top:16px">
@@ -696,6 +767,20 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
         <div><span>Hız</span><b id="st-speed">–</b></div>
         <div><span>Geçen süre</span><b id="st-elapsed">0:00</b></div>
         <div><span>Kalan süre</span><b id="st-eta">–</b></div>
+      </div>
+      <div class="res-live">
+        <div class="frame-title"><svg class="i"><use href="#i-mix"/></svg>Hesaplama kaynakları · eğitim sırasında değiştirilebilir</div>
+        <div class="res-live-body">
+          <div class="res-box"></div>
+          <div class="mix">
+            <div class="mix-bar" aria-hidden="true"><i id="mx-bcpu"></i><i id="mx-bgpu"></i></div>
+            <div class="mix-leg">
+              <span><i class="sw cpu"></i>İşlemci <b id="mx-cpu">–</b></span>
+              <span><i class="sw gpu"></i>Ekran kartı <b id="mx-gpu">–</b></span>
+            </div>
+            <div class="muted small" id="mx-bal"></div>
+          </div>
+        </div>
       </div>
       <div class="frame-title"><svg class="i"><use href="#i-chart"/></svg>Kayıp grafiği · aşağı indikçe model öğreniyor</div>
       <canvas id="loss-chart" height="180"></canvas>
@@ -776,10 +861,19 @@ Cevap: 500 TL üzeri siparişlerde kargo ücretsizdir.</pre>
         <option value="480">8 saat</option><option value="0">Siz durdurana kadar</option>
       </select>
     </label>
+    <p class="muted small">Eğitim, Yeni Model ekranında seçili hesaplama kaynaklarıyla başlar; kaynaklar eğitim sırasında da değiştirilebilir.</p>
     <div class="row end">
       <button class="btn" value="cancel">Vazgeç</button>
       <button class="btn primary" value="ok">Başlat</button>
     </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-log" class="wide">
+  <div class="dlg-title"><svg class="i"><use href="#i-rings"/></svg><span id="dlg-log-title">Model günlüğü</span></div>
+  <form method="dialog">
+    <div id="log-body"></div>
+    <div class="row end"><button class="btn primary" value="ok">Kapat</button></div>
   </form>
 </dialog>
 
@@ -1236,6 +1330,8 @@ class GPTTrainer {
     const F = (n) => new Float32Array(n);
     const per = (n) => { const a = []; for (let l = 0; l < L; l++) a.push(F(n)); return a; };
     this.inputs = new Int32Array(BT); this.targets = new Int32Array(BT);
+    // her hedef tokenın kayıptaki ağırlığı (cevap odaklı öğrenme için)
+    this.wts = new Float32Array(BT).fill(1); this.wsum = BT;
     this.encoded = F(BT * C);
     this.ln1 = per(BT * C); this.ln1m = per(BT); this.ln1r = per(BT);
     this.qkv = per(BT * 3 * C); this.atty = per(BT * C); this.att = per(B * NH * T * T);
@@ -1279,7 +1375,8 @@ class GPTTrainer {
     lnFwd(this.lnf, this.lnfm, this.lnfr, resid, P.lnfw, P.lnfb, BT, C);
     const probs = this.probs;
     matmulFwd(probs, this.lnf, P.wte, null, BT, C, V);
-    let loss = 0;
+    let loss = 0, wsum = 0;
+    const wts = this.wts;
     for (let bt = 0; bt < BT; bt++) {
       const o = bt * V;
       let max = -Infinity;
@@ -1288,20 +1385,22 @@ class GPTTrainer {
       for (let i = 0; i < V; i++) { const e = Math.exp(probs[o + i] - max); probs[o + i] = e; sum += e; }
       const inv = 1 / sum;
       for (let i = 0; i < V; i++) probs[o + i] *= inv;
-      loss -= Math.log(probs[o + this.targets[bt]] + 1e-12);
+      loss -= wts[bt] * Math.log(probs[o + this.targets[bt]] + 1e-12);
+      wsum += wts[bt];
     }
-    return loss / BT;
+    this.wsum = wsum;
+    return loss / Math.max(1e-6, wsum);
   }
 
   backward() {
     const { V, T, C, L, NH } = this.cfg, B = this.B, BT = B * T, P = this.P, G = this.G;
     this.grads.fill(0);
     const dlog = this.probs; // olasılıklar yerinde gradyana çevrilir
-    const inv = 1 / BT;
+    const inv = 1 / Math.max(1e-6, this.wsum);
     for (let bt = 0; bt < BT; bt++) {
-      const o = bt * V;
-      for (let i = 0; i < V; i++) dlog[o + i] *= inv;
-      dlog[o + this.targets[bt]] -= inv;
+      const o = bt * V, s = this.wts[bt] * inv;
+      for (let i = 0; i < V; i++) dlog[o + i] *= s;
+      dlog[o + this.targets[bt]] -= s;
     }
     this.dlnf.fill(0);
     matmulBwd(this.dlnf, G.wte, null, dlog, this.lnf, P.wte, BT, C, V);
@@ -1429,6 +1528,490 @@ function sampleLogits(logits, opts, rng, recent) {
 }
 
 /* =====================================================================
+   EKRAN KARTI (WebGPU) İLE EĞİTİM
+   İşlemci sürümüyle (GPTTrainer) aynı hesabı WGSL çekirdekleriyle yapar.
+   Ağırlıklar ve ara sonuçlar ekran kartı belleğinde tutulur; her adımda
+   yalnızca parametreler yüklenir, gradyanlar geri okunur.
+   ===================================================================== */
+const WGSL_HEAD = `
+struct D { a: u32, b: u32, c: u32, d: u32, e: u32, f: u32, g: u32, h: u32, x: f32, y: f32, z: f32, w: f32 };
+@group(0) @binding(0) var<uniform> U: D;
+fn gi(g: vec3u, n: vec3u) -> u32 { return g.x + g.y * n.x * 256u; }
+`;
+// Tek boyutlu (öğe başına bir iş parçacığı) çekirdekler için ortak gövde
+const wgsl1 = (binds, body) => WGSL_HEAD + binds + `
+@compute @workgroup_size(256)
+fn main(@builtin(global_invocation_id) gid: vec3u, @builtin(num_workgroups) nwg: vec3u) {
+  let i = gi(gid, nwg);
+  if (i >= U.a) { return; }
+${body}
+}`;
+const RO = (n, name, t = 'f32') => `@group(0) @binding(${n}) var<storage, read> ${name}: array<${t}>;\n`;
+const RW = (n, name) => `@group(0) @binding(${n}) var<storage, read_write> ${name}: array<f32>;\n`;
+
+// Matris çarpımı: out[m,n] (=|+=) sum_k A(m,k) * B(k,n)  (64x64 blok, iş parçacığı başına 4x4)
+// aK/bK: A'da k ardışık mı (true) yoksa m ardışık mı; B'de k ardışık mı yoksa n ardışık mı.
+// split: K ekseni wid.z'ye göre U.d uzunluğunda parçalara bölünür (kısmi sonuçlar ayrı katmanlara yazılır)
+function wgslMatmul(loadA, aK, loadB, bK, epi, bias, split) {
+  const map = (contK) => contK
+    ? 'let kk = e % 16u; let mm = e / 16u;'
+    : 'let kk = e / 64u; let mm = e % 64u;';
+  return WGSL_HEAD + RW(1, 'O') + RO(2, 'A') + RO(3, 'B') + (bias ? RO(4, 'S') : '') + `
+var<workgroup> As: array<f32, 1024>;
+var<workgroup> Bs: array<f32, 1024>;
+@compute @workgroup_size(16, 16)
+fn main(@builtin(workgroup_id) wid: vec3u, @builtin(local_invocation_id) lid: vec3u) {
+  let M = U.a; let N = U.b; let K = U.c;
+  let m0 = wid.y * 64u; let n0 = wid.x * 64u;
+  let tid = lid.y * 16u + lid.x;
+  var acc: array<f32, 16>;
+  ${split ? 'let kB = wid.z * U.d; let kE = min(K, kB + U.d);' : 'let kB = 0u; let kE = K;'}
+  for (var k0 = kB; k0 < kE; k0 += 16u) {
+    for (var r = 0u; r < 4u; r++) {
+      let e = tid + r * 256u;
+      {
+        ${map(aK)}
+        let gm = m0 + mm; let gk = k0 + kk;
+        var v = 0.0;
+        if (gm < M && gk < kE) { v = ${loadA}; }
+        As[kk * 64u + mm] = v;
+      }
+      {
+        ${map(bK)}
+        let gn = n0 + mm; let gk = k0 + kk;
+        var v = 0.0;
+        if (gn < N && gk < kE) { v = ${loadB}; }
+        Bs[kk * 64u + mm] = v;
+      }
+    }
+    workgroupBarrier();
+    for (var kk = 0u; kk < 16u; kk++) {
+      let a = vec4f(As[kk * 64u + lid.y * 4u], As[kk * 64u + lid.y * 4u + 1u], As[kk * 64u + lid.y * 4u + 2u], As[kk * 64u + lid.y * 4u + 3u]);
+      let b = vec4f(Bs[kk * 64u + lid.x * 4u], Bs[kk * 64u + lid.x * 4u + 1u], Bs[kk * 64u + lid.x * 4u + 2u], Bs[kk * 64u + lid.x * 4u + 3u]);
+      for (var i = 0u; i < 4u; i++) {
+        acc[i * 4u] += a[i] * b.x; acc[i * 4u + 1u] += a[i] * b.y;
+        acc[i * 4u + 2u] += a[i] * b.z; acc[i * 4u + 3u] += a[i] * b.w;
+      }
+    }
+    workgroupBarrier();
+  }
+  for (var i = 0u; i < 4u; i++) {
+    for (var j = 0u; j < 4u; j++) {
+      let gm = m0 + lid.y * 4u + i; let gn = n0 + lid.x * 4u + j;
+      if (gm < M && gn < N) { let v = acc[i * 4u + j]; ${epi} }
+    }
+  }
+}`;
+}
+
+const GPU_KERNELS = {
+  // ileri: out = inp · Wᵀ (+ bias)
+  mmFwdB: () => wgslMatmul('A[gm * K + gk]', true, 'B[gn * K + gk]', true, 'O[gm * N + gn] = v + S[gn];', true),
+  mmFwd: () => wgslMatmul('A[gm * K + gk]', true, 'B[gn * K + gk]', true, 'O[gm * N + gn] = v;', false),
+  // geri: dinp = dout · W
+  mmDinp: () => wgslMatmul('A[gm * K + gk]', true, 'B[gk * N + gn]', false, 'O[gm * N + gn] = v;', false),
+  // geri: dW += doutᵀ · inp  (K = BT uzun olduğundan parçalara bölünür, sonra splitAdd ile toplanır)
+  mmDw: () => wgslMatmul('A[gk * M + gm]', false, 'B[gk * N + gn]', false, 'O[wid.z * M * N + gm * N + gn] = v;', false, true),
+  splitAdd: () => wgsl1(RW(1, 'G') + RO(2, 'SP'), `
+  var s = 0.0;
+  for (var z = 0u; z < U.b; z++) { s += SP[z * U.a + i]; }
+  G[i] += s;`),
+  encoder: () => wgsl1(RW(1, 'O') + RO(2, 'IX', 'u32') + RO(3, 'WTE') + RO(4, 'WPE'), `
+  let C = U.b; let bt = i / C; let c = i % C; let t = bt % U.c;
+  O[i] = WTE[IX[bt] * C + c] + WPE[t * C + c];`),
+  // a = satır sayısı, b = C
+  lnFwd: () => wgsl1(RW(1, 'O') + RW(2, 'MEAN') + RW(3, 'RSTD') + RO(4, 'X') + RO(5, 'W') + RO(6, 'B'), `
+  let C = U.b; let o = i * C;
+  var m = 0.0;
+  for (var k = 0u; k < C; k++) { m += X[o + k]; }
+  m = m / f32(C);
+  var v = 0.0;
+  for (var k = 0u; k < C; k++) { let d = X[o + k] - m; v += d * d; }
+  v = v / f32(C);
+  let s = 1.0 / sqrt(v + 1e-5);
+  for (var k = 0u; k < C; k++) { O[o + k] = (X[o + k] - m) * s * W[k] + B[k]; }
+  MEAN[i] = m; RSTD[i] = s;`),
+  add: () => wgsl1(RW(1, 'O') + RO(2, 'X') + RO(3, 'Y'), `  O[i] = X[i] + Y[i];`),
+  gelu: () => wgsl1(RW(1, 'O') + RO(2, 'X'), `
+  let x = X[i];
+  O[i] = 0.5 * x * (1.0 + tanh(clamp(0.7978845608 * (x + 0.044715 * x * x * x), -15.0, 15.0)));`),
+  geluBwd: () => wgsl1(RW(1, 'O') + RO(2, 'X') + RO(3, 'DO'), `
+  let x = X[i];
+  let th = tanh(clamp(0.7978845608 * (x + 0.044715 * x * x * x), -15.0, 15.0));
+  let g = 0.5 * (1.0 + th) + x * 0.5 * (1.0 - th * th) * 0.7978845608 * (1.0 + 3.0 * 0.044715 * x * x);
+  O[i] = g * DO[i];`),
+  // a = B*NH*T satır; b = T, c = C, d = NH, x = ölçek
+  attFwd: () => wgsl1(RW(1, 'O') + RW(2, 'ATT') + RO(3, 'QKV'), `
+  let T = U.b; let C = U.c; let NH = U.d; let hs = C / NH; let C3 = 3u * C;
+  let t = i % T; let bh = i / T; let h = bh % NH; let b = bh / NH;
+  let base = b * T * C3 + h * hs; let ao = (bh * T + t) * T;
+  var q: array<f32, 64>;
+  for (var k = 0u; k < hs; k++) { q[k] = QKV[base + t * C3 + k] * U.x; }
+  var mx = -1e30;
+  for (var t2 = 0u; t2 <= t; t2++) {
+    let ko = base + t2 * C3 + C;
+    var d = 0.0;
+    for (var k = 0u; k < hs; k++) { d += q[k] * QKV[ko + k]; }
+    ATT[ao + t2] = d; mx = max(mx, d);
+  }
+  var sum = 0.0;
+  for (var t2 = 0u; t2 <= t; t2++) { let e = exp(ATT[ao + t2] - mx); ATT[ao + t2] = e; sum += e; }
+  let inv = 1.0 / sum;
+  var acc: array<f32, 64>;
+  for (var t2 = 0u; t2 <= t; t2++) {
+    let a = ATT[ao + t2] * inv; ATT[ao + t2] = a;
+    let vo = base + t2 * C3 + 2u * C;
+    for (var k = 0u; k < hs; k++) { acc[k] += a * QKV[vo + k]; }
+  }
+  let oo = b * T * C + t * C + h * hs;
+  for (var k = 0u; k < hs; k++) { O[oo + k] = acc[k]; }`),
+  // satır başına: dpre = att * (datt - Σ att·datt) * ölçek
+  attBwd1: () => wgsl1(RW(1, 'DP') + RO(2, 'ATT') + RO(3, 'QKV') + RO(4, 'DO'), `
+  let T = U.b; let C = U.c; let NH = U.d; let hs = C / NH; let C3 = 3u * C;
+  let t = i % T; let bh = i / T; let h = bh % NH; let b = bh / NH;
+  let ao = (bh * T + t) * T; let doo = b * T * C + t * C + h * hs;
+  var g: array<f32, 64>;
+  for (var k = 0u; k < hs; k++) { g[k] = DO[doo + k]; }
+  var dot = 0.0;
+  for (var t2 = 0u; t2 <= t; t2++) {
+    let vo = b * T * C3 + t2 * C3 + h * hs + 2u * C;
+    var s = 0.0;
+    for (var k = 0u; k < hs; k++) { s += g[k] * QKV[vo + k]; }
+    DP[ao + t2] = s; dot += ATT[ao + t2] * s;
+  }
+  for (var t2 = 0u; t2 <= t; t2++) { DP[ao + t2] = ATT[ao + t2] * (DP[ao + t2] - dot) * U.x; }`),
+  // öğe başına (b,h,t,k): dq, dk, dv
+  attBwd2: () => wgsl1(RW(1, 'DQKV') + RO(2, 'QKV') + RO(3, 'ATT') + RO(4, 'DP') + RO(5, 'DO'), `
+  let T = U.b; let C = U.c; let NH = U.d; let hs = C / NH; let C3 = 3u * C;
+  let k = i % hs; let r = i / hs; let t = r % T; let bh = r / T; let h = bh % NH; let b = bh / NH;
+  let base = b * T * C3 + h * hs + k;
+  var dq = 0.0;
+  for (var t2 = 0u; t2 <= t; t2++) { dq += DP[(bh * T + t) * T + t2] * QKV[base + t2 * C3 + C]; }
+  var dk = 0.0; var dv = 0.0;
+  for (var t1 = t; t1 < T; t1++) {
+    let a = (bh * T + t1) * T + t;
+    dk += DP[a] * QKV[base + t1 * C3];
+    dv += ATT[a] * DO[b * T * C + t1 * C + h * hs + k];
+  }
+  let qo = base + t * C3;
+  DQKV[qo] = dq; DQKV[qo + C] = dk; DQKV[qo + 2u * C] = dv;`),
+  // satır başına softmax + ağırlıklı çapraz entropi (çalışma grubu başına bir satır);
+  // logitler yerinde gradyana çevrilir. a = BT, b = V, x = 1/Σağırlık
+  ce: () => WGSL_HEAD + RW(1, 'L') + RO(2, 'TG', 'u32') + RO(3, 'WT') + RW(4, 'LOSS') + `
+var<workgroup> red: array<f32, 256>;
+@compute @workgroup_size(256)
+fn main(@builtin(workgroup_id) wid: vec3u, @builtin(local_invocation_id) lid: vec3u, @builtin(num_workgroups) nwg: vec3u) {
+  let row = wid.x + wid.y * nwg.x;
+  let V = U.b; let o = row * V; let tid = lid.x;
+  let live = row < U.a;
+  var m = -1e30;
+  if (live) { for (var k = tid; k < V; k += 256u) { m = max(m, L[o + k]); } }
+  red[tid] = m;
+  workgroupBarrier();
+  for (var st = 128u; st > 0u; st = st >> 1u) { if (tid < st) { red[tid] = max(red[tid], red[tid + st]); } workgroupBarrier(); }
+  let mx = red[0];
+  workgroupBarrier();
+  var s = 0.0;
+  if (live) { for (var k = tid; k < V; k += 256u) { s += exp(L[o + k] - mx); } }
+  red[tid] = s;
+  workgroupBarrier();
+  for (var st = 128u; st > 0u; st = st >> 1u) { if (tid < st) { red[tid] = red[tid] + red[tid + st]; } workgroupBarrier(); }
+  let lse = mx + log(red[0]);
+  var tg = 0u; var w = 0.0;
+  if (live) {
+    tg = TG[row]; w = WT[row];
+    if (tid == 0u) { LOSS[row] = w * (lse - L[o + tg]); }
+  }
+  workgroupBarrier();
+  if (live) {
+    let sc = w * U.x;
+    for (var k = tid; k < V; k += 256u) {
+      var g = exp(L[o + k] - lse) * sc;
+      if (k == tg) { g = g - sc; }
+      L[o + k] = g;
+    }
+  }
+}`,
+  // token yerleştirme gradyanı: her benzersiz token için konumları toplanır (çakışma olmaz)
+  // a = benzersiz*C, b = C
+  embBwd: () => wgsl1(RW(1, 'G') + RO(2, 'DX') + RO(3, 'UQ', 'u32') + RO(4, 'OF', 'u32') + RO(5, 'PS', 'u32'), `
+  let C = U.b; let u = i / C; let c = i % C;
+  var s = 0.0;
+  for (var j = OF[u]; j < OF[u + 1u]; j++) { s += DX[PS[j] * C + c]; }
+  G[UQ[u] * C + c] += s;`),
+  // konum yerleştirme gradyanı; a = T*C, b = C, c = B, d = V
+  posBwd: () => wgsl1(RW(1, 'G') + RO(2, 'DX'), `
+  let C = U.b; let T = U.a / C; let t = i / C; let c = i % C;
+  var s = 0.0;
+  for (var b = 0u; b < U.c; b++) { s += DX[(b * T + t) * C + c]; }
+  G[(U.d + t) * C + c] += s;`),
+  // sapma (bias) gradyanı: db[oc] += Σ_bt dout[bt,oc]; a = OC, b = BT (16 sütun x 16 satır grubu)
+  colsum: () => WGSL_HEAD + RW(1, 'DB') + RO(2, 'DO') + `
+var<workgroup> red: array<f32, 256>;
+@compute @workgroup_size(16, 16)
+fn main(@builtin(workgroup_id) wid: vec3u, @builtin(local_invocation_id) lid: vec3u) {
+  let OC = U.a; let col = wid.x * 16u + lid.x;
+  var s = 0.0;
+  if (col < OC) { for (var bt = lid.y; bt < U.b; bt += 16u) { s += DO[bt * OC + col]; } }
+  red[lid.y * 16u + lid.x] = s;
+  workgroupBarrier();
+  if (lid.y == 0u && col < OC) {
+    var t = 0.0;
+    for (var r = 0u; r < 16u; r++) { t += red[r * 16u + lid.x]; }
+    DB[col] += t;
+  }
+}`,
+  // LayerNorm geri (satır başına); a = N, b = C, c = 1 ise toplanır
+  lnBwd: () => wgsl1(RW(1, 'DX') + RO(2, 'DO') + RO(3, 'X') + RO(4, 'W') + RO(5, 'MEAN') + RO(6, 'RSTD'), `
+  let C = U.b; let o = i * C; let m = MEAN[i]; let s = RSTD[i];
+  var dmean = 0.0; var dnm = 0.0;
+  for (var k = 0u; k < C; k++) { let dn = W[k] * DO[o + k]; dmean += dn; dnm += dn * (X[o + k] - m) * s; }
+  dmean = dmean / f32(C); dnm = dnm / f32(C);
+  for (var k = 0u; k < C; k++) {
+    let nrm = (X[o + k] - m) * s;
+    let g = (W[k] * DO[o + k] - dmean - nrm * dnm) * s;
+    if (U.c == 1u) { DX[o + k] += g; } else { DX[o + k] = g; }
+  }`),
+  // LayerNorm ağırlık gradyanları; a = C, b = N (16 kanal x 16 satır grubu)
+  lnBwdW: () => WGSL_HEAD + RW(1, 'DW') + RW(2, 'DB') + RO(3, 'DO') + RO(4, 'X') + RO(5, 'MEAN') + RO(6, 'RSTD') + `
+var<workgroup> rw: array<f32, 256>;
+var<workgroup> rb: array<f32, 256>;
+@compute @workgroup_size(16, 16)
+fn main(@builtin(workgroup_id) wid: vec3u, @builtin(local_invocation_id) lid: vec3u) {
+  let C = U.a; let col = wid.x * 16u + lid.x;
+  var sw = 0.0; var sb = 0.0;
+  if (col < C) {
+    for (var n = lid.y; n < U.b; n += 16u) {
+      let d = DO[n * C + col];
+      sw += (X[n * C + col] - MEAN[n]) * RSTD[n] * d; sb += d;
+    }
+  }
+  rw[lid.y * 16u + lid.x] = sw; rb[lid.y * 16u + lid.x] = sb;
+  workgroupBarrier();
+  if (lid.y == 0u && col < C) {
+    var a = 0.0; var c = 0.0;
+    for (var r = 0u; r < 16u; r++) { a += rw[r * 16u + lid.x]; c += rb[r * 16u + lid.x]; }
+    DW[col] += a; DB[col] += c;
+  }
+}`,
+};
+
+class GPUTrainer {
+  static async create(cfg, B) {
+    if (typeof navigator === 'undefined' || !navigator.gpu) throw new Error('Bu tarayıcıda WebGPU yok');
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!adapter) throw new Error('Uygun ekran kartı bulunamadı');
+    const L = adapter.limits;
+    const device = await adapter.requestDevice({
+      requiredLimits: { maxStorageBufferBindingSize: L.maxStorageBufferBindingSize, maxBufferSize: L.maxBufferSize },
+    });
+    const info = adapter.info || {};
+    return new GPUTrainer(device, cfg, B, [info.description, info.vendor, info.architecture].filter(Boolean).join(' · '));
+  }
+
+  constructor(device, cfg, B, name) {
+    this.isGPU = true; this.dev = device; this.cfg = cfg; this.B = B; this.name = name || 'WebGPU';
+    this.lost = null;
+    device.lost.then((i) => { this.lost = i.message || 'Ekran kartı bağlantısı koptu'; });
+    device.onuncapturederror = (e) => { if (!this.err) this.err = e.error.message; };
+    const { V, T, C, L, NH } = cfg;
+    if (C % 64 !== 0 || C % NH !== 0 || C / NH > 64) throw new Error('Model boyutu ekran kartı için uygun değil');
+    const BT = B * T, n = countParams(cfg);
+    this.n = n; this.BT = BT;
+    const SU = GPUBufferUsage;
+    const buf = (floats, usage = SU.STORAGE | SU.COPY_SRC | SU.COPY_DST) => device.createBuffer({ size: Math.max(16, floats * 4), usage });
+    this.params = buf(n); this.grads = buf(n);
+    this.inputs = buf(BT); this.targets = buf(BT); this.wts = buf(BT);
+    const per = (k) => { const a = []; for (let l = 0; l < L; l++) a.push(buf(k)); return a; };
+    this.encoded = buf(BT * C);
+    this.ln1 = per(BT * C); this.ln1m = per(BT); this.ln1r = per(BT);
+    this.qkv = per(BT * 3 * C); this.atty = per(BT * C); this.att = per(B * NH * T * T);
+    this.res2 = per(BT * C); this.ln2 = per(BT * C); this.ln2m = per(BT); this.ln2r = per(BT);
+    this.fch = per(BT * 4 * C); this.fchg = per(BT * 4 * C); this.res3 = per(BT * C);
+    this.tmp = buf(BT * C); this.lnf = buf(BT * C); this.lnfm = buf(BT); this.lnfr = buf(BT);
+    this.logits = buf(BT * V); this.losses = buf(BT);
+    this.dX = buf(BT * C); this.dtmp = buf(BT * C); this.datty = buf(BT * C); this.dqkv = buf(BT * 3 * C);
+    this.dfch = buf(BT * 4 * C); this.dfchg = buf(BT * 4 * C); this.dlnf = buf(BT * C); this.dpre = buf(B * NH * T * T);
+    this.uniq = buf(BT); this.offs = buf(BT + 1); this.pos = buf(BT);
+    this.nSplit = Math.max(1, Math.min(16, Math.round(BT / 256)));
+    this.split = buf(this.nSplit * Math.max(V * C, 4 * C * C));
+    this.maxMB = 32;
+    this.stageLoss = device.createBuffer({ size: this.maxMB * BT * 4, usage: SU.MAP_READ | SU.COPY_DST });
+    this.stageGrads = device.createBuffer({ size: n * 4, usage: SU.MAP_READ | SU.COPY_DST });
+    // parametre görünümleri (bayt kaymaları 256'nın katıdır, çünkü C 64'ün katı)
+    this.off = {}; let o = 0;
+    for (const [name, k] of paramShapes(cfg)) { this.off[name] = [o, k]; o += k; }
+    const pipes = {};
+    this.pipe = (k) => pipes[k] || (pipes[k] = device.createComputePipeline({
+      layout: 'auto', compute: { module: device.createShaderModule({ code: GPU_KERNELS[k]() }), entryPoint: 'main' },
+    }));
+    this.ceU = null;
+    this.ops = this.buildOps();
+  }
+
+  view(b, name, l) {
+    const [o, k] = this.off[name];
+    const per = l === undefined ? k : k / this.cfg.L;
+    return { buffer: b, offset: (o + (l === undefined ? 0 : l * per)) * 4, size: per * 4 };
+  }
+  pv(name, l) { return this.view(this.params, name, l); }
+  gv(name, l) { return this.view(this.grads, name, l); }
+
+  // Bir çekirdek çağrısını önceden hazırlar: düzgün (uniform) değerler + bağlamalar
+  op(kernel, binds, u, threads, mm, wgs) {
+    const dev = this.dev;
+    const ub = dev.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+    const ab = new ArrayBuffer(48), u32 = new Uint32Array(ab), f32 = new Float32Array(ab);
+    (u.i || []).forEach((v, k) => (u32[k] = v));
+    (u.f || []).forEach((v, k) => (f32[8 + k] = v));
+    dev.queue.writeBuffer(ub, 0, ab);
+    const pipe = this.pipe(kernel);
+    const entries = [{ binding: 0, resource: { buffer: ub } }];
+    binds.forEach((b, k) => entries.push({ binding: k + 1, resource: b.buffer ? b : { buffer: b } }));
+    const bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries });
+    let wg;
+    if (wgs) wg = wgs;
+    else if (mm) wg = [Math.ceil(mm[1] / 64), Math.ceil(mm[0] / 64), mm[2] || 1];
+    else { const n = Math.ceil(threads / 256), x = Math.min(n, 65535); wg = [x, Math.ceil(n / x), 1]; }
+    return { pipe, bg, wg, ub, k: kernel };
+  }
+
+  buildOps() {
+    const { V, T, C, L, NH } = this.cfg, B = this.B, BT = this.BT;
+    const ops = [], P = (n, l) => this.pv(n, l), G = (n, l) => this.gv(n, l);
+    const mm = (k, out, a, b, M, N, K, bias) => ops.push(this.op(k, bias ? [out, a, b, bias] : [out, a, b], { i: [M, N, K] }, 0, [M, N]));
+    // ağırlık gradyanı: K = BT, SPLIT parçaya bölünür; kısmi sonuçlar this.split'te toplanır
+    const SPLIT = this.nSplit, chunk = Math.ceil(BT / SPLIT / 16) * 16;
+    const mmDw = (gout, a, b, M, N) => {
+      ops.push(this.op('mmDw', [this.split, a, b], { i: [M, N, BT, chunk] }, 0, [M, N, SPLIT]));
+      ops.push(this.op('splitAdd', [gout, this.split], { i: [M * N, SPLIT] }, M * N));
+    };
+    const ln = (out, m, r, x, w, b) => ops.push(this.op('lnFwd', [out, m, r, x, w, b], { i: [BT, C] }, BT));
+    const ew = (k, binds, n) => ops.push(this.op(k, binds, { i: [n] }, n));
+    const scale = 1 / Math.sqrt(C / NH);
+    const att = (k, binds, n) => ops.push(this.op(k, binds, { i: [n, T, C, NH], f: [scale] }, n));
+    // ---- ileri
+    ops.push(this.op('encoder', [this.encoded, this.inputs, P('wte'), P('wpe')], { i: [BT * C, C, T] }, BT * C));
+    let resid = this.encoded;
+    for (let l = 0; l < L; l++) {
+      ln(this.ln1[l], this.ln1m[l], this.ln1r[l], resid, P('ln1w', l), P('ln1b', l));
+      mm('mmFwdB', this.qkv[l], this.ln1[l], P('qkvw', l), BT, 3 * C, C, P('qkvb', l));
+      att('attFwd', [this.atty[l], this.att[l], this.qkv[l]], B * NH * T);
+      mm('mmFwdB', this.tmp, this.atty[l], P('attprojw', l), BT, C, C, P('attprojb', l));
+      ew('add', [this.res2[l], resid, this.tmp], BT * C);
+      ln(this.ln2[l], this.ln2m[l], this.ln2r[l], this.res2[l], P('ln2w', l), P('ln2b', l));
+      mm('mmFwdB', this.fch[l], this.ln2[l], P('fcw', l), BT, 4 * C, C, P('fcb', l));
+      ew('gelu', [this.fchg[l], this.fch[l]], BT * 4 * C);
+      mm('mmFwdB', this.tmp, this.fchg[l], P('fcprojw', l), BT, C, 4 * C, P('fcprojb', l));
+      ew('add', [this.res3[l], this.res2[l], this.tmp], BT * C);
+      resid = this.res3[l];
+    }
+    ln(this.lnf, this.lnfm, this.lnfr, resid, P('lnfw'), P('lnfb'));
+    mm('mmFwd', this.logits, this.lnf, P('wte'), BT, V, C);
+    const ce = this.op('ce', [this.logits, this.targets, this.wts, this.losses], { i: [BT, V], f: [1] }, 0, null, [Math.min(BT, 65535), Math.ceil(BT / 65535), 1]);
+    this.ceU = ce.ub; ops.push(ce);
+    // ---- geri
+    const lnb = (dx, dout, x, w, m, r, acc, gw, gb) => {
+      ops.push(this.op('lnBwd', [dx, dout, x, w, m, r], { i: [BT, C, acc ? 1 : 0] }, BT));
+      ops.push(this.op('lnBwdW', [gw, gb, dout, x, m, r], { i: [C, BT] }, 0, null, [Math.ceil(C / 16), 1, 1]));
+    };
+    const cs = (gb, dout, OC) => ops.push(this.op('colsum', [gb, dout], { i: [OC, BT] }, 0, null, [Math.ceil(OC / 16), 1, 1]));
+    mm('mmDinp', this.dlnf, this.logits, P('wte'), BT, C, V);
+    mmDw(G('wte'), this.logits, this.lnf, V, C);
+    lnb(this.dX, this.dlnf, resid, P('lnfw'), this.lnfm, this.lnfr, false, G('lnfw'), G('lnfb'));
+    for (let l = L - 1; l >= 0; l--) {
+      const rin = l === 0 ? this.encoded : this.res3[l - 1];
+      mm('mmDinp', this.dfchg, this.dX, P('fcprojw', l), BT, 4 * C, C);
+      mmDw(G('fcprojw', l), this.dX, this.fchg[l], C, 4 * C);
+      cs(G('fcprojb', l), this.dX, C);
+      ew('geluBwd', [this.dfch, this.fch[l], this.dfchg], BT * 4 * C);
+      mm('mmDinp', this.dtmp, this.dfch, P('fcw', l), BT, C, 4 * C);
+      mmDw(G('fcw', l), this.dfch, this.ln2[l], 4 * C, C);
+      cs(G('fcb', l), this.dfch, 4 * C);
+      lnb(this.dX, this.dtmp, this.res2[l], P('ln2w', l), this.ln2m[l], this.ln2r[l], true, G('ln2w', l), G('ln2b', l));
+      mm('mmDinp', this.datty, this.dX, P('attprojw', l), BT, C, C);
+      mmDw(G('attprojw', l), this.dX, this.atty[l], C, C);
+      cs(G('attprojb', l), this.dX, C);
+      att('attBwd1', [this.dpre, this.att[l], this.qkv[l], this.datty], B * NH * T);
+      att('attBwd2', [this.dqkv, this.qkv[l], this.att[l], this.dpre, this.datty], B * NH * T * (C / NH));
+      mm('mmDinp', this.dtmp, this.dqkv, P('qkvw', l), BT, C, 3 * C);
+      mmDw(G('qkvw', l), this.dqkv, this.ln1[l], 3 * C, C);
+      cs(G('qkvb', l), this.dqkv, 3 * C);
+      lnb(this.dX, this.dtmp, rin, P('ln1w', l), this.ln1m[l], this.ln1r[l], true, G('ln1w', l), G('ln1b', l));
+    }
+    const emb = { buffer: this.grads, offset: 0, size: (V + T) * C * 4 };
+    const eo = this.op('embBwd', [emb, this.dX, this.uniq, this.offs, this.pos], { i: [BT * C, C] }, BT * C);
+    this.embU = eo.ub; ops.push(eo);
+    ops.push(this.op('posBwd', [emb, this.dX], { i: [T * C, C, B, V] }, T * C));
+    return ops;
+  }
+
+  check() {
+    if (this.lost) throw new Error('Ekran kartı: ' + this.lost);
+    if (this.err) throw new Error('Ekran kartı hatası: ' + this.err);
+  }
+
+  // batches: [{ inputs:Int32Array, targets:Int32Array, wts:Float32Array }], hepsi B*T uzunluğunda.
+  // Dönen gradyan, tüm mikro-yığınlardaki ağırlıklı ortalama kaybın gradyanıdır.
+  // Mikro-yığınlar art arda kuyruğa verilir; işlemciyle yalnızca adım sonunda eşitlenir.
+  async step(params, batches, pace) {
+    this.check();
+    const dev = this.dev, q = dev.queue, { C } = this.cfg, BT = this.BT;
+    if (batches.length > this.maxMB) batches = batches.slice(0, this.maxMB);
+    let wTotal = 0;
+    for (const b of batches) for (let i = 0; i < BT; i++) wTotal += b.wts[i];
+    wTotal = Math.max(1e-6, wTotal);
+    q.writeBuffer(this.params, 0, params);
+    q.writeBuffer(this.ceU, 32, new Float32Array([1 / wTotal]));
+    let enc = dev.createCommandEncoder();
+    enc.clearBuffer(this.grads);
+    q.submit([enc.finish()]);
+    for (let k = 0; k < batches.length; k++) {
+      const b = batches[k], t0 = performance.now();
+      // aynı tokenın konumları gruplanır: [benzersiz tokenlar], [başlangıçlar], [konumlar]
+      const order = Array.from({ length: BT }, (_, i) => i).sort((x, y) => b.inputs[x] - b.inputs[y]);
+      const uq = [], of = [], ps = new Uint32Array(BT);
+      for (let j = 0; j < BT; j++) {
+        const pos = order[j];
+        ps[j] = pos;
+        if (j === 0 || b.inputs[pos] !== b.inputs[order[j - 1]]) { uq.push(b.inputs[pos]); of.push(j); }
+      }
+      of.push(BT);
+      q.writeBuffer(this.inputs, 0, Uint32Array.from(b.inputs));
+      q.writeBuffer(this.targets, 0, Uint32Array.from(b.targets));
+      q.writeBuffer(this.wts, 0, b.wts);
+      q.writeBuffer(this.uniq, 0, Uint32Array.from(uq));
+      q.writeBuffer(this.offs, 0, Uint32Array.from(of));
+      q.writeBuffer(this.pos, 0, ps);
+      q.writeBuffer(this.embU, 0, new Uint32Array([uq.length * C, C]));
+      enc = dev.createCommandEncoder();
+      const pass = enc.beginComputePass();
+      for (const o of this.ops) { pass.setPipeline(o.pipe); pass.setBindGroup(0, o.bg); pass.dispatchWorkgroups(o.wg[0], o.wg[1], o.wg[2]); }
+      pass.end();
+      enc.copyBufferToBuffer(this.losses, 0, this.stageLoss, k * BT * 4, BT * 4);
+      q.submit([enc.finish()]);
+      // güç sınırı: mikro-yığın bitince süresiyle orantılı bekle
+      if (pace) { await q.onSubmittedWorkDone(); this.check(); await pace(performance.now() - t0); }
+    }
+    enc = dev.createCommandEncoder();
+    enc.copyBufferToBuffer(this.grads, 0, this.stageGrads, 0, this.n * 4);
+    q.submit([enc.finish()]);
+    await Promise.all([this.stageGrads.mapAsync(GPUMapMode.READ), this.stageLoss.mapAsync(GPUMapMode.READ, 0, batches.length * BT * 4)]);
+    const grads = new Float32Array(this.n);
+    grads.set(new Float32Array(this.stageGrads.getMappedRange()));
+    this.stageGrads.unmap();
+    const lv = new Float32Array(this.stageLoss.getMappedRange(0, batches.length * BT * 4));
+    let loss = 0;
+    for (let i = 0; i < lv.length; i++) loss += lv[i];
+    this.stageLoss.unmap();
+    this.check();
+    return { loss: loss / wTotal, grads, wsum: wTotal };
+  }
+
+  destroy() { try { this.dev.destroy(); } catch (e) { /* yok */ } }
+}
+
+/* =====================================================================
    WORKER MESAJ İŞLEYİCİ
    ===================================================================== */
 const _isWorker = typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope;
@@ -1454,8 +2037,21 @@ if (_isWorker) {
     return { s, st: starts ? Int32Array.from(st) : null };
   }
 
-  function sampleBatch() {
-    const { T } = trainer.cfg, B = trainer.B;
+  // Soru-cevap akışındaki her tokenın kayıp ağırlığı: cevap içi 1, soru/bağlam qw.
+  function answerWeights(s, qw) {
+    const w = new Float32Array(s.length);
+    let inAns = false;
+    for (let j = 0; j < s.length; j++) {
+      const t = s[j];
+      if (t === TOK_ASI) { w[j] = qw; inAns = true; }
+      else if (t === TOK_KUL || t === TOK_BEL) { w[j] = qw; inAns = false; }
+      else if (t === TOK_SON) { w[j] = inAns ? 1 : qw; inAns = false; }
+      else w[j] = inAns ? 1 : qw;
+    }
+    return w;
+  }
+
+  function sampleInto(inp, tgt, wts, B, T) {
     for (let b = 0; b < B; b++) {
       const useQA = data.qa && (!data.doc || rng() < data.pQA);
       let stream, s;
@@ -1467,12 +2063,15 @@ if (_isWorker) {
         stream = data.doc;
         s = Math.floor(rng() * (stream.length - T - 1));
       }
+      const qw = useQA ? data.qaW : null;
       for (let t = 0; t < T; t++) {
-        trainer.inputs[b * T + t] = stream[s + t];
-        trainer.targets[b * T + t] = stream[s + t + 1];
+        inp[b * T + t] = stream[s + t];
+        tgt[b * T + t] = stream[s + t + 1];
+        wts[b * T + t] = qw ? qw[s + t + 1] : 1;
       }
     }
   }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function buildPrompt(t, parts, T) {
     const ids = [];
@@ -1563,23 +2162,40 @@ if (_isWorker) {
           break;
         }
         case 'initTrain': {
-          trainer = new GPTTrainer(m.cfg, m.B);
+          if (trainer && trainer.isGPU) trainer.destroy();
+          trainer = null;
+          trainer = m.gpu ? await GPUTrainer.create(m.cfg, m.B) : new GPTTrainer(m.cfg, m.B);
           rng = makeRng(m.seed);
           const T = m.cfg.T, minLen = (T + 2) * 2;
           const d = tile(m.docTokens && m.docTokens.length ? m.docTokens : null, null, minLen);
           const q = tile(m.qaTokens && m.qaTokens.length ? m.qaTokens : null, m.qaStarts, minLen);
-          data = { doc: d.s, qa: q.s, qaStarts: q.st, pQA: d.s && q.s ? 0.6 : 1 };
+          const pQA = m.pQA != null ? m.pQA : 0.6;
+          data = { doc: d.s, qa: q.s, qaStarts: q.st, pQA: d.s && q.s ? pQA : 1, qaW: q.s && m.qw != null && m.qw !== 1 ? answerWeights(q.s, m.qw) : null };
           tok = new Tokenizer(m.merges);
-          reply(m.rid, { done: true });
+          reply(m.rid, { done: true, name: trainer.isGPU ? trainer.name : 'CPU' });
           break;
         }
         case 'step': {
+          const t0 = performance.now();
+          if (trainer.isGPU) {
+            const BT = trainer.B * trainer.cfg.T, batches = [];
+            for (let k = 0; k < (m.mb || 1); k++) {
+              const b = { inputs: new Int32Array(BT), targets: new Int32Array(BT), wts: new Float32Array(BT) };
+              sampleInto(b.inputs, b.targets, b.wts, trainer.B, trainer.cfg.T);
+              batches.push(b);
+            }
+            const pct = m.pct || 100;
+            const pace = pct < 100 ? (ms) => sleep(ms * (100 / pct - 1)) : null;
+            const r = await trainer.step(m.params, batches, pace);
+            reply(m.rid, { done: true, loss: r.loss, grads: r.grads, wsum: r.wsum, seqs: batches.length * trainer.B, ms: performance.now() - t0 }, [r.grads.buffer]);
+            break;
+          }
           trainer.params.set(m.params);
-          sampleBatch();
+          sampleInto(trainer.inputs, trainer.targets, trainer.wts, trainer.B, trainer.cfg.T);
           const loss = trainer.forward();
           trainer.backward();
           const grads = trainer.grads.slice();
-          reply(m.rid, { done: true, loss, grads }, [grads.buffer]);
+          reply(m.rid, { done: true, loss, grads, wsum: trainer.wsum, seqs: trainer.B, ms: performance.now() - t0 }, [grads.buffer]);
           break;
         }
         case 'sample': {
@@ -2295,60 +2911,242 @@ function drawChart() {
   g.fillStyle = c('--muted'); g.fillText('adım ' + fmtNum(H.length), w - 90, h - 6);
 }
 
-async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
-  const cfg = rec.cfg;
-  const pool = Train.pool = [];
-  setPhase(`${nWorkers} işlemci çekirdeği hazırlanıyor...`);
-  for (let i = 0; i < nWorkers; i++) pool.push(new EngineWorker());
-  await Promise.all(pool.map((w, i) => w.run({
-    type: 'initTrain', cfg, B: preset.B, docTokens: rec.docTokens, qaTokens: rec.qaTokens, qaStarts: rec.qaStarts,
-    merges: rec.merges, seed: (Date.now() + i * 7919) & 0x7fffffff,
-  })));
+/* =====================================================================
+   HESAPLAMA KAYNAKLARI (işlemci / ekran kartı / hibrit)
+   Seçim eğitim sırasında değiştirilebilir; zamanlayıcı her adımın başında
+   işçileri (worker) yeni seçime göre ekler, kapatır veya ekran kartını açar.
+   ===================================================================== */
+const RES_KEY = 'kozalak-kaynak';
+const GPUInfo = { checked: false, ok: false, name: '', why: '' };
+const MODE_LABEL = { cpu: 'İşlemci', gpu: 'Ekran kartı', hibrit: 'Hibrit' };
+const GPU_MICRO = { hizli: 8, dengeli: 8, guclu: 4 };   // ekran kartı mikro-yığın boyu (dizi)
+const GPU_ONLY_SEQS = 16;                               // yalnız ekran kartında adım başına dizi
+
+function maxCores() { return navigator.hardwareConcurrency || 4; }
+function defaultCores() { return Math.max(1, Math.min(maxCores() - 1, 8)); }
+
+function loadRes() {
+  let r = null;
+  try { r = JSON.parse(localStorage.getItem(RES_KEY) || 'null'); } catch (e) { /* yok */ }
+  r = r && typeof r === 'object' ? r : {};
+  return {
+    mode: ['cpu', 'gpu', 'hibrit'].includes(r.mode) ? r.mode : 'cpu',
+    cores: Math.max(1, Math.min(maxCores(), parseInt(r.cores, 10) || defaultCores())),
+    gpuPct: Math.max(10, Math.min(100, parseInt(r.gpuPct, 10) || 100)),
+  };
+}
+Train.res = loadRes();
+Train.resDirty = false;
+
+async function probeGPU() {
+  try {
+    if (!navigator.gpu) throw new Error('Bu tarayıcıda WebGPU desteği yok veya kapalı.');
+    const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!a) throw new Error('Tarayıcı kullanılabilir bir ekran kartı bulamadı.');
+    const i = a.info || {};
+    GPUInfo.ok = true;
+    GPUInfo.name = [i.description, i.vendor].filter(Boolean).join(' · ') || 'WebGPU';
+  } catch (e) {
+    GPUInfo.ok = false; GPUInfo.why = e.message;
+  }
+  GPUInfo.checked = true;
+  if (!GPUInfo.ok && Train.res.mode !== 'cpu') Train.res.mode = 'cpu';
+  $('#sb-cores').textContent = `${maxCores()} çekirdek · ekran kartı ${GPUInfo.ok ? 'var' : 'yok'}`;
+  refreshRes();
+}
+
+function setRes(patch) {
+  Object.assign(Train.res, patch);
+  try { localStorage.setItem(RES_KEY, JSON.stringify(Train.res)); } catch (e) { /* yok */ }
+  if (Train.running) Train.resDirty = true;
+  refreshRes();
+}
+
+function buildResBox(el) {
+  el.innerHTML = `
+    <div class="seg" role="radiogroup" aria-label="Hesaplama birimi">
+      <button type="button" role="radio" data-mode="cpu">${ico('cpu')}İşlemci</button>
+      <button type="button" role="radio" data-mode="gpu">${ico('gpu')}Ekran kartı</button>
+      <button type="button" role="radio" data-mode="hibrit">${ico('mix')}Hibrit</button>
+    </div>
+    <div class="res-sliders">
+      <label class="rs" data-k="cores"><span>İşlemci çekirdeği</span><input type="range" min="1" max="${maxCores()}" step="1"><b></b></label>
+      <label class="rs" data-k="gpuPct"><span>Ekran kartı gücü</span><input type="range" min="10" max="100" step="10"><b></b></label>
+    </div>
+    <p class="muted small res-note"></p>`;
+  $$('.seg button', el).forEach((b) => (b.onclick = () => setRes({ mode: b.dataset.mode })));
+  $$('.rs', el).forEach((l) => {
+    const k = l.dataset.k, inp = $('input', l);
+    inp.oninput = () => setRes({ [k]: parseInt(inp.value, 10) });
+  });
+}
+
+function refreshRes() {
+  const r = Train.res;
+  for (const el of $$('.res-box')) {
+    $$('.seg button', el).forEach((b) => {
+      const gpuNeeded = b.dataset.mode !== 'cpu';
+      b.disabled = gpuNeeded && !GPUInfo.ok;
+      b.title = b.disabled ? 'Ekran kartı kullanılamıyor: ' + GPUInfo.why : '';
+      b.setAttribute('aria-checked', String(b.dataset.mode === r.mode));
+    });
+    const c = $('.rs[data-k=cores]', el), g = $('.rs[data-k=gpuPct]', el);
+    $('input', c).value = r.cores; $('b', c).textContent = r.cores + ' / ' + maxCores();
+    $('input', g).value = r.gpuPct; $('b', g).textContent = '%' + r.gpuPct;
+    c.classList.toggle('off', r.mode === 'gpu'); $('input', c).disabled = r.mode === 'gpu';
+    g.classList.toggle('off', r.mode === 'cpu' || !GPUInfo.ok); $('input', g).disabled = r.mode === 'cpu' || !GPUInfo.ok;
+    let note;
+    if (!GPUInfo.checked) note = 'Ekran kartı denetleniyor...';
+    else if (!GPUInfo.ok) note = ico('info') + esc('Ekran kartı kullanılamıyor: ' + GPUInfo.why + ' Eğitim işlemcide yapılır. WebGPU desteği tarayıcıya, sürüme ve işletim sistemine göre değişir; Firefox\'ta about:config sayfasındaki dom.webgpu.enabled ayarıyla açılabilir.');
+    else note = ico('gpu') + esc((GPUInfo.name && GPUInfo.name !== 'WebGPU' ? 'Ekran kartı: ' + GPUInfo.name + '. ' : 'Ekran kartı WebGPU ile kullanılabilir. ')) + esc({
+      cpu: 'Hesaplama yalnızca işlemci çekirdeklerinde yapılır.',
+      gpu: 'Hesaplama ekran kartında yapılır; işlemci büyük ölçüde boşta kalır.',
+      hibrit: 'İşlemci ve ekran kartı aynı anda çalışır. Ekran kartının her adımdaki iş miktarı, ikisi aynı anda bitecek şekilde otomatik ayarlanır.',
+    }[r.mode]);
+    $('.res-note', el).innerHTML = note;
+  }
+}
+
+function resSummary(cpuTok, gpuTok, cores) {
+  if (cpuTok && gpuTok) return 'hibrit';
+  if (gpuTok) return 'gpu';
+  return 'cpu';
+}
+
+/* =====================================================================
+   EĞİTİM ZAMANLAYICISI
+   Her adımda etkin birimler (işlemci işçileri ve/veya ekran kartı işçisi)
+   aynı parametrelerle kendi yığınlarının gradyanını hesaplar. Gradyanlar
+   kayıp ağırlıklarına göre birleştirilir ve AdamW tek kez uygulanır.
+   ===================================================================== */
+async function trainModel(rec, preset, minutes, isContinue) {
+  const cfg = rec.cfg, T = cfg.T;
+  const tset = rec.train || { qw: 1, pQA: 0.6 };
+  const gpuB = GPU_MICRO[rec.preset] || 8;
+  const U = Train.units = { cpu: [], gpu: null, gpuK: 1, gpuFail: null };
+  const mix = { cpu: 0, gpu: 0, cpuRate: 0, gpuRate: 0 };
+  let seedN = 0;
+  const initMsg = (gpu) => ({
+    type: 'initTrain', cfg, B: gpu ? gpuB : preset.B, gpu, docTokens: rec.docTokens, qaTokens: rec.qaTokens, qaStarts: rec.qaStarts,
+    merges: rec.merges, seed: (Date.now() + (++seedN) * 7919) & 0x7fffffff, qw: tset.qw, pQA: tset.pQA,
+  });
+  const dropGPU = (e) => {
+    if (U.gpu) U.gpu.terminate();
+    U.gpu = null;
+    U.gpuFail = (e && e.message ? e.message : String(e)).split('\n')[0];
+    toast('Ekran kartı kullanılamadı, eğitim işlemciyle sürüyor: ' + U.gpuFail, 'err');
+    if (Train.res.mode === 'gpu') setRes({ mode: 'cpu' });
+    Train.resDirty = true;
+  };
+  async function sync() {
+    const r = Train.res;
+    const wantGpu = r.mode !== 'cpu' && GPUInfo.ok && !U.gpuFail;
+    if (wantGpu && !U.gpu) {
+      setPhase('Ekran kartı hazırlanıyor...');
+      const w = new EngineWorker();
+      try { await w.run(initMsg(true)); U.gpu = w; U.gpuK = 1; }
+      catch (e) { w.terminate(); dropGPU(e); }
+    } else if (!wantGpu && U.gpu) { U.gpu.terminate(); U.gpu = null; }
+    if (!U.gpu) mix.gpuRate = 0;
+    const wantCpu = r.mode === 'gpu' && U.gpu ? 0 : r.cores;
+    while (U.cpu.length > wantCpu) U.cpu.pop().terminate();
+    if (!wantCpu) mix.cpuRate = 0;
+    if (U.cpu.length < wantCpu) {
+      setPhase(`${wantCpu} işlemci çekirdeği hazırlanıyor...`);
+      const add = [];
+      for (let i = U.cpu.length; i < wantCpu; i++) add.push(new EngineWorker());
+      await Promise.all(add.map((w) => w.run(initMsg(false))));
+      U.cpu.push(...add);
+    }
+    Train.pool = U.cpu.concat(U.gpu ? [U.gpu] : []);
+    setPhase('Eğitiliyor... Model metindeki bir sonraki parçayı tahmin etmeyi öğreniyor.');
+  }
+  await sync();
+
   const n = rec.params.length;
   const m = new Float32Array(n), v = new Float32Array(n), gsum = new Float32Array(n), ranges = decayRanges(cfg);
   const budget = minutes > 0 ? minutes * 60000 : Infinity;
   const peak = isContinue ? preset.lr * 0.5 : preset.lr, minLr = peak * 0.1;
   const warm = isContinue ? 10 : 40;
-  const tokPerStep = nWorkers * preset.B * cfg.T;
-  let total = Infinity, step = 0, ema = null;
+  let step = 0, ema = null;
   const t0 = performance.now();
   let lastUi = 0, lastSample = t0, lastSave = t0;
+  const sess = { t: Date.now(), from: rec.stats.loss, steps0: rec.stats.steps };
+  rec.stats.samples = rec.stats.samples || [];
+  rec.stats.sessions = rec.stats.sessions || [];
   Train.hist = rec.stats.lossHist ? rec.stats.lossHist.slice() : [];
-  setPhase('Eğitiliyor... Model metnindeki bir sonraki parçayı tahmin etmeyi öğreniyor.');
 
   const doSample = async () => {
+    const w = U.cpu[0] || U.gpu;
+    if (!w) return;
     const sp = samplePrompt(rec);
     try {
-      const r = await pool[0].run({ type: 'sample', cfg, params: rec.params, parts: sp.parts, stop: sp.stop, maxNew: 50, temperature: 0.5 });
-      $('#tr-sample').textContent = sp.label + '\n→ ' + (sp.prefix ? sp.prefix : '') + r.text;
+      const r = await w.run({ type: 'sample', cfg, params: rec.params, parts: sp.parts, stop: sp.stop, maxNew: 50, temperature: 0.5 });
+      const outText = (sp.prefix ? sp.prefix : '') + r.text;
+      $('#tr-sample').textContent = sp.label + '\n→ ' + outText;
+      const S = rec.stats.samples;
+      S.push({ s: rec.stats.steps, l: ema != null ? +ema.toFixed(3) : null, p: sp.label.slice(0, 160), o: outText.slice(0, 300), t: Date.now() });
+      // günlük büyüdükçe eski örnekler seyreltilir (ilk ve son örnekler korunur)
+      if (S.length > 60) rec.stats.samples = S.filter((_, i) => i === 0 || i >= S.length - 20 || i % 2 === 0);
     } catch (e) { /* örnek üretimi hatası eğitimi durdurmaz */ }
   };
 
   while (!Train.stopReq) {
+    if (Train.resDirty) { Train.resDirty = false; await sync(); continue; }
     const el = performance.now() - t0;
-    if (step === 4 && budget !== Infinity) total = Math.max(step + 1, Math.floor(budget / (el / step)));
     if (step > 0 && el >= budget) break;
-    if (step >= total) break;
     let lr;
     if (step < warm) lr = peak * (step + 1) / warm;
-    else if (total === Infinity) lr = peak;
-    else { const p = Math.min(1, (step - warm) / Math.max(1, total - warm)); lr = minLr + 0.5 * (peak - minLr) * (1 + Math.cos(Math.PI * p)); }
+    else if (budget === Infinity) lr = peak;
+    else { const p = Math.min(1, el / budget); lr = minLr + 0.5 * (peak - minLr) * (1 + Math.cos(Math.PI * p)); }
 
-    const res = await Promise.all(pool.map((w) => w.run({ type: 'step', params: rec.params })));
-    gsum.set(res[0].grads);
-    let loss = res[0].loss;
-    for (let k = 1; k < res.length; k++) { const g = res[k].grads; for (let i = 0; i < n; i++) gsum[i] += g[i]; loss += res[k].loss; }
-    loss /= res.length;
+    const r = Train.res, jobs = [];
+    for (const w of U.cpu) jobs.push(w.run({ type: 'step', params: rec.params }).then((x) => Object.assign(x, { dev: 'cpu' })));
+    let k = 0;
+    if (U.gpu) {
+      k = U.cpu.length ? U.gpuK : Math.max(1, Math.round(GPU_ONLY_SEQS / gpuB));
+      const g = U.gpu;
+      jobs.push(g.run({ type: 'step', params: rec.params, mb: k, pct: r.gpuPct })
+        .then((x) => Object.assign(x, { dev: 'gpu' }))
+        .catch((e) => { if (U.gpu === g) dropGPU(e); return null; }));
+    }
+    if (!jobs.length) { Train.resDirty = true; continue; }
+    const res = (await Promise.all(jobs)).filter(Boolean);
+    if (!res.length) continue;
+
+    let W = 0;
+    for (const x of res) W += x.wsum;
+    W = Math.max(1e-6, W);
+    gsum.fill(0);
+    let loss = 0;
+    for (const x of res) {
+      const f = x.wsum / W, g = x.grads;
+      for (let i = 0; i < n; i++) gsum[i] += g[i] * f;
+      loss += x.loss * f;
+    }
     if (!isFinite(loss)) throw new Error('Eğitim kararsızlaştı (kayıp sonsuz). Daha küçük bir model seçmeyi deneyin.');
-    const inv = 1 / res.length;
     let norm = 0;
-    for (let i = 0; i < n; i++) { gsum[i] *= inv; norm += gsum[i] * gsum[i]; }
+    for (let i = 0; i < n; i++) norm += gsum[i] * gsum[i];
     norm = Math.sqrt(norm);
     if (norm > 1) { const s = 1 / norm; for (let i = 0; i < n; i++) gsum[i] *= s; }
     adamw(rec.params, gsum, m, v, lr, step + 1, ranges, 0.1);
     step++;
     rec.stats.steps++;
-    rec.stats.tokensSeen += tokPerStep;
+
+    // katkı ve hız; hibritte ekran kartının iş miktarı işlemcinin süresine göre dengelenir
+    let cpuMs = 0, cpuTok = 0, gpuTok = 0, gpuMs = 0;
+    for (const x of res) {
+      if (x.dev === 'cpu') { cpuTok += x.seqs * T; cpuMs = Math.max(cpuMs, x.ms); }
+      else { gpuTok += x.seqs * T; gpuMs = x.ms; }
+    }
+    mix.cpu += cpuTok; mix.gpu += gpuTok;
+    if (cpuMs) mix.cpuRate = mix.cpuRate ? 0.8 * mix.cpuRate + 0.2 * (cpuTok / cpuMs * 1000) : cpuTok / cpuMs * 1000;
+    if (gpuMs) mix.gpuRate = mix.gpuRate ? 0.8 * mix.gpuRate + 0.2 * (gpuTok / gpuMs * 1000) : gpuTok / gpuMs * 1000;
+    if (U.gpu && U.cpu.length && gpuMs && cpuMs && k) {
+      const target = Math.max(1, Math.min(24, Math.round(cpuMs / (gpuMs / k))));
+      U.gpuK = Math.max(1, Math.round(0.5 * U.gpuK + 0.5 * target));
+    }
+    rec.stats.tokensSeen += cpuTok + gpuTok;
     ema = ema === null ? loss : 0.92 * ema + 0.08 * loss;
     Train.hist.push(+loss.toFixed(4));
     if (Train.hist.length > 4000) Train.hist = Train.hist.filter((_, i) => i % 2 === 0);
@@ -2360,12 +3158,13 @@ async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
       $('#st-step').textContent = fmtNum(rec.stats.steps);
       $('#st-loss').textContent = ema.toFixed(3);
       $('#st-qual').textContent = qualityLabel(ema);
-      $('#st-speed').textContent = fmtNum(step * tokPerStep / elapsed) + ' tok/sn';
+      $('#st-speed').textContent = fmtNum((mix.cpu + mix.gpu) / elapsed) + ' tok/sn';
       $('#st-elapsed').textContent = fmtDur(elapsed);
-      if (total !== Infinity) {
-        $('#st-eta').textContent = fmtDur((total - step) * elapsed / step);
-        setBar(step / total);
-      } else { $('#st-eta').textContent = budget === Infinity ? 'siz durdurana kadar' : 'hesaplanıyor'; setBar(0); }
+      if (budget !== Infinity) {
+        $('#st-eta').textContent = fmtDur((budget - (now - t0)) / 1000);
+        setBar((now - t0) / budget);
+      } else { $('#st-eta').textContent = 'siz durdurana kadar'; setBar(0); }
+      renderMix(mix, U, k, gpuB);
       drawChart();
     }
     if (now - lastSample > 40000 || step === 30) { lastSample = now; await doSample(); }
@@ -2375,12 +3174,35 @@ async function trainModel(rec, preset, minutes, nWorkers, isContinue) {
       try { await DB.save(rec); } catch (e) { console.warn(e); }
     }
   }
-  rec.stats.seconds += (performance.now() - t0) / 1000;
+  const secs = (performance.now() - t0) / 1000;
+  rec.stats.seconds += secs;
   rec.stats.loss = ema;
   rec.stats.lossHist = Train.hist.slice(-1500);
   setBar(1);
   drawChart();
-  if (step > 0) await doSample();
+  if (step > 0) {
+    await doSample();
+    rec.stats.sessions.push({
+      t: sess.t, sec: Math.round(secs), steps: rec.stats.steps - sess.steps0, from: sess.from != null ? +sess.from.toFixed(3) : null,
+      to: ema != null ? +ema.toFixed(3) : null, cpuTok: mix.cpu, gpuTok: mix.gpu, dev: resSummary(mix.cpu, mix.gpu),
+    });
+  }
+}
+
+function renderMix(mix, U, k, gpuB) {
+  const tot = mix.cpu + mix.gpu || 1;
+  const pc = Math.round(mix.cpu / tot * 100), pg = 100 - pc;
+  $('#mx-bcpu').style.width = (mix.cpu / tot * 100) + '%';
+  $('#mx-bgpu').style.width = (mix.gpu / tot * 100) + '%';
+  // çalışıyorsa son hız, kapalıysa "kapalı"; yüzde bu oturumdaki toplam paydır
+  const lab = (on, rate, share, tok) => (on ? (rate ? fmtNum(rate) + ' tok/sn' : 'başlıyor') : 'kapalı') + (tok ? ` · pay %${share}` : '');
+  $('#mx-cpu').textContent = lab(U.cpu.length > 0, mix.cpuRate, pc, mix.cpu);
+  $('#mx-gpu').textContent = lab(!!U.gpu, mix.gpuRate, pg, mix.gpu);
+  let bal = '';
+  if (U.gpu && U.cpu.length) bal = `Dengeleyici: ekran kartı her adımda ${k} mikro-yığın (${k * gpuB} dizi) işliyor, ${U.cpu.length} çekirdek ${U.cpu.length * 2} dizi.`;
+  else if (U.gpu) bal = `Ekran kartı her adımda ${k} mikro-yığın işliyor.`;
+  else if (U.gpuFail) bal = 'Ekran kartı devre dışı: ' + U.gpuFail;
+  $('#mx-bal').textContent = bal;
 }
 
 async function runTraining(job) {
@@ -2428,12 +3250,12 @@ async function runTraining(job) {
         id: uid(), name: job.name, created: Date.now(), updated: Date.now(), preset: job.preset, cfg,
         merges: prep.merges, params: initParams(cfg, (Date.now() & 0xffff) + 1),
         docTokens: prep.docTokens, qaTokens: prep.qaTokens, qaStarts: prep.qaStarts,
-        qa: qa.map(({ q, a, src }) => ({ q, a, src })), chunks,
+        qa: qa.map(({ q, a, src }) => ({ q, a, src })), chunks, train: job.train,
         stats: { files: parsed.files.filter((f) => f.status === 'ok').length, chars: parsed.chars, tokens: prep.docTokens.length + prep.qaTokens.length, steps: 0, tokensSeen: 0, seconds: 0, loss: null, lossHist: [] },
       };
       setPhase(`Sözlük hazır: ${fmtNum(cfg.V)} token · Veri: ${fmtNum(rec.stats.tokens)} token · Model: ${fmtParams(countParams(cfg))} parametre`);
     }
-    await trainModel(rec, PRESETS[rec.preset] || preset, job.minutes, job.cores, !!job.continueId);
+    await trainModel(rec, PRESETS[rec.preset] || preset, job.minutes, !!job.continueId);
     setPhase('Kaydediliyor...');
     rec.updated = Date.now();
     await DB.save(rec);
@@ -2456,7 +3278,7 @@ async function runTraining(job) {
     }
   } finally {
     for (const w of Train.pool) w.terminate();
-    Train.pool = [];
+    Train.pool = []; Train.units = null; Train.resDirty = false;
     Train.running = false;
     $('#btn-stop').classList.add('hidden');
     if (Train.wake) { Train.wake.release().catch(() => {}); Train.wake = null; }
@@ -2550,11 +3372,85 @@ async function renderModels() {
         <button class="btn primary sm" data-act="chat">${ico('chat')}Sohbet Et</button>
         <button class="btn sm" data-act="export">${ico('download')}Dışa Aktar</button>
         <button class="btn sm" data-act="continue">${ico('forward')}Eğitime Devam Et</button>
+        <button class="btn sm" data-act="log">${ico('rings')}Günlük</button>
         <button class="btn sm" data-act="rename">${ico('edit')}Yeniden Adlandır</button>
         <button class="btn danger sm" data-act="delete">${ico('trash')}Sil</button>
       </div>
       </div>
     </div>`).join('');
+}
+
+/* =====================================================================
+   MODEL GÜNLÜĞÜ
+   Büyüme halkaları: her eğitim oturumu, ağaç halkası gibi dışa doğru bir
+   halka ekler. Halkanın kalınlığı oturumdaki adım sayısıyla, rengi
+   kullanılan kaynakla (işlemci / ekran kartı / hibrit) belirlenir.
+   Gelişim günlüğü: eğitim boyunca üretilen örnek çıktılar.
+   ===================================================================== */
+const DEV_COLOR = { cpu: 'var(--accent)', gpu: 'var(--copper)' };
+
+function logSessions(meta) {
+  const st = meta.stats, list = (st.sessions || []).slice();
+  const known = list.reduce((s, x) => s + x.steps, 0);
+  // bu sürümden önceki eğitimler ayrıntı tutmadığından tek halka olarak gösterilir
+  if (st.steps > known) list.unshift({ legacy: true, steps: st.steps - known, sec: Math.max(0, Math.round(st.seconds - list.reduce((s, x) => s + x.sec, 0))), dev: 'cpu' });
+  return list;
+}
+
+function ringsSVG(list) {
+  const cx = 100, core = 9, room = 88 - core;
+  const shown = list.slice(-40);
+  // kalınlık adım sayısının logaritmasıyla artar; halkalar sığmazsa hepsi orantılı inceltilir
+  const ws = shown.map((x) => 4 + 6 * Math.log10(Math.max(1, x.steps)));
+  const k = Math.min(1, room / (ws.reduce((a, b) => a + b, 0) || 1));
+  let r = core, rings = '';
+  const circ = (rr, w, color, extra) => `<circle cx="${cx}" cy="${cx}" r="${rr.toFixed(2)}" style="stroke:${color}${extra || ''}" stroke-width="${w.toFixed(2)}"/>`;
+  shown.forEach((x, i) => {
+    const w = ws[i] * k, gap = Math.min(1.2, w * 0.15);
+    const tip = `${i + 1}. halka · ${x.legacy ? 'önceki eğitimler' : fmtDate(x.t)} · ${fmtNum(x.steps)} adım · ${MODE_LABEL[x.dev] || ''}`;
+    let body;
+    if (x.dev === 'hibrit') {
+      // iç yarı işlemci, dış yarı ekran kartı; bölünme oranı ekran kartının payıdır
+      const share = x.gpuTok / Math.max(1, x.gpuTok + x.cpuTok), wc = (w - gap) * (1 - share), wg = (w - gap) * share;
+      body = circ(r + wc / 2, wc, DEV_COLOR.cpu) + circ(r + wc + wg / 2, wg, DEV_COLOR.gpu);
+    } else body = circ(r + (w - gap) / 2, w - gap, DEV_COLOR[x.dev] || DEV_COLOR.cpu, x.legacy ? ';opacity:.45' : '');
+    rings += `<g><title>${esc(tip)}</title>${body}</g>`;
+    r += w;
+  });
+  return `<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Büyüme halkaları: ${shown.length} eğitim oturumu">` +
+    `<circle cx="${cx}" cy="${cx}" r="${(r + 1).toFixed(2)}" class="bark"/><circle cx="${cx}" cy="${cx}" r="${core - 2}" class="core"/>${rings}</svg>`;
+}
+
+async function showLog(id) {
+  const meta = await DB.getMeta(id);
+  if (!meta) return;
+  const st = meta.stats, list = logSessions(meta), samples = st.samples || [];
+  $('#dlg-log-title').textContent = 'Model günlüğü — ' + meta.name;
+  const rows = list.map((x) => `<tr><td>${x.legacy ? 'Önceki eğitimler' : esc(fmtDate(x.t))}</td><td>${fmtDur(x.sec)}</td><td>${fmtNum(x.steps)}</td>` +
+    `<td>${x.legacy ? '–' : (x.from != null ? x.from.toFixed(2) : 'başlangıç') + ' → ' + (x.to != null ? x.to.toFixed(2) : '–')}</td>` +
+    `<td>${x.legacy ? 'İşlemci' : esc(MODE_LABEL[x.dev] || '–')}${x.gpuTok && x.cpuTok ? ` <span class="muted">(ekran kartı payı %${Math.round(x.gpuTok / (x.gpuTok + x.cpuTok) * 100)})</span>` : ''}</td></tr>`).join('');
+  const tl = samples.length
+    ? samples.map((x) => `<div class="tl-item"><div class="tl-meta">Adım <b>${fmtNum(x.s)}</b>${x.l != null ? ` · kayıp <b>${x.l.toFixed(2)}</b> · ${esc(qualityLabel(x.l))}` : ''} · ${esc(fmtDate(x.t))}</div>` +
+      `<div class="tl-p">${esc(x.p)}</div><div class="tl-o">→ ${esc(x.o)}</div></div>`).join('')
+    : '<p class="muted small">Bu model için kayıtlı örnek yok. Örnekler eğitim sırasında yaklaşık 40 saniyede bir kaydedilir.</p>';
+  $('#log-body').innerHTML = `
+    <div class="log-top">
+      <div>${ringsSVG(list)}<p class="rings-cap">İçten dışa: ilk eğitimden son eğitime</p></div>
+      <div>
+        <div class="sumgrid">
+          <div><span>Toplam eğitim</span><b>${fmtDur(st.seconds)}</b></div>
+          <div><span>Adım</span><b>${fmtNum(st.steps)}</b></div>
+          <div><span>Görülen token</span><b>${fmtNum(st.tokensSeen || 0)}</b></div>
+          <div><span>Son kayıp</span><b>${st.loss != null ? st.loss.toFixed(3) : '–'}</b></div>
+        </div>
+        <div class="log-legend"><span><i class="sw cpu"></i>İşlemci</span><span><i class="sw gpu"></i>Ekran kartı</span><span><i class="sw hib"></i>Hibrit</span><span class="muted">Halka kalınlığı adım sayısıyla artar.</span></div>
+        <div class="log-h">Eğitim oturumları</div>
+        <div class="ftable"><table><thead><tr><th>Tarih</th><th>Süre</th><th>Adım</th><th>Kayıp</th><th>Kaynak</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Henüz eğitim yok</td></tr>'}</tbody></table></div>
+      </div>
+    </div>
+    <div class="log-h">Gelişim günlüğü · modelin eğitim boyunca ürettiği örnekler</div>
+    <div class="tl">${tl}</div>`;
+  $('#dlg-log').showModal();
 }
 
 /* =====================================================================
@@ -2794,7 +3690,6 @@ function updatePresetInfo() {
   }
 }
 
-function defaultCores() { const hc = navigator.hardwareConcurrency || 4; return Math.max(1, Math.min(hc - 1, 8)); }
 
 /* =====================================================================
    OLAYLAR / BAŞLANGIÇ
@@ -2819,6 +3714,7 @@ async function modelAction(id, act) {
   try {
     if (act === 'chat') { show('chat'); await refreshChatModels(id); if (Chat.id !== id) { $('#chat-model').value = id; await loadChatModel(id); } }
     else if (act === 'export') await exportModel(id);
+    else if (act === 'log') await showLog(id);
     else if (act === 'rename') {
       const n = prompt('Yeni model adı:', meta.name);
       if (n && n.trim()) { meta.name = n.trim().slice(0, 60); await DB.saveMeta(meta); renderModels(); if (Chat.id === id) Chat.id = null; }
@@ -2835,7 +3731,7 @@ async function modelAction(id, act) {
       dlg.onclose = () => {
         if (dlg.returnValue !== 'ok') return;
         show('create');
-        runTraining({ continueId: id, preset: meta.preset, minutes: parseInt($('#dlg-cont-min').value, 10), cores: parseInt($('#in-cores').value, 10) });
+        runTraining({ continueId: id, preset: meta.preset, minutes: parseInt($('#dlg-cont-min').value, 10) });
       };
     }
   } catch (e) { toast('Hata: ' + e.message, 'err'); }
@@ -2873,11 +3769,12 @@ function initTheme() {
 
 function init() {
   initTheme();
-  // çekirdek seçimi
-  const hc = navigator.hardwareConcurrency || 4;
-  $('#in-cores').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}${i + 1 === defaultCores() ? ' (önerilen)' : ''}</option>`).join('');
-  $('#in-cores').value = defaultCores();
-  $('#sb-cores').textContent = hc + ' işlemci çekirdeği';
+  // hesaplama kaynakları
+  $$('.res-box').forEach(buildResBox);
+  refreshRes();
+  $('#sb-cores').textContent = maxCores() + ' çekirdek';
+  probeGPU();
+  $('#in-mix').oninput = (e) => { $('#in-mix-v').textContent = '%' + e.target.value; };
   updatePresetInfo();
 
   $('#btn-folder').onclick = () => $('#in-folder').click();
@@ -2900,7 +3797,8 @@ function init() {
     const name = $('#in-name').value.trim() || 'Modelim';
     runTraining({
       name, parsed: Train.parsed, preset: $('input[name=preset]:checked').value,
-      minutes: parseInt($('#in-minutes').value, 10), cores: parseInt($('#in-cores').value, 10),
+      minutes: parseInt($('#in-minutes').value, 10),
+      train: { qw: $('#in-focus').checked ? 0.1 : 1, pQA: parseInt($('#in-mix').value, 10) / 100 },
     });
   };
   $('#btn-stop').onclick = () => {

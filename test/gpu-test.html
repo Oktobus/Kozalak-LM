@@ -1,0 +1,58 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Kozalak GPU testi</title><body><pre id="o">çalışıyor...</pre>
+<script src="../src/engine.js"></script>
+<script>
+// Ekran kartı (WebGPU) eğitiminin işlemci sürümüyle aynı kaybı ve gradyanları verdiğini doğrular.
+const out = []; const log = (s) => { out.push(s); document.getElementById('o').textContent = out.join('\n'); };
+async function karsilastir(cfg, B, mb) {
+  const r = makeRng(11);
+  const p = initParams(cfg, 5); for (let i = 0; i < p.length; i++) p[i] += r.normal() * 0.05;
+  const BT = B * cfg.T, batches = [];
+  for (let k = 0; k < mb; k++) {
+    const b = { inputs: new Int32Array(BT), targets: new Int32Array(BT), wts: new Float32Array(BT) };
+    for (let i = 0; i < BT; i++) { b.inputs[i] = Math.floor(r() * cfg.V); b.targets[i] = Math.floor(r() * cfg.V); b.wts[i] = r() < 0.3 ? 0.1 : 1; }
+    batches.push(b);
+  }
+  // işlemci: tüm mikro-yığınlar tek yığın olarak
+  const cpu = new GPTTrainer(cfg, B * mb); cpu.params.set(p);
+  batches.forEach((b, k) => { cpu.inputs.set(b.inputs, k * BT); cpu.targets.set(b.targets, k * BT); cpu.wts.set(b.wts, k * BT); });
+  const lc = cpu.forward(); cpu.backward();
+  const gpu = await GPUTrainer.create(cfg, B);
+  const res = await gpu.step(p, batches);
+  let off = 0, worst = 0;
+  const lines = [];
+  for (const [name, n] of paramShapes(cfg)) {
+    let num = 0, den = 0;
+    for (let i = off; i < off + n; i++) { const d = res.grads[i] - cpu.grads[i]; num += d * d; den += cpu.grads[i] * cpu.grads[i]; }
+    const e = Math.sqrt(num / Math.max(1e-30, den)); worst = Math.max(worst, e);
+    lines.push(name.padEnd(9) + ' ' + e.toExponential(2));
+    off += n;
+  }
+  gpu.destroy();
+  return { kayipCPU: +lc.toFixed(6), kayipGPU: +res.loss.toFixed(6), wsum: [+cpu.wsum.toFixed(3), +res.wsum.toFixed(3)], enKotuGoreliHata: worst, ayrinti: lines.join(' | ') };
+}
+async function hiz(cfg, B, n) {
+  const r = makeRng(3), p = initParams(cfg, 1), BT = B * cfg.T;
+  const b = { inputs: new Int32Array(BT), targets: new Int32Array(BT), wts: new Float32Array(BT).fill(1) };
+  for (let i = 0; i < BT; i++) { b.inputs[i] = Math.floor(r() * cfg.V); b.targets[i] = Math.floor(r() * cfg.V); }
+  const gpu = await GPUTrainer.create(cfg, B);
+  await gpu.step(p, [b]);
+  let t = performance.now();
+  for (let k = 0; k < n; k++) await gpu.step(p, [b]);
+  const gms = (performance.now() - t) / n;
+  gpu.destroy();
+  const cpu = new GPTTrainer(cfg, 2); cpu.params.set(p);
+  cpu.inputs.set(b.inputs.subarray(0, 2 * cfg.T)); cpu.targets.set(b.targets.subarray(0, 2 * cfg.T));
+  cpu.forward(); cpu.backward();
+  t = performance.now(); cpu.forward(); cpu.backward();
+  const cms = performance.now() - t;
+  return { gpu_tok_sn: Math.round(BT / gms * 1000), cpu_tek_cekirdek_tok_sn: Math.round(2 * cfg.T / cms * 1000), gpu_ms: Math.round(gms), cpu_ms: Math.round(cms) };
+}
+(async () => {
+  if (!navigator.gpu) { log('Bu tarayıcıda WebGPU yok.'); return; }
+  try {
+    log('Karşılaştırma (küçük model, 1 mikro-yığın): ' + JSON.stringify(await karsilastir({ V: 300, T: 16, C: 64, L: 2, NH: 2 }, 2, 1)));
+    log('Karşılaştırma (3 mikro-yığın): ' + JSON.stringify(await karsilastir({ V: 517, T: 32, C: 128, L: 2, NH: 4 }, 3, 3)));
+    log('Hız (Hızlı boyutu): ' + JSON.stringify(await hiz({ V: 3000, T: 128, C: 128, L: 4, NH: 4 }, 8, 5)));
+  } catch (e) { log('HATA: ' + e.message); }
+})();
+</script>
