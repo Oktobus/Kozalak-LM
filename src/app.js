@@ -615,6 +615,8 @@ function extractiveAnswer(idx, chunks, query, hits) {
 /* =====================================================================
    EĞİTİM
    ===================================================================== */
+const KOZALAK_SURUM = '__SURUM__';
+
 const Train = { running: false, stopReq: false, pool: [], parsed: null, hist: [], wake: null, lastRecId: null };
 
 function qualityLabel(loss) {
@@ -1067,7 +1069,8 @@ function kzmBlob(rec) {
   const arrays = [['params', rec.params], ['docTokens', rec.docTokens], ['qaTokens', rec.qaTokens], ['qaStarts', rec.qaStarts]];
   const meta = {};
   for (const k of Object.keys(rec)) if (!DATA_KEYS.includes(k)) meta[k] = rec[k];
-  const header = { format: 'kozalak-model', version: 1, meta, merges: rec.merges, qa: rec.qa, chunks: rec.chunks, arrays: [] };
+  // version: .kzm biçiminin sürümü; app: dosyayı yazan Kozalak sürümü (bilgi amaçlı)
+  const header = { format: 'kozalak-model', version: 1, app: KOZALAK_SURUM, meta, merges: rec.merges, qa: rec.qa, chunks: rec.chunks, arrays: [] };
   let off = 0;
   for (const [name, arr] of arrays) {
     const type = arr instanceof Float32Array ? 'f32' : arr instanceof Uint16Array ? 'u16' : 'i32';

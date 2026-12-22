@@ -4,6 +4,7 @@
 """src/ klasöründeki dosyaları (Kozalak MR dahil) ve assets/ içindeki logoyu tek bir Kozalak.html dosyasında birleştirir."""
 import base64
 import json
+import re
 from pathlib import Path
 root = Path(__file__).parent
 src = root / 'src'
@@ -19,9 +20,14 @@ mr = (src / 'mr.html').read_text(encoding='utf-8')
 mr_js = 'const MR_HTML = ' + json.dumps(mr, ensure_ascii=False).replace('<', '\\u003c') + ';'
 assert key_mr in html
 html = html.replace(key_mr, mr_js, 1)
+# Sürüm numarası tek yerde, SURUM dosyasında tutulur (anlamsal sürümleme: ANA.ALT.YAMA)
+surum = (root / 'SURUM').read_text(encoding='utf-8').strip()
+assert re.fullmatch(r'\d+\.\d+\.\d+', surum), surum
+assert '__SURUM__' in html
+html = html.replace('__SURUM__', surum)
 for key, name, mime in (('__LOGO_URI__', 'kozalak-logo.webp', 'image/webp'), ('__FAVICON_URI__', 'kozalak-favicon.png', 'image/png')):
     data = base64.b64encode((root / 'assets' / name).read_bytes()).decode('ascii')
     assert key in html, key
     html = html.replace(key, f'data:{mime};base64,{data}')
 (root / 'Kozalak.html').write_text(html, encoding='utf-8')
-print('Kozalak.html oluşturuldu:', len(html) // 1024, 'KB')
+print(f'Kozalak.html oluşturuldu: {len(html) // 1024} KB, sürüm {surum}')

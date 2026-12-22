@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Oktobus/Kozalak-LM/releases"><img src="https://img.shields.io/github/v/tag/Oktobus/Kozalak-LM?label=s%C3%BCr%C3%BCm&color=2A7591" alt="Sürüm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0--or--later-2A7591" alt="Lisans: GPL-3.0-or-later"></a>
 </p>
 
@@ -184,12 +185,18 @@ veri-uretici/             Örnek veri setlerini üreten betikler
 test/test.html            Gradyan kontrolü, ezberleme testi ve hız ölçümü
 test/gpu-test.html        Ekran kartı ile işlemci sonuçlarının karşılaştırması ve hız ölçümü
 build.py                  src/ ve assets/ içeriğini Kozalak.html'de birleştirir (Kozalak MR dahil)
+SURUM                     Uygulamanın sürüm numarası (build.py okur)
+CHANGELOG.md              Sürümler ve değişiklikler
 baslat.sh                 Uygulamayı yerel bir adresten açar (Linux)
 ```
 
+## Sürümler
+
+Değişiklikler [CHANGELOG.md](CHANGELOG.md) dosyasında sürüm sürüm listelenir. Her sürüm depoda `v1.2.0` biçiminde bir etiketle işaretlenir; belirli bir sürümü [Releases](https://github.com/Oktobus/Kozalak-LM/releases) sayfasından veya etiketinden indirebilirsiniz. Uygulamanın sürümü durum çubuğunda ve başlangıç ekranında yazar.
+
 ## Geliştirme
 
-`src/` altındaki dosyalar değiştirildikten sonra `Kozalak.html` yeniden üretilmelidir:
+`src/` altındaki dosyalar veya `SURUM` değiştirildikten sonra `Kozalak.html` yeniden üretilmelidir:
 
 ```bash
 python3 build.py
