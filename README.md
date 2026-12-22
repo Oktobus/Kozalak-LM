@@ -34,6 +34,7 @@ Modeller yaklaşık 0,9 ile 6,3 milyon parametre arasındadır. Bu boyuttaki bir
 - **Hibrit dengeleme:** Hibrit modda ekran kartının her adımda işlediği yığın sayısı, işlemci çekirdekleriyle aynı anda bitecek şekilde ölçülerek ayarlanır. Eğitim ekranında her kaynağın hızı ve toplam işteki payı gösterilir.
 - **Cevap odaklı eğitim:** İsteğe bağlı olarak soru-cevap verisinde kayıp ağırlıklı olarak cevap tokenlarından hesaplanır (soru ve bağlam %10 ağırlıkla). Soru-cevap ile belge örneklerinin oranı ayarlanabilir.
 - **Model günlüğü:** Her eğitim oturumu (tarih, süre, adım, kayıp değişimi, kullanılan kaynak) kaydedilir ve "büyüme halkaları" olarak gösterilir. Eğitim boyunca üretilen örnek çıktılar adım ve kayıp bilgisiyle saklanır.
+- **Kozalak MR:** Bir modelin içini 3B olarak gösteren görüntüleyici. Model kitaplığında "MR'da Aç", eğitim ekranında "MR'da İzle" düğmesiyle açılır. Ayrıntılar [aşağıda](#kozalak-mr).
 - **Dosya okuma:** `.txt`, `.md`, `.html`, `.xml`, `.rtf`, `.csv`, `.tsv`, `.json`, `.jsonl`, `.docx`, `.odt`, `.odp`, `.pptx` ve metin içeren `.pdf` dosyaları.
 - **Sohbet:** Soru-cevap verisinde ve belgelerde arama yapan, gerektiğinde modelin kendi ürettiği cevaba geçen bir cevap modu. Her cevapta kaynağı ve eşleşme türü gösterilir.
 - **Model kitaplığı:** Modeller tarayıcıda saklanır; `.kzm` dosyası olarak dışa ve içe aktarılabilir, eğitimine daha sonra devam edilebilir.
@@ -46,6 +47,8 @@ Modeller yaklaşık 0,9 ile 6,3 milyon parametre arasındadır. Bu boyuttaki bir
 | <img src="docs/ekran-goruntuleri/baslangic.png" alt="Başlangıç ekranı"> | <img src="docs/ekran-goruntuleri/model-olustur.png" alt="Model oluşturma ekranı"> |
 | **Eğitim** | **Model kitaplığı** |
 | <img src="docs/ekran-goruntuleri/egitim.png" alt="Eğitim ekranı ve kayıp grafiği"> | <img src="docs/ekran-goruntuleri/kitaplik.png" alt="Model kitaplığı"> |
+| **Kozalak MR** | **Kozalak MR, eğitim sırasında** |
+| <img src="docs/ekran-goruntuleri/mr.png" alt="Kozalak MR: tokenlerin 3B yerleşimi ve katman katman tahminler"> | <img src="docs/ekran-goruntuleri/mr-egitim.png" alt="Eğitim sürerken Kozalak MR"> |
 
 <p align="center"><b>Sohbet</b><br><img src="docs/ekran-goruntuleri/sohbet.png" width="860" alt="Sohbet ekranı"></p>
 
@@ -60,7 +63,7 @@ Modeller yaklaşık 0,9 ile 6,3 milyon parametre arasındadır. Bu boyuttaki bir
 
 </details>
 
-Ekran görüntülerindeki modeller, `ornek-egitim-verileri/` klasöründeki verilerle "Hızlı" boyutta 1 ve 4 dakika eğitilmiştir.
+Ekran görüntülerindeki modeller `ornek-egitim-verileri/` klasöründeki verilerle "Hızlı" boyutta eğitilmiştir: eğitim, model kitaplığı ve MR görüntülerinde hibrit modda 2 ve 4 dakika, diğerlerinde işlemcide 1 ve 4 dakika.
 
 ## Kullanım
 
@@ -77,6 +80,18 @@ Tarayıcınız dosyadan açılan sayfalarda verileri saklamıyorsa uygulamayı y
 ```bash
 python3 -m http.server 8777 --bind 127.0.0.1
 ```
+
+## Kozalak MR
+
+Kozalak MR, seçilen modelin bir cevabı nasıl ürettiğini adım adım gösterir. Ayrı bir sekmede değil, uygulamanın üzerinde tam ekran açılır; "← Kozalak'a dön" düğmesi veya Esc tuşu ile kapanır.
+
+- **3B token haritası:** Her token, gömme vektörü benzer olan tokenler yakın düşecek biçimde 3 boyuta yerleştirilir (k en yakın komşu ve UMAP benzeri bir yerleşim). Yıldız veya kelime görünümü seçilebilir; yazı boyu tokenin eğitim verisinde ne kadar sık geçtiğini gösterir.
+- **Düşünce:** Sorulan sorunun cevabı token token oynatılır. Her token için her katmanın en olası gördüğü tokenler (logit lens), sıradaki token adayları ve dikkat bağlantıları gösterilir. Bir aday seçilerek cevabın o tokenden devam etmesi sağlanabilir.
+- **Deney:** Dikkat kafaları tek tek kapatılabilir, bir kelimenin yönü modelin iç durumuna eklenebilir veya bazı kelimeler yasaklanabilir; cevabın değişmeden önceki ve sonraki hali karşılaştırılır.
+- **Token:** Bir tokene tıklandığında veya token arandığında; eğitim verisinde kaç kez geçtiği, birleştirildiği BPE parçaları, gömme vektörüne göre en benzer tokenler, yalnızca bu tokeni görünce modelin tahmini, veride ardından gelen tokenler ve geçtiği yerlerden örnekler gösterilir.
+- **Eğitim sırasında:** "MR'da İzle" ile açıldığında model yaklaşık 30 saniyede bir yeni ağırlıklarla yenilenir; o anki adım ve kayıp üst kısımda yazar. Yerleşim önceki konumlardan devam eder. Cevap oynatılırken gelen güncelleme, cevap bitince uygulanır. "Canlı güncelle" kutusu ile güncelleme durdurulabilir.
+
+MR'da gösterilen cevap her zaman modelin kendi ürettiği cevaptır; sohbetteki "Akıllı" mod önce kayıtlı cevaplarda arama yaptığı için iki cevap farklı olabilir. MR, WebGL2 gerektirir. `src/mr.html` tek başına açıldığında bir `.kzm` dosyası yüklenerek de kullanılabilir.
 
 ## Örnek eğitim verileri
 
@@ -161,13 +176,14 @@ src/
   style.css               Açık ve koyu tema
   app.js                  Ekranlar, dosya okuma, arama, sohbet, eğitim döngüsü
   engine.js               Tokenizer, Transformer, geri yayılım (işlemci ve WebGPU), AdamW, üretim
+  mr.html                 Kozalak MR 3B görüntüleyici (uygulamaya gömülür, tek başına da açılır)
 assets/                   Logo dosyaları ve logoyu hazırlayan betik
 docs/                     README görselleri
 ornek-egitim-verileri/    Örnek veri setleri
 veri-uretici/             Örnek veri setlerini üreten betikler
 test/test.html            Gradyan kontrolü, ezberleme testi ve hız ölçümü
 test/gpu-test.html        Ekran kartı ile işlemci sonuçlarının karşılaştırması ve hız ölçümü
-build.py                  src/ ve assets/ içeriğini Kozalak.html'de birleştirir
+build.py                  src/ ve assets/ içeriğini Kozalak.html'de birleştirir (Kozalak MR dahil)
 baslat.sh                 Uygulamayı yerel bir adresten açar (Linux)
 ```
 
@@ -198,6 +214,7 @@ python3 veri-uretici/sohbet_uret.py
 - Modeller küçüktür; cevap kalitesi verinin miktarına, kalitesine ve eğitim süresine bağlıdır.
 - Ekran kartıyla eğitim WebGPU gerektirir. WebGPU desteği tarayıcıya, sürüme ve işletim sistemine göre değişir; desteklenmeyen tarayıcılarda eğitim işlemcide yapılır. Linux'ta Firefox 162'de `about:config` sayfasındaki `dom.webgpu.enabled` ayarının açılması gerekti.
 - Sohbet sırasında cevap üretimi işlemcide yapılır.
+- Kozalak MR, WebGL2 gerektirir; donanım hızlandırması kapalı tarayıcılarda açılmaz. Eğitim sırasında MR açıkken hesaplama işlemciyi eğitimle paylaşır.
 - Eğitime devam edilirken optimizer (AdamW) durumu sıfırdan başlar; bu nedenle devam eğitiminde öğrenme oranı yarıya indirilir ve kısa bir ısınma uygulanır.
 - PDF okuma temel düzeydedir; taranmış veya şifreli PDF'lerden metin çıkarılamaz.
 - `.xlsx` dosyaları okunmaz; CSV olarak kaydedilmeleri gerekir.

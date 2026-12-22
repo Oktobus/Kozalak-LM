@@ -788,6 +788,8 @@ async function trainModel(rec, preset, minutes, isContinue) {
   const tset = rec.train || { qw: 1, pQA: 0.6 };
   const gpuB = GPU_MICRO[rec.preset] || 8;
   const U = Train.units = { cpu: [], gpu: null, gpuK: 1, gpuFail: null };
+  Train.curRec = rec; Train.ema = rec.stats.loss;
+  $('#btn-mr').disabled = false;
   const mix = { cpu: 0, gpu: 0, cpuRate: 0, gpuRate: 0 };
   let seedN = 0;
   const initMsg = (gpu) => ({
@@ -912,6 +914,7 @@ async function trainModel(rec, preset, minutes, isContinue) {
     }
     rec.stats.tokensSeen += cpuTok + gpuTok;
     ema = ema === null ? loss : 0.92 * ema + 0.08 * loss;
+    Train.ema = ema;
     Train.hist.push(+loss.toFixed(4));
     if (Train.hist.length > 4000) Train.hist = Train.hist.filter((_, i) => i % 2 === 0);
 
@@ -980,6 +983,7 @@ async function runTraining(job) {
   $('#btn-done-chat').classList.remove('hidden');
   $('#btn-stop').classList.remove('hidden');
   $('#btn-stop').disabled = false;
+  $('#btn-mr').disabled = true; Train.curRec = null;
   $('#tr-sample').textContent = 'Henüz örnek yok...';
   ['#st-step', '#st-loss', '#st-qual', '#st-speed', '#st-eta'].forEach((s) => ($(s).textContent = '–'));
   setBar(0); drawChart();
@@ -1043,6 +1047,11 @@ async function runTraining(job) {
   } finally {
     for (const w of Train.pool) w.terminate();
     Train.pool = []; Train.units = null; Train.resDirty = false;
+    // MR açıksa son ağırlıkları gönder ve canlı güncellemeyi bitir
+    if (MR.live && rec && rec.stats && rec.stats.steps) mrLiveSnapshot('kozalak-mr-guncelle', true);
+    mrStopLive();
+    Train.curRec = null;
+    $('#btn-mr').disabled = true;
     Train.running = false;
     $('#btn-stop').classList.add('hidden');
     if (Train.wake) { Train.wake.release().catch(() => {}); Train.wake = null; }
@@ -1054,8 +1063,7 @@ async function runTraining(job) {
    [ 'KZM1' | uint32 başlık uzunluğu | JSON başlık | dolgu | ikili diziler ]
    Eski sürümlerin ürettiği .yzm dosyaları ('YZM1') da içe aktarılabilir.
    ===================================================================== */
-async function exportModel(id) {
-  const rec = await DB.getFull(id);
+function kzmBlob(rec) {
   const arrays = [['params', rec.params], ['docTokens', rec.docTokens], ['qaTokens', rec.qaTokens], ['qaStarts', rec.qaStarts]];
   const meta = {};
   for (const k of Object.keys(rec)) if (!DATA_KEYS.includes(k)) meta[k] = rec[k];
@@ -1076,7 +1084,12 @@ async function exportModel(id) {
     parts.push(new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength));
     const p = (4 - (arr.byteLength % 4)) % 4; if (p) parts.push(new Uint8Array(p));
   }
-  const blob = new Blob(parts, { type: 'application/octet-stream' });
+  return new Blob(parts, { type: 'application/octet-stream' });
+}
+
+async function exportModel(id) {
+  const rec = await DB.getFull(id);
+  const blob = kzmBlob(rec);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = rec.name.replace(/[\\/:*?"<>|]+/g, '_') + '.kzm';
@@ -1108,6 +1121,85 @@ async function importModelFile(file) {
 }
 
 /* =====================================================================
+   KOZALAK MR
+   3B görüntüleyici (src/mr.html) ayrı bir belgedir; tam ekran bir iframe'de
+   açılır, böylece biçimleri ve betikleri uygulamayla karışmaz. Model ona
+   .kzm biçiminde postMessage ile gönderilir. Eğitim sırasında açılırsa
+   ağırlıklar belirli aralıklarla yeniden gönderilir.
+   ===================================================================== */
+const MR = { wrap: null, frame: null, url: null, ready: false, queue: null, live: false, timer: null };
+const MR_LIVE_MS = 30000;
+
+function mrOpen(first) {
+  if (!MR.wrap) {
+    const w = document.createElement('div');
+    w.className = 'mr-wrap'; w.hidden = true;
+    w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Kozalak MR');
+    document.body.appendChild(w);
+    MR.wrap = w;
+  }
+  MR.url = MR.url || URL.createObjectURL(new Blob([MR_HTML], { type: 'text/html' }));
+  const f = document.createElement('iframe');
+  f.title = 'Kozalak MR';
+  f.src = MR.url;
+  f.onload = () => { try { f.contentWindow.focus(); } catch (e) { /* yok */ } };
+  MR.frame = f; MR.ready = false; MR.queue = first;
+  MR.wrap.replaceChildren(f);
+  MR.wrap.hidden = false;
+  document.body.classList.add('mr-open');
+}
+
+function mrSend(msg) {
+  if (!MR.frame) return;
+  if (!MR.ready) { MR.queue = msg; return; }
+  MR.frame.contentWindow.postMessage(msg, '*', [msg.buf]);
+}
+
+function mrClose() {
+  if (!MR.wrap) return;
+  MR.wrap.replaceChildren();   // iframe kaldırılınca WebGL ve bellek serbest kalır
+  MR.wrap.hidden = true;
+  MR.frame = null; MR.ready = false; MR.queue = null;
+  mrStopLive();
+  document.body.classList.remove('mr-open');
+}
+
+window.addEventListener('message', (e) => {
+  if (!MR.frame || e.source !== MR.frame.contentWindow) return;
+  const d = e.data || {};
+  if (d.type === 'kozalak-mr-hazir') {
+    MR.ready = true;
+    if (MR.queue) { const q = MR.queue; MR.queue = null; mrSend(q); }
+  } else if (d.type === 'kozalak-mr-kapat') mrClose();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && MR.frame) mrClose(); });
+
+async function openModelMR(id) {
+  const rec = await DB.getFull(id);
+  if (!rec) return;
+  const buf = await kzmBlob(rec).arrayBuffer();
+  mrOpen({ type: 'kozalak-mr-ac', buf, name: rec.name, live: null });
+}
+
+// Eğitim sürerken: o anki ağırlıkların anlık kopyası (Blob oluşturulurken veriler kopyalanır)
+async function mrLiveSnapshot(type, done) {
+  const rec = Train.curRec;
+  if (!rec || !MR.frame) return;
+  const live = { step: rec.stats.steps, loss: Train.ema, done: !!done };
+  const buf = await kzmBlob(rec).arrayBuffer();
+  mrSend({ type, buf, name: rec.name, live });
+}
+function mrWatchTraining() {
+  if (!Train.curRec) return;
+  mrOpen(null);
+  MR.live = true;
+  mrLiveSnapshot('kozalak-mr-ac');
+  clearInterval(MR.timer);
+  MR.timer = setInterval(() => { if (MR.live && Train.running) mrLiveSnapshot('kozalak-mr-guncelle'); }, MR_LIVE_MS);
+}
+function mrStopLive() { MR.live = false; clearInterval(MR.timer); MR.timer = null; }
+
+/* =====================================================================
    MODELLERİM EKRANI
    ===================================================================== */
 async function renderModels() {
@@ -1134,6 +1226,7 @@ async function renderModels() {
       </div>
       <div class="mbtns">
         <button class="btn primary sm" data-act="chat">${ico('chat')}Sohbet Et</button>
+        <button class="btn sm" data-act="mr" title="Modelin içini 3B olarak incele">${ico('mr')}MR'da Aç</button>
         <button class="btn sm" data-act="export">${ico('download')}Dışa Aktar</button>
         <button class="btn sm" data-act="continue">${ico('forward')}Eğitime Devam Et</button>
         <button class="btn sm" data-act="log">${ico('rings')}Günlük</button>
@@ -1478,6 +1571,7 @@ async function modelAction(id, act) {
   try {
     if (act === 'chat') { show('chat'); await refreshChatModels(id); if (Chat.id !== id) { $('#chat-model').value = id; await loadChatModel(id); } }
     else if (act === 'export') await exportModel(id);
+    else if (act === 'mr') await openModelMR(id);
     else if (act === 'log') await showLog(id);
     else if (act === 'rename') {
       const n = prompt('Yeni model adı:', meta.name);
@@ -1572,6 +1666,8 @@ function init() {
   };
   $('#btn-done-chat').onclick = () => { show('chat'); refreshChatModels(Train.lastRecId).then(() => { if (Chat.id !== Train.lastRecId && Train.lastRecId) { $('#chat-model').value = Train.lastRecId; loadChatModel(Train.lastRecId); } }); };
   $('#btn-done-models').onclick = () => show('models');
+  $('#btn-mr').onclick = mrWatchTraining;
+  $('#btn-done-mr').onclick = () => { if (Train.lastRecId) openModelMR(Train.lastRecId); };
   $('#btn-done-new').onclick = () => { $('#train-panel').classList.add('hidden'); $('#create-form').classList.remove('hidden'); };
 
   $('#btn-import').onclick = () => $('#in-import').click();

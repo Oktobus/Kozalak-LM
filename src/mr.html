@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<!--
+  Kozalak MR: .kzm modellerinin içini gösteren 3B görüntüleyici. Kozalak'ın parçasıdır.
+  Copyright (C) 2026 Oktobus, https://github.com/Oktobus/Kozalak-LM
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Tokenizer ve çıkarım hesabı src/engine.js ile aynıdır. Kozalak içinde bir iframe'de
+  açılır ve modeli postMessage ile alır; tek başına açıldığında .kzm dosyası yüklenebilir.
+-->
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kozalak MR</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f1;--mut:#a3a39e;--line:#2b2b29;--hot:#ff7a2b;--cool:#62b4ff;--pan:rgba(12,12,12,.97);--pw:360px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI","Noto Sans",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px;padding:0 12px;border-radius:6px}
+button:hover{background:#ffffff1a}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--cool);outline-offset:1px}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+#gl,#lab{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab}#gl.on{cursor:pointer}#lab{pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="Token uzayı. Sürükleyerek döndür, tekerlekle yakınlaş, kelimeye tıkla."></canvas><canvas id="lab" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;left:24px;top:18px;right:calc(var(--pw) + 24px);display:flex;gap:16px;align-items:flex-start;pointer-events:none}
+header>*{pointer-events:auto}header::before{content:"";position:fixed;left:0;right:var(--pw);top:0;height:130px;background:linear-gradient(#000e 45%,#0000);z-index:-1;pointer-events:none}
+h1{margin:0;font-size:32px;line-height:1;font-weight:800}
+.back{flex:none;background:#242422;font-weight:600;white-space:nowrap}.back:hover{background:#3a3a37}
+#live{margin:6px 0 0;font-size:14px;color:var(--hot);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#live label{display:flex;gap:6px;align-items:center;color:var(--mut);min-height:0;cursor:pointer}#live input{accent-color:var(--hot)}
+#mname{margin:4px 0 0;color:var(--mut);font-size:15px;max-width:46ch}
+.find{margin-left:auto;position:relative;width:210px}
+.find input,#q{width:100%;height:44px;background:#141414;border:1px solid var(--line);border-radius:6px;padding:0 12px}
+#hits{position:absolute;top:48px;left:0;right:0;background:#141414;border-radius:6px;max-height:300px;overflow:auto;z-index:3}
+#hits button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;text-align:left}
+.up{background:var(--ink);color:#000;font-weight:600;white-space:nowrap}.up:hover{background:#fff}
+#msg{position:fixed;left:24px;top:112px;max-width:420px;font-size:15px}
+#msg.err{color:#ff8f7a}
+#drop{position:fixed;inset:0;display:grid;place-items:center;background:#000c;font-size:32px;font-weight:800;z-index:9;pointer-events:none}
+</style>
+<header>
+  <button class="back" id="back" hidden title="Kozalak'a dön (Esc)">← Kozalak'a dön</button>
+  <div><h1>Kozalak MR</h1><p id="mname">Model açılıyor</p><p id="live" hidden><span id="livet"></span><label><input type="checkbox" id="liveon" checked>Canlı güncelle</label></p></div>
+  <div class="find"><input id="find" type="search" placeholder="Token ara" aria-label="Token ara" autocomplete="off"><div id="hits" hidden></div></div>
+  <button class="up" id="up">.kzm yükle</button><input type="file" id="file" accept=".kzm,.yzm" hidden>
+</header>
+<div id="msg" role="status"></div>
+
+<style>
+#side{position:fixed;right:0;top:0;bottom:0;width:var(--pw);background:var(--pan);display:flex;flex-direction:column}
+[role=tablist]{display:flex;padding:14px 16px 0;gap:4px;border-bottom:1px solid var(--line)}
+[role=tab]{padding:0 11px;border-radius:0;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.pane{overflow:auto;padding:16px 20px 28px;flex:1}
+h2{font-size:17px;margin:22px 0 8px;font-weight:600}h2:first-child{margin-top:0}
+.pane p{margin:0 0 10px;font-size:15px}
+#lay{display:grid;gap:2px}
+.ly{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);opacity:.28}
+.ly.on{opacity:1}.ly>span{white-space:nowrap;font-size:14px;color:var(--mut)}.ly.now>span{color:var(--hot);font-weight:600}
+.ly div{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;line-height:1.25;min-height:28px}.ly small{color:var(--mut);font-size:13px}.ly b{font-weight:600;overflow-wrap:anywhere}
+.btn{background:#242422;font-weight:600;font-size:15px}.btn:hover{background:#3a3a37}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#cands{min-height:276px}
+#grid{display:grid;gap:4px;margin-bottom:10px}#grid span{font-size:13px;color:var(--mut);align-self:center}
+#grid button{min-height:38px;padding:0;font-size:13px;background:rgba(255,122,43,var(--i,0));box-shadow:inset 0 0 0 1px #3a3a37;font-variant-numeric:tabular-nums}
+#grid button[aria-pressed=true]{background:repeating-linear-gradient(45deg,#000 0 5px,#8a1f12 5px 8px);color:#fff}
+.res{margin:0 0 12px!important;font-size:17px!important;overflow-wrap:anywhere}.res b{color:var(--hot);font-weight:600}.res small{display:block;font-size:14px;color:var(--mut)}
+.pane input[type=text]{width:100%;height:44px;background:#141414;border:1px solid var(--line);border-radius:6px;padding:0 12px}
+.pane input[type=range]{width:100%;height:36px;accent-color:var(--hot)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 88px 46px;gap:10px;align-items:center;width:100%;min-height:30px;padding:0 4px;text-align:left;font-size:15px;border-radius:4px}
+button.row{min-height:34px}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row i{height:7px;background:#262624;border-radius:2px;overflow:hidden}.row i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c,#fff)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.row.pick{font-weight:800}.row.pick em{color:var(--ink)}
+.pane .big{font-size:44px;line-height:1.05;font-weight:800;overflow-wrap:anywhere;margin:0 0 6px!important}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:15px}dt{color:var(--mut)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.parts button{background:#242422;min-height:36px}
+.ex{color:var(--mut);overflow-wrap:anywhere}.ex mark{background:none;color:#fff;font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}.seg input{position:absolute;opacity:0;width:1px}.seg span{display:grid;place-items:center;height:44px;font-weight:600;color:var(--mut);cursor:pointer}.seg input:checked+span{background:var(--ink);color:#000}.seg input:focus-visible+span{outline:2px solid var(--cool);outline-offset:-3px}
+label.tg{display:flex;gap:10px;align-items:center;min-height:44px}.tg input{width:20px;height:20px;accent-color:#fff}
+.scale{height:10px;border-radius:2px;margin:4px 0}
+</style>
+<aside id="side" aria-label="İnceleme paneli">
+  <div role="tablist"><button role="tab" id="t-mr" aria-controls="p-mr" aria-selected="true">Düşünce</button><button role="tab" id="t-tok" aria-controls="p-tok" aria-selected="false">Token</button><button role="tab" id="t-exp" aria-controls="p-exp" aria-selected="false">Deney</button><button role="tab" id="t-mod" aria-controls="p-mod" aria-selected="false">Ayarlar</button></div>
+  <div class="pane" id="p-mr" role="tabpanel" aria-labelledby="t-mr">
+    <h2 id="mrh">Katman katman aklından geçenler</h2><div id="lay" class="mut">Bir soru sorunca dolar.</div>
+    <h2>Sıradaki token</h2><p class="mut" id="chint">Birine tıkla, cevap o kelimeden devam etsin.</p><div id="cands" class="mut"></div>
+    <button class="btn" id="why">Neden bu kelime?</button><div id="whyo"></div>
+    <div id="paths"></div>
+    <h2 id="hh">Dikkat kafaları</h2><div id="heads" class="mut">Bir soru sorunca dolar.</div>
+  </div>
+  <div class="pane" id="p-exp" role="tabpanel" aria-labelledby="t-exp" hidden>
+    <h2>Sonuç</h2><p class="mut" id="eq"></p>
+    <p class="res"><small>Dokunulmamış model</small><span id="r0"></span></p>
+    <p class="res"><small>Müdahaleden sonra</small><span id="r1"></span></p>
+    <div class="acts"><button class="btn" id="ewatch">Uzayda izle</button><button class="btn" id="ereset">Hepsini geri al</button></div>
+    <h2>Beyninden parça kes</h2><p class="mut">Her kutu bir dikkat kafası. Tıklayınca o kafa tamamen kapanır ve cevap yeniden hesaplanır.</p>
+    <div id="grid"></div><button class="btn" id="emap">Hangi kafa ne kadar kritik?</button><p class="mut" id="emsg"></p>
+    <h2>Kelime aşıla</h2><p class="mut">Kelimenin yönü modelin iç durumuna eklenir. Dozu artırdıkça takıntıya dönüşür.</p>
+    <input type="text" id="sw" placeholder="Örneğin ekmek" aria-label="Aşılanacak kelime" autocomplete="off"><input type="range" id="ss" min="0" max="1" step=".05" value=".6" aria-label="Aşı dozu">
+    <h2>Kelime yasakla</h2><p class="mut">Model bu kelimeleri artık söyleyemez, başka yol bulmak zorunda kalır. Araya boşluk koy.</p>
+    <input type="text" id="sm" placeholder="Örneğin merhaba selam" aria-label="Yasaklı kelimeler" autocomplete="off">
+  </div>
+  <div class="pane" id="p-tok" role="tabpanel" aria-labelledby="t-tok" hidden><p class="mut">Bilgilerini görmek için bir kelimeye tıkla ya da yukarıdan token ara.</p></div>
+  <div class="pane" id="p-mod" role="tabpanel" aria-labelledby="t-mod" hidden>
+    <h2>Görünüm</h2>
+    <div class="seg" role="radiogroup" aria-label="Token görünümü"><label><input type="radio" name="vw" id="v-star" checked><span>Yıldız</span></label><label><input type="radio" name="vw" id="v-word"><span>Kelime</span></label></div>
+    <label class="tg"><input type="checkbox" id="o-web" checked>Anlam komşuluklarını çiz</label>
+    <label class="tg"><input type="checkbox" id="o-un">Eğitimde hiç geçmeyen tokenleri göster</label>
+    <label class="tg"><input type="checkbox" id="o-rot" checked>Boştayken yavaşça dön</label>
+    <h2>Model</h2><dl id="info"></dl>
+    <h2>Renkler ne anlatıyor?</h2>
+    <div class="scale" style="background:linear-gradient(90deg,#fff,#ff3d0a,#ff8a1e,#ffe06a)"></div>
+    <p>Turuncu ve sarı kelimeler: modelin o katmanda olası gördükleri. Parlaklık olasılığın kendisidir, süs için yanıp sönen bir şey yoktur.</p>
+    <p>Yıldızın ya da beyaz yazının boyu, tokenin eğitim verisinde ne kadar sık geçtiğini gösterir.</p>
+    <p>Parlak küre düşüncenin yeridir: o katmanda olası görülen kelimelerin, olasılıkla ağırlıklandırılmış orta noktası.</p>
+    <div class="scale" style="background:linear-gradient(90deg,#0b2b52,#62b4ff)"></div>
+    <p>Mavi: sıradaki token için adaylar. Çizgi ne kadar parlaksa olasılık o kadar yüksektir.</p>
+    <p>Turuncu akışlar dikkat bağlantılarıdır: önceki tokenlerden, işlenen tokene bilgi taşınır. Kalınlık ve parlaklık dikkat oranıdır. Hareketin hızı izlemen için yavaşlatılmıştır.</p>
+    <h2>Konumlar nereden geliyor?</h2>
+    <p>Her token modelde uzun bir sayı dizisidir (gömme vektörü). Yönleri birbirine benzeyen vektörler yakın düşecek biçimde 3 boyuta indirilir. Kelime görünümünde yazılar okunsun diye araları biraz açılır. Yakın komşuluklar güvenilirdir; uzak kümeler arasındaki mesafe kabaca okunmalıdır.</p>
+    <p class="mut">Burada her zaman modelin kendi ürettiği cevap görünür. Kozalak sohbetindeki "Akıllı" mod ise önce kayıtlı cevaplarda arama yapar, o yüzden cevaplar farklı olabilir.</p>
+  </div>
+</aside>
+
+<style>
+#dock::before{content:"";position:fixed;left:0;right:var(--pw);bottom:0;height:230px;background:linear-gradient(#0000,#000d 55%);z-index:-1;pointer-events:none}
+#dock{position:fixed;left:24px;right:calc(var(--pw) + 24px);bottom:20px;max-width:900px;margin:auto}
+#strip{max-height:112px;overflow:auto;margin-bottom:10px;font-size:20px;line-height:1.5;text-shadow:0 0 6px #000,0 0 3px #000}
+#strip button{display:inline;min-height:0;padding:2px 0;border-radius:3px;white-space:pre-wrap;color:#fff}
+#strip button.p{color:var(--mut)}#strip button.sp{font-size:14px;padding:0 5px;color:var(--mut)}
+#strip button.cur{background:var(--hot);color:#000}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ask{display:flex;gap:8px;flex:1 1 300px;margin:0}
+.ctl{display:flex;align-items:center;gap:2px}
+.ctl svg{width:20px;height:20px;fill:currentColor;display:block}.ctl button{min-width:44px;padding:0 10px}
+.ctl select{height:44px;background:#141414;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+@media(max-width:860px){
+ :root{--pw:0px}
+ header{left:14px;right:14px;top:10px;flex-wrap:wrap;gap:8px}header>div:first-of-type{flex:1 1 0}h1{font-size:26px}#mname{font-size:14px}
+ .find{order:3;width:100%;margin:0}.up{margin-left:auto}
+ #msg{left:14px;top:126px}
+ #side{top:auto;left:0;width:auto;height:38dvh}[role=tablist]{padding-top:2px}
+ #dock{left:14px;right:14px;bottom:calc(38dvh + 8px)}#strip{max-height:62px;font-size:18px}
+ .ctl{flex:1 0 100%;justify-content:space-between}.ctl{gap:0}.ctl button{min-width:36px;padding:0 7px}.ctl select{width:82px;font-size:15px;padding:0 2px}#ask{flex:1 0 100%}#dock::before{bottom:38dvh;height:190px}#q{font-size:16px}
+}
+#fly[aria-pressed=true]{background:var(--hot);color:#000}#fxon{margin-bottom:8px;background:#8a1f12;color:#fff;min-height:36px;font-size:15px}
+</style>
+<section id="dock" aria-label="Soru ve oynatma">
+  <button id="fxon" hidden>Modele müdahale edildi. Geri al</button>
+  <div id="strip" aria-label="İşlenen tokenler"></div>
+  <div class="bar">
+    <form id="ask"><input id="q" placeholder="Modele bir şey yaz" aria-label="Modele soru" autocomplete="off" maxlength="600"><button class="up" id="go">Sor</button></form>
+    <div class="ctl">
+      <button id="fly" aria-pressed="false" title="Düşünceyle birlikte uç" aria-label="Düşünceyle birlikte uç"><svg viewBox="0 0 24 24"><path d="M2 12l20-9-7 19-4-8z"/></svg></button>
+      <button id="rnd" title="Eğitim verisinden rastgele soru" aria-label="Eğitim verisinden rastgele soru"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.2L7.6 17H3v-2h3.6l7.2-9H17zM3 7h4.6l1.9 2.4-1.3 1.6L6.6 9H3zm14 6l4 4-4 4v-3h-3.2l-2.1-2.6 1.3-1.6 1.8 2.2H17z"/></svg></button>
+      <button id="prev" title="Önceki token" aria-label="Önceki token"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="play" title="Oynat veya duraklat" aria-label="Oynat veya duraklat"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l13 8-13 8z"/></svg></button>
+      <button id="next" title="Sonraki token" aria-label="Sonraki token"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+      <select id="spd" aria-label="Hız"><option value=".25">Çok yavaş</option><option value=".5">Yavaş</option><option value="1" selected>Normal</option><option value="3">Hızlı</option><option value="12">Çok hızlı</option></select>
+      <select id="tmp" aria-label="Yaratıcılık"><option value="0">Kesin</option><option value=".5" selected>Dengeli</option><option value="1">Serbest</option></select>
+    </div>
+  </div>
+</section>
+<div id="drop" hidden>Dosyayı bırak</div>
+
+<script>
+'use strict';
+/* ================= Motor: tokenizer + çıkarım (Kozalak engine.js ile aynı hesap) ================= */
+const SON=256,KUL=257,ASI=258,BEL=259,BASE=260;
+const PRETOK=/\s?\p{L}+|\s?\p{N}{1,3}|\s?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+/gu;
+class Tokenizer{
+  constructor(m){
+    this.m=m;this.n=m.length/2;this.V=BASE+this.n;this.rank=new Map();this.bytes=[];
+    for(let i=0;i<256;i++)this.bytes[i]=[i];
+    for(let i=256;i<260;i++)this.bytes[i]=[];
+    for(let i=0;i<this.n;i++){
+      const a=m[2*i],b=m[2*i+1];
+      if(!(a<BASE+i&&b<BASE+i))throw Error('Sözlük bozuk.');
+      this.rank.set(a*65536+b,i);this.bytes[BASE+i]=this.bytes[a].concat(this.bytes[b]);
+    }
+  }
+  word(w){
+    let ids=Array.from(new TextEncoder().encode(w));
+    while(ids.length>1){
+      let r=Infinity;
+      for(let j=0;j<ids.length-1;j++){const x=this.rank.get(ids[j]*65536+ids[j+1]);if(x<r)r=x}
+      if(r===Infinity)break;
+      const a=this.m[2*r],b=this.m[2*r+1],o=[];
+      for(let j=0;j<ids.length;j++)if(ids[j]===a&&ids[j+1]===b){o.push(BASE+r);j++}else o.push(ids[j]);
+      ids=o;
+    }
+    return ids;
+  }
+  encode(t){const o=[];for(const m of t.matchAll(PRETOK))o.push(...this.word(m[0]));return o}
+  decode(ids){return new TextDecoder().decode(new Uint8Array(ids.flatMap(i=>this.bytes[i]||[])))}
+}
+const shapes=({V,T,C,L})=>[['wte',V*C],['wpe',T*C],['ln1w',L*C],['ln1b',L*C],['qkvw',L*3*C*C],['qkvb',L*3*C],['apw',L*C*C],['apb',L*C],['ln2w',L*C],['ln2b',L*C],['fw',L*4*C*C],['fb',L*4*C],['gw',L*4*C*C],['gb',L*C],['lfw',C],['lfb',C]];
+const nParams=c=>shapes(c).reduce((s,x)=>s+x[1],0);
+const GS=Math.sqrt(2/Math.PI);
+function matvec(o,w,wo,b,bo,x,C,O){
+  for(let r=0;r<O;r++){let s=0,s2=0,k=wo+r*C;for(let c=0;c<C;c+=2){s+=w[k+c]*x[c];s2+=w[k+c+1]*x[c+1]}o[r]=s+s2+(b?b[bo+r]:0)}
+}
+function lnorm(o,x,w,b,k,C){
+  let m=0,v=0;for(let i=0;i<C;i++)m+=x[i];m/=C;
+  for(let i=0;i<C;i++)v+=(x[i]-m)**2;
+  const s=1/Math.sqrt(v/C+1e-5);for(let i=0;i<C;i++)o[i]=(x[i]-m)*s*w[k+i]+b[k+i];
+}
+class GPT{
+  constructor(cfg,params){
+    this.cfg=cfg;this.P={};let o=0;for(const[n,k]of shapes(cfg)){this.P[n]=params.subarray(o,o+k);o+=k}
+    const{L,T,C}=cfg;this.kc=new Float32Array(L*T*C);this.vc=new Float32Array(L*T*C);this.pos=0;
+  }
+  /* Bir tokeni işler ve yol boyunca olan her şeyi kaydeder. */
+  /* fx: deney ayarları. cut: kapatılan kafalar, vec+str: aşılanan yön. mask: bu adımda görünmez yapılan konum. */
+  step(tok,fx,mask=-1){
+    const{T,C,L,NH,V}=this.cfg,P=this.P,pos=this.pos,hs=C/NH,sc=1/Math.sqrt(hs),n=pos+1;
+    const x=new Float32Array(C),xn=new Float32Array(C),q=new Float32Array(3*C),y=new Float32Array(C),tmp=new Float32Array(C);
+    const tr={att:new Float32Array(L*NH*n),hid:new Float32Array(L*C),n},h=new Float32Array(4*C),sl=Math.max(0,(L>>1)-1);
+    for(let i=0;i<C;i++)x[i]=P.wte[tok*C+i]+P.wpe[pos*C+i];
+    for(let l=0;l<L;l++){
+      lnorm(xn,x,P.ln1w,P.ln1b,l*C,C);matvec(q,P.qkvw,l*3*C*C,P.qkvb,l*3*C,xn,C,3*C);
+      const base=l*T*C;this.kc.set(q.subarray(C,2*C),base+pos*C);this.vc.set(q.subarray(2*C),base+pos*C);
+      for(let h=0;h<NH;h++){
+        const qo=h*hs,a=tr.att.subarray((l*NH+h)*n,(l*NH+h+1)*n);let mx=-1e30,sum=0;
+        for(let t=0;t<n;t++){const k=base+t*C+qo;let d=0;for(let i=0;i<hs;i++)d+=q[qo+i]*this.kc[k+i];a[t]=d=t===mask?-1e30:d*sc;if(d>mx)mx=d}
+        for(let t=0;t<n;t++)sum+=a[t]=Math.exp(a[t]-mx);
+        for(let i=0;i<hs;i++)y[qo+i]=0;
+        if(fx?.cut?.has(l*NH+h)){a.fill(0);continue}
+        for(let t=0;t<n;t++){const p=a[t]/=sum,k=base+t*C+qo;for(let i=0;i<hs;i++)y[qo+i]+=p*this.vc[k+i]}
+      }
+      matvec(tmp,P.apw,l*C*C,P.apb,l*C,y,C,C);for(let i=0;i<C;i++)x[i]+=tmp[i];
+      lnorm(xn,x,P.ln2w,P.ln2b,l*C,C);
+      matvec(h,P.fw,l*4*C*C,P.fb,l*4*C,xn,C,4*C);
+      for(let i=0;i<4*C;i++){const z=h[i];h[i]=.5*z*(1+Math.tanh(GS*(z+.044715*z*z*z)))}
+      matvec(tmp,P.gw,l*4*C*C,P.gb,l*C,h,4*C,C);for(let i=0;i<C;i++)x[i]+=tmp[i];
+      if(fx?.vec&&fx.str&&l===sl){let n=0;for(let i=0;i<C;i++)n+=x[i]*x[i];n=Math.sqrt(n)*fx.str;for(let i=0;i<C;i++)x[i]+=n*fx.vec[i]}
+      tr.hid.set(x,l*C);
+    }
+    this.pos++;return tr;
+  }
+  /* Katman sonundaki durumun sözlükteki karşılığı ("logit lens"). Son katmanda gerçek çıktıdır. */
+  lens(tr,l){
+    const{C,V}=this.cfg,P=this.P,f=new Float32Array(C),o=new Float32Array(V);
+    lnorm(f,tr.hid.subarray(l*C,(l+1)*C),P.lfw,P.lfb,0,C);matvec(o,P.wte,0,null,0,f,C,V);return o;
+  }
+}
+function softmax(l,t=1){let m=-1e30,s=0;for(const v of l)if(v>m)m=v;const o=new Float32Array(l.length);for(let i=0;i<l.length;i++)s+=o[i]=Math.exp((l[i]-m)/t);for(let i=0;i<o.length;i++)o[i]/=s;return o}
+function topk(a,k){const r=[];for(let i=0;i<a.length;i++){if(r.length===k&&a[i]<=a[r[k-1]])continue;let j=r.length<k?r.length:k-1;while(j>0&&a[r[j-1]]<a[i]){r[j]=r[j-1];j--}r[j]=i}return r}
+function sample(logits,temp,recent){
+  const l=Float32Array.from(logits);
+  for(const id of new Set(recent))l[id]=l[id]>0?l[id]/1.15:l[id]*1.15;
+  l[ASI]=l[BEL]=-1e30;
+  if(!temp)return topk(l,1)[0];
+  const p=softmax(l,temp),t=topk(p,40);let c=0,cut=0;
+  while(cut<t.length&&c<.92)c+=p[t[cut++]];
+  let r=Math.random()*c;for(let i=0;i<cut;i++)if((r-=p[t[i]])<=0)return t[i];
+  return t[0];
+}
+
+/* Kelimenin gömme uzayındaki birim yönü (ortak yön çıkarılmış) */
+function direction(g,ids,cnt){
+  const{C,V}=g.cfg,w=g.P.wte,v=new Float32Array(C),mu=new Float32Array(C);let n=0;
+  for(let i=0;i<V;i++)if(cnt[i]){n++;for(let c=0;c<C;c++)mu[c]+=w[i*C+c]}
+  for(const t of ids)for(let c=0;c<C;c++)v[c]+=w[t*C+c]-mu[c]/(n||1);
+  const q=Math.hypot(...v)||1;return v.map(x=>x/q);
+}
+/* En olası yoldan (rastgelelik yok) cevap üretir; deneyleri karşılaştırmak için */
+function greedy(cfg,params,ids,fx,max=60){
+  const g=new GPT(cfg,params),out=[];let o;for(const t of ids)o=g.step(t,fx);
+  while(out.length<max&&g.pos<cfg.T){
+    const l=g.lens(o,cfg.L-1);for(const t of new Set(out.slice(-48)))l[t]=l[t]>0?l[t]/1.15:l[t]*1.15;
+    l[ASI]=l[BEL]=-1e30;if(fx?.mute)for(const t of fx.mute)l[t]=-1e30;
+    const t=topk(l,1)[0];if(t===SON||t===KUL)break;out.push(t);o=g.step(t,fx);
+  }
+  return out;
+}
+/* Verilen cevabın token başına ortalama log-olasılığı */
+function score(cfg,params,ids,ans,fx){
+  const g=new GPT(cfg,params),all=[...ids,...ans];let s=0;
+  for(let i=0;i<all.length-1;i++){const o=g.step(all[i],fx);if(i>=ids.length-1)s+=Math.log(softmax(g.lens(o,cfg.L-1))[all[i+1]]+1e-12)}
+  return s/ans.length;
+}
+
+/* ================= .kzm okuma ================= */
+function f16(u){const o=new Float32Array(u.length);for(let i=0;i<u.length;i++){const h=u[i],s=h&0x8000?-1:1,e=h>>10&31,f=h&1023;o[i]=s*(e?2**(e-15)*(1+f/1024):2**-14*f/1024)}return o}
+function readKzm(buf){
+  const u8=new Uint8Array(buf),mg=String.fromCharCode(...u8.subarray(0,4));
+  if(mg!=='KZM1'&&mg!=='YZM1')throw Error('Bu bir .kzm model dosyası değil. Kozalak\'ta Model Kitaplığı\'ndan dışa aktardığın dosyayı seç.');
+  const hl=new DataView(buf).getUint32(4,true);
+  if(8+hl>buf.byteLength)throw Error('Dosya yarım kalmış görünüyor. Modeli yeniden dışa aktar.');
+  const h=JSON.parse(new TextDecoder().decode(u8.subarray(8,8+hl))),base=8+hl+(4-(8+hl)%4)%4;
+  const r={...h.meta,merges:h.merges,qa:Array.isArray(h.qa)?h.qa:[]};
+  for(const a of h.arrays){
+    const K={f32:Float32Array,u16:Uint16Array,f16:Uint16Array,i32:Int32Array}[a.type],s=base+a.offset,e=s+a.length*K.BYTES_PER_ELEMENT;
+    if(e>buf.byteLength)throw Error('Dosya yarım kalmış görünüyor. Modeli yeniden dışa aktar.');
+    r[a.name]=new K(buf.slice(s,e));if(a.type==='f16')r[a.name]=f16(r[a.name]);
+  }
+  const c=r.cfg;
+  if(!c||![c.V,c.T,c.C,c.L,c.NH].every(n=>Number.isInteger(n)&&n>0)||c.C%c.NH||c.V>65535)throw Error('Model ayarları okunamadı.');
+  if(r.params.length!==nParams(c))throw Error('Model dosyası bozuk: parametre sayısı uyuşmuyor.');
+  return r;
+}
+
+/* ================= 3B yerleşim (Web Worker içinde çalışır): kNN + UMAP benzeri yerleştirme ================= */
+function layoutWorker(){
+  onmessage=e=>{
+    const{X,V,C,used,init}=e.data,K=Math.min(15,V-1);
+    let s=12345;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const say=(m,x)=>postMessage({m,...x});
+    // ortak yönü çıkar, birim boya getir
+    const mu=new Float64Array(C);let nu=0;
+    for(let i=0;i<V;i++)if(used[i]){nu++;for(let c=0;c<C;c++)mu[c]+=X[i*C+c]}
+    for(let i=0;i<V;i++){let n=0;for(let c=0;c<C;c++){const v=X[i*C+c]-=mu[c]/(nu||1);n+=v*v}n=1/(Math.sqrt(n)||1);for(let c=0;c<C;c++)X[i*C+c]*=n}
+    // PCA ile başlangıç
+    const cov=new Float64Array(C*C);
+    for(let i=0;i<V;i++)if(used[i])for(let a=0;a<C;a++){const v=X[i*C+a];for(let b=a;b<C;b++)cov[a*C+b]+=v*X[i*C+b]}
+    for(let a=0;a<C;a++)for(let b=0;b<a;b++)cov[a*C+b]=cov[b*C+a];
+    const Y=new Float32Array(V*3);
+    if(init&&init.length===V*3)Y.set(init);else
+    for(let d=0;d<3;d++){
+      let v=Float64Array.from({length:C},()=>rnd()-.5),l=0;
+      for(let it=0;it<50;it++){const w=new Float64Array(C);for(let a=0;a<C;a++)for(let b=0;b<C;b++)w[a]+=cov[a*C+b]*v[b];l=Math.hypot(...w)||1;v=w.map(z=>z/l)}
+      for(let a=0;a<C;a++)for(let b=0;b<C;b++)cov[a*C+b]-=l*v[a]*v[b];
+      for(let i=0;i<V;i++){let z=0;for(let c=0;c<C;c++)z+=X[i*C+c]*v[c];Y[i*3+d]=z*12+(rnd()-.5)*.1}
+    }
+    say('Yıldızlar yerleştiriliyor',{Y:Y.slice()});
+    // tam komşu araması (kosinüs)
+    const ni=new Int32Array(V*K).fill(-1),ns=new Float32Array(V*K).fill(-2);
+    const put=(i,j,d)=>{const o=i*K;if(d<=ns[o+K-1])return;let k=K-1;while(k>0&&ns[o+k-1]<d){ns[o+k]=ns[o+k-1];ni[o+k]=ni[o+k-1];k--}ns[o+k]=d;ni[o+k]=j};
+    for(let i=0;i<V;i++){
+      for(let j=i+1;j<V;j++){if(used[i]!==used[j])continue;let d=0,a=i*C,b=j*C;for(let c=0;c<C;c++)d+=X[a+c]*X[b+c];put(i,j,d);put(j,i,d)}
+      if(i%200===0)say('Benzer tokenler aranıyor, %'+Math.round(100*(1-(1-i/V)**2)));
+    }
+    // bulanık komşuluk ağırlıkları
+    const W=new Map();
+    for(let i=0;i<V;i++){
+      const ds=[];for(let k=0;k<K;k++)if(ni[i*K+k]>=0)ds.push([ni[i*K+k],1-ns[i*K+k]]);
+      if(!ds.length)continue;
+      const rho=ds[0][1];let lo=0,hi=1e3,sg=1;
+      for(let t=0;t<40;t++){let q=0;for(const[,d]of ds)q+=Math.exp(-Math.max(0,d-rho)/sg);if(q>Math.log2(K)){hi=sg;sg=(lo+hi)/2}else{lo=sg;sg=hi>999?sg*2:(lo+hi)/2}}
+      for(const[j,d]of ds){const w=Math.exp(-Math.max(0,d-rho)/Math.max(sg,1e-4)),k=i<j?i*V+j:j*V+i,o=W.get(k)||0;W.set(k,o+w-o*w)}
+    }
+    const E=[...W],A=1.577,B=.895,EP=init?90:V>4000?260:360,L0=init?.35:1,cl=v=>v>4?4:v<-4?-4:v;
+    for(let ep=0;ep<EP;ep++){
+      const lr=L0*(1-ep/EP);
+      for(const[k,w]of E){
+        if(rnd()>w)continue;
+        const i=Math.floor(k/V)*3,j=k%V*3;
+        let x=Y[i]-Y[j],y=Y[i+1]-Y[j+1],z=Y[i+2]-Y[j+2],d2=x*x+y*y+z*z;
+        if(d2>1e-9){const p=d2**(B-1),g=lr*-2*A*B*p/(1+A*p*d2);x=cl(g*x);y=cl(g*y);z=cl(g*z);Y[i]+=x;Y[i+1]+=y;Y[i+2]+=z;Y[j]-=x;Y[j+1]-=y;Y[j+2]-=z}
+        for(let q=0;q<4;q++){
+          const n=(rnd()*V|0)*3;if(n===i)continue;
+          x=Y[i]-Y[n];y=Y[i+1]-Y[n+1];z=Y[i+2]-Y[n+2];d2=x*x+y*y+z*z;
+          const g=lr*2*B/((.001+d2)*(1+A*d2**B));Y[i]+=cl(g*x);Y[i+1]+=cl(g*y);Y[i+2]+=cl(g*z);
+        }
+      }
+      if(ep%8===0)say('Benzerler yan yana getiriliyor, %'+Math.round(100*ep/EP),{Y:Y.slice()});
+    }
+    // üst üste binenleri birbirinden it: komşuluk sırası korunur, kelimeler okunur kalır
+    const raw=Y.slice();
+    let m=[0,0,0],n=0;for(let i=0;i<V;i++)if(used[i]){n++;for(let k=0;k<3;k++)m[k]+=Y[i*3+k]}
+    const R=[];for(let i=0;i<V;i++){let q=0;for(let k=0;k<3;k++){Y[i*3+k]-=m[k]/(n||1);q+=Y[i*3+k]**2}if(used[i])R.push(Math.sqrt(q))}
+    R.sort((a,b)=>a-b);const f=10/(R[R.length*.93|0]||1);for(let i=0;i<Y.length;i++)Y[i]*=f;
+    const Y0=Y.slice(),d0=1.75*(4189/Math.max(60,n))**(1/3);
+    for(let it=0;it<70;it++){
+      const G=new Map();for(let i=0;i<V;i++)if(used[i]){const k=((Y[i*3]/d0+500|0)*1048576)+((Y[i*3+1]/d0+500|0)*1024)+(Y[i*3+2]/d0+500|0);(G.get(k)||G.set(k,[]).get(k)).push(i)}
+      for(const[k,a]of G)for(let q=0;q<27;q++){const b=G.get(k+((q/9|0)-1)*1048576+((q/3|0)%3-1)*1024+q%3-1);if(!b)continue;
+        for(const i of a)for(const j of b)if(i<j){let x=Y[i*3]-Y[j*3],y=(Y[i*3+1]-Y[j*3+1]),z=Y[i*3+2]-Y[j*3+2],d=Math.sqrt(x*x+y*y+z*z)||1e-3;if(d<d0){const w=.3*(d0-d)/d;x*=w;y*=w;z*=w;Y[i*3]+=x;Y[i*3+1]+=y;Y[i*3+2]+=z;Y[j*3]-=x;Y[j*3+1]-=y;Y[j*3+2]-=z}}}
+    }
+    say('',{Y,Y0,raw,ni,ns,K,done:1});
+  };
+}
+
+/* ================= Durum ================= */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),nf=n=>Number(n).toLocaleString('tr-TR'),pct=p=>p<.001?'<%0,1':'%'+(p*100).toLocaleString('tr-TR',{maximumFractionDigits:p<.1?1:0});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let M=null,wk=null;            // yüklü model, yerleşim işçisi
+let seq=[],cur=-1,ph=0,playing=false,ended=true,sel=-1,hov=-1,uiKey='';
+const opt={lab:false,web:true,un:false,rot:!still};
+$('o-rot').checked=opt.rot;
+try{opt.lab=localStorage.getItem('kozalak-gorunum')==='kelime'}catch{}
+$(opt.lab?'v-word':'v-star').checked=true;
+
+const SP={[SON]:'‹son›',[KUL]:'‹soru›',[ASI]:'‹cevap›',[BEL]:'‹belge›'};
+function rawText(id){try{return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(M.tk.bytes[id]))}catch{return null}}
+function label(id,full){
+  if(SP[id])return SP[id];
+  const t=rawText(id);if(t===null||/^[\x00-\x08\x0b-\x1f\x7f]$/.test(t))return'‹'+M.tk.bytes[id].map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ')+'›';
+  const v=t.replace(/\n/g,'⏎').replace(/\t/g,'⇥');
+  return full||!v.trim()?v.replace(/ /g,'␣'):v.trim();
+}
+function say(t,err){$('msg').textContent=t;$('msg').className=err?'err':'mut'}
+
+function open(buf,fname){
+  const r=readKzm(buf),c=r.cfg,tk=new Tokenizer(r.merges);
+  if(tk.V!==c.V)throw Error('Sözlük boyutu modelle uyuşmuyor.');
+  const cnt=new Uint32Array(c.V);for(const a of[r.docTokens,r.qaTokens])if(a)for(const t of a)if(t<c.V)cnt[t]++;
+  const used=new Uint8Array(c.V);let nu=0;for(let i=0;i<c.V;i++)if(cnt[i]){used[i]=1;nu++}
+  if(!nu)used.fill(1);
+  M={r,c,tk,cnt,used,nu,fx:{cut:new Set(),mute:new Set(),str:0,vec:null},paths:[],g:new GPT(c,r.params),Y:new Float32Array(c.V*3),Z:null,ni:null,lab:[]};
+  for(let i=0;i<c.V;i++)M.lab[i]=label(i);
+  M.order=topk(Float32Array.from(cnt),Math.min(c.V,700));
+  sel=hov=-1;stop();seq=[];cur=-1;uiKey='';$('strip').innerHTML='';$('p-tok').innerHTML='<p class="mut">Bilgilerini görmek için bir kelimeye tıkla ya da yukarıdan token ara.</p>';
+  $('heads').textContent='Bir soru sorunca dolar.';
+  $('mname').textContent=`${r.name||fname||'Adsız model'}, ${nf(nu||c.V)} token, ${(r.params.length/1e6).toLocaleString('tr-TR',{maximumFractionDigits:2})} milyon parametre`;
+  infoRows(fname);
+  $('lay').innerHTML='Bir soru sorunca dolar.';$('cands').textContent='';$('whyo').innerHTML=$('paths').innerHTML='';$('sw').value=$('sm').value='';fxNote();gridDraw();
+  glModel();
+  layout(null);
+}
+function infoRows(fname){
+  const{r,c,nu}=M;
+  const s=r.stats||{},rows=[['Ad',r.name||fname],['Parametre',nf(r.params.length)],['Katman',c.L],['Dikkat kafası',`${c.NH} (katman başına)`],['Gömme boyutu',c.C],['Bağlam',c.T+' token'],['Sözlük',`${nf(c.V)}, ${nf(nu)} tanesi veride geçiyor`],['Eğitim verisi',nf((r.docTokens||[]).length+(r.qaTokens||[]).length)+' token'],['Soru-cevap',nf(r.qa.length)]];
+  if(s.steps)rows.push(['Eğitim adımı',nf(s.steps)]);if(s.loss!=null)rows.push(['Son kayıp',Number(s.loss).toLocaleString('tr-TR',{maximumFractionDigits:3})]);
+  $('info').innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+}
+function layout(init){
+  const{r,c,used}=M;
+  if(wk)wk.terminate();
+  const url=URL.createObjectURL(new Blob([`(${layoutWorker})()`],{type:'text/javascript'})),me=M,w=wk=new Worker(url);
+  wk.onerror=()=>say('Yerleşim hesaplanamadı. Sayfayı yenileyip yeniden dene.',1);
+  wk.onmessage=e=>{
+    if(M!==me||wk!==w)return;const d=e.data;say(d.m);
+    if(d.Y){
+      // ortala ve ölçekle
+      const fit=Y=>{const V=c.V,m=[0,0,0];let n=0;for(let i=0;i<V;i++)if(used[i]){n++;for(let k=0;k<3;k++)m[k]+=Y[i*3+k]}
+      const R=[];for(let i=0;i<V;i++){let q=0;for(let k=0;k<3;k++){Y[i*3+k]-=m[k]/n;q+=Y[i*3+k]**2}if(used[i])R.push(Math.sqrt(q))}
+      R.sort((a,b)=>a-b);const f=10/(R[R.length*.93|0]||1);for(let i=0;i<Y.length;i++)Y[i]*=f;return Y};
+      const Y=fit(d.Y);if(d.done){M.Zw=Y;M.Zs=fit(d.Y0);M.raw=d.raw}
+      if(!M.Z)M.Y.set(Y);M.Z=d.done?(opt.lab?M.Zw:M.Zs):Y;M.settle=240;
+    }
+    if(d.done){M.ni=d.ni;M.ns=d.ns;M.K=d.K;wk.terminate();wk=null;URL.revokeObjectURL(url);glWeb();if(sel>=0)tokenPane();if(M.auto&&!seq.length){$('q').value=M.auto;ask(M.auto,still)}}
+  };
+  const X=r.params.slice(0,c.V*c.C);wk.postMessage({X,V:c.V,C:c.C,used,init},[X.buffer]);
+}
+/* Eğitim sürerken gelen yeni ağırlıklar: sözlük ve veri aynı kalır, yalnızca ağırlıklar,
+   yerleşim (önceki konumlardan devam ederek) ve son sorunun cevabı yenilenir. */
+function refresh(buf){
+  if(!M)return open(buf);
+  const r2=readKzm(buf);
+  if(r2.params.length!==M.r.params.length||r2.cfg.V!==M.c.V)return open(buf);
+  M.r.params=r2.params;M.r.stats=r2.stats;M.g=new GPT(M.c,r2.params);
+  const q=M.q;stop();seq=[];cur=-1;uiKey='';stripN=0;$('strip').innerHTML='';
+  M.base=null;M.imp=null;$('emsg').textContent='';gridDraw();
+  $('lay').innerHTML='Bir soru sorunca dolar.';$('cands').textContent='';$('heads').textContent='Bir soru sorunca dolar.';$('whyo').innerHTML='';
+  infoRows();if(sel>=0)tokenPane();
+  if(q)M.auto=q;
+  layout(M.raw||null);
+}
+
+/* ================= Üretim ve oynatma ================= */
+function promptIds(text){
+  const{c,tk}=M;
+  let q=tk.encode(text);const mx=Math.max(4,Math.floor(c.T*(M.r.qa.length?.25:.3)));if(q.length>mx)q=q.slice(-mx);
+  return M.r.qa.length?[KUL,...q,ASI]:[...q,...tk.encode('\n')];
+}
+function ask(text,instant,det){
+  if(!M)return;const{c}=M;text=text.trim();if(!text)return;
+  const ids=promptIds(text);if(M.imp&&M.q!==text){M.imp=null;$('emsg').textContent='';gridDraw()}M.q=text;M.det=!!det;M.paths=[];$('paths').innerHTML='';
+  M.g.pos=0;seq=ids.map(tok=>({tok,p:1}));M.np=ids.length;cur=0;ph=0;ended=false;uiKey='';compute(0);
+  setPlay(!instant);tab('mr');sel=-1;
+  if(instant){while(!ended&&seq.length<c.T){if(cur+1<seq.length){cur++;compute(cur)}else break}ph=.99}
+  drawStrip();
+}
+function stop(){ended=true;setPlay(false)}
+function compute(i){
+  const s=seq[i];if(s.tr)return;
+  s.tr=M.g.step(s.tok,M.fx);s.act=[];s.top=[];
+  if(i<M.np-1)return;
+  const lo=M.g.lens(s.tr,M.c.L-1),pr=softmax(lo),nx=sample(lo.map((v,t)=>M.fx.mute.has(t)?-1e30:v),M.det?0:+$('tmp').value,seq.slice(M.np).slice(-48).map(x=>x.tok));
+  s.cand=topk(pr,8);if(!s.cand.includes(nx))s.cand[7]=nx;s.prob=s.cand.map(t=>pr[t]);s.next=nx;
+  if(nx===SON||nx===KUL||seq.length>=M.c.T||seq.length-M.np>=150)ended=true;else seq.push({tok:nx});
+}
+/* Katmandaki gerçek olasılıklar; parlaklık = olasılığın karekökü. Düşünce noktası = olasılık ağırlıklı orta */
+function act(s,l){
+  if(s.act[l])return s.act[l];
+  const p=softmax(M.g.lens(s.tr,l)),t=topk(p,24),a=new Float32Array(M.c.V),m=[0,0,0];let w=0;
+  for(const i of t)if(p[i]>.002){a[i]=Math.sqrt(p[i]);w+=p[i];for(let k=0;k<3;k++)m[k]+=p[i]*M.Z[i*3+k]}
+  (s.th??=[])[l]=w?m.map(v=>v/w):[...M.Z.subarray(s.tok*3,s.tok*3+3)];
+  s.top[l]=t.slice(0,3).map(i=>[i,p[i]]);return s.act[l]=a;
+}
+/* Cevabı i. adımda başka bir tokenle sürdür */
+function divert(t){
+  const s=seq[cur];if(!s?.cand||t===s.next)return;
+  for(let i=cur;!ended&&i+1<seq.length;)compute(++i);
+  M.paths.push([M.tk.decode(seq.slice(M.np,cur+1).map(x=>x.tok)),M.tk.decode(seq.slice(cur+1).map(x=>x.tok))]);
+  $('paths').innerHTML='<h2>Gitmediği yollar</h2>'+M.paths.slice(-4).map(([a,b])=>`<p class="ex">${esc(a)}<mark>${esc(b)||' (burada bitiyordu)'}</mark></p>`).join('');
+  s.next=t;s.why=null;if(!s.cand.includes(t))s.cand[7]=t;
+  seq.length=cur+1;stripN=Math.min(stripN,cur+1);while($('strip').children.length>cur+1)$('strip').lastChild.remove();
+  M.g.pos=cur+1;if(t===SON||t===KUL||seq.length>=M.c.T){ended=true;uiKey='';return}
+  seq.push({tok:t});ended=false;cur++;ph=0;uiKey='';compute(cur);drawStrip();setPlay(true);
+}
+/* Nedensellik: her önceki token bu adımda görünmez yapılır, seçilen tokenin olasılığı yeniden ölçülür */
+function why(){
+  const s=seq[cur];if(!s?.cand)return $('whyo').innerHTML='<p class="mut">Önce soru okunmalı. Cevaptaki bir kelimeye gel ve yeniden dene.</p>';
+  setPlay(false);ph=.9;sel=-1;
+  if(!s.why){
+    const g=M.g,keep=g.pos,L=M.c.L-1,P=m=>{g.pos=cur;return softmax(g.lens(g.step(s.tok,M.fx,m),L))[s.next]},b=P(-1),o=[];
+    for(let j=0;j<cur;j++)o.push([j,b-P(j)]);P(-1);g.pos=keep;s.why={b,o:o.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,6)};
+  }
+  const n=label(s.next,1);
+  $('whyo').innerHTML=`<p>"${esc(n)}" olasılığı ${pct(s.why.b)}. Aşağıdaki kelimeyi görmeseydi:</p>`+s.why.o.map(([j,d])=>`<button class="row" data-t="${seq[j].tok}"><span>${esc(label(seq[j].tok,1))}</span><i style="--w:${Math.max(1,(s.why.b-d)*100)}%;--c:${d>0?'var(--hot)':'var(--cool)'}"></i><em>${pct(s.why.b-d)}</em></button>`).join('');
+}
+function where(){ // oynatma konumu: hangi katman, tahmin aşaması mı
+  const s=seq[cur],L=M.c.L,span=s.cand?.62:1,f=Math.min(ph/span,.9999)*L,l=f|0;
+  return{s,l,lp:f-l,pp:s.cand&&ph>span?(ph-span)/(1-span):0};
+}
+function setPlay(v){playing=v;$('pi').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')}
+function advance(){
+  if(cur+1<seq.length){cur++;ph=0;compute(cur);drawStrip();return true}
+  ph=.9999;setPlay(false);return false;
+}
+function go(i){if(i<0||i>=seq.length)return;while(cur<i&&!seq[i].tr){cur++;compute(cur)}cur=i;ph=0;drawStrip()}
+let stripFor=null,stripN=0;
+function drawStrip(){
+  const el=$('strip');if(stripFor!==seq||!cur&&!stripN){el.innerHTML='';stripFor=seq;stripN=0}
+  for(;stripN<=Math.max(cur,M.np-1)&&stripN<seq.length;stripN++){
+    const i=stripN,s=seq[i],b=document.createElement('button'),t=rawText(s.tok);
+    b.textContent=SP[s.tok]||(t===null?M.lab[s.tok]:t);b.className=(s.p?'p ':'')+(SP[s.tok]?'sp':'');
+    b.onclick=()=>{setPlay(false);go(i);ph=.3;select(s.tok,true)};el.append(b);
+  }
+  [...el.children].forEach((b,i)=>b.classList.toggle('cur',i===cur));
+  const b=el.children[cur];if(b)el.scrollTop=b.offsetTop-el.offsetTop-30;
+}
+
+/* ================= Panel ================= */
+function tab(k){for(const t of['mr','tok','exp','mod']){$('t-'+t).setAttribute('aria-selected',t===k);$('p-'+t).hidden=t!==k}}
+for(const t of['mr','tok','exp','mod'])$('t-'+t).onclick=()=>tab(t);
+const row=(id,w,txt,c,cls='')=>`<button class="row ${cls}" data-t="${id}"><span>${esc(label(id,1))}</span><i style="--w:${Math.max(1,w*100)}%;--c:${c}"></i><em>${txt}</em></button>`;
+function mrPane(){
+  if(cur<0||!seq[cur].tr)return;const{s,l,pp}=where(),k=seq.length&&cur+'/'+l+'/'+(pp>0);if(k===uiKey)return;
+  if(uiKey.split('/')[0]!==''+cur)$('whyo').innerHTML='';uiKey=k;
+  const{L,NH}=M.c,n=s.tr.n;let y='';
+  for(let i=0;i<L;i++){act(s,i);y+=`<div class="ly ${i<=l?'on':''} ${i===l&&!pp?'now':''}"><span>${i+1}. katman</span><div>${i<=l?s.top[i].filter(x=>x[1]>.005).map(([t,p])=>`<span><b style="font-size:${15+13*Math.sqrt(p)|0}px">${esc(label(t,1))}</b> <small>${pct(p)}</small></span>`).join('')||'<small>Kararsız, hiçbir kelime öne çıkmıyor</small>':''}</div></div>`}
+  $('lay').className='';$('lay').innerHTML=y;
+  $('mrh').textContent=`"${label(s.tok,1)}" okununca aklından geçenler`;
+  $('hh').textContent=`Katman ${l+1}: dikkat kafaları nereye bakıyor`;$('heads').className='';
+  let h='';for(let i=0;i<NH;i++){const a=s.tr.att.subarray((l*NH+i)*n,(l*NH+i+1)*n),j=topk(a,1)[0];h+=M.fx.cut.has(l*NH+i)?`<p class="mut">${i+1}. kafa kesildi</p>`:row(seq[j].tok,a[j],pct(a[j]),'var(--hot)')}
+  $('heads').innerHTML=h;$('cands').className=s.cand?'':'mut';
+  $('cands').innerHTML=!s.cand?'Soru okunuyor. Tahmin, soru bitince başlar.':pp>0?s.cand.map((t,i)=>row(t,s.prob[i],pct(s.prob[i]),t===s.next?'var(--ink)':'var(--cool)',t===s.next?'pick':'').replace('data-t','data-c')).join(''):'Son katmandan sonra belli olur.';
+}
+$('side').addEventListener('click',e=>{const q=e.target.closest('[data-c]');if(q)return divert(+q.dataset.c);const b=e.target.closest('[data-t]');if(b)select(+b.dataset.t,true)});
+$('why').onclick=why;
+function select(id,fly){
+  sel=id;if(id<0)return;tab('tok');tokenPane();$('p-tok').scrollTop=0;
+  if(fly&&M.Z){cam.to=[...M.Z.subarray(id*3,id*3+3)];cam.dt=Math.min(cam.dt,13)}
+}
+function tokenPane(){
+  const id=sel,{c,tk,cnt,r,g}=M,C=c.C,b=tk.bytes[id];
+  const kind=id===SON?'Metnin ya da cevabın bittiğini bildiren özel token.':id===KUL?'Sorunun başladığını bildiren özel token.':id===ASI?'Cevabın başladığını bildiren özel token.':id===BEL?'Bağlam belgesinin başladığını bildiren özel token.':id<256?'Tek baytlık temel token.':'Sık yan yana gelen iki parçanın birleşmesiyle oluştu.';
+  let nr=0;for(let i=0;i<C;i++)nr+=g.P.wte[id*C+i]**2;
+  let rk=1;for(const x of cnt)if(x>cnt[id])rk++;
+  const nx=new Map(),ex=[],st=[r.qaTokens,r.docTokens].filter(Boolean);let tot=0;
+  for(const a of st)for(let i=0;i<a.length;i++)if(a[i]===id){
+    if(i+1<a.length){tot++;nx.set(a[i+1],(nx.get(a[i+1])||0)+1)}
+    if(ex.length<4&&(!ex.length||i-ex.at(-1)[1]>40)&&!SP[id]){let s=i,e=i+1;while(s>0&&i-s<9&&!SP[a[s-1]])s--;while(e<a.length&&e-i<9&&!SP[a[e]])e++;ex.push([`<p class="ex">${esc(tk.decode([...a.slice(s,i)]))}<mark>${esc(tk.decode([id]))}</mark>${esc(tk.decode([...a.slice(i+1,e)]))}</p>`,i])}
+  }
+  const fol=[...nx].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const g2=new GPT({...c},r.params),p=softmax(g2.lens(g2.step(id),c.L-1)),pt=topk(p,6);
+  let h=`<p class="big">${esc(label(id,1))}</p><p class="mut">${kind}${cnt[id]?'':' Eğitim verisinde hiç geçmiyor, bu yüzden konumu bir anlam taşımaz.'}</p>
+  <dl><dt>Token no</dt><dd>${id}</dd><dt>Eğitim verisinde</dt><dd>${nf(cnt[id])} kez${cnt[id]?`, ${nf(rk)}. sırada`:''}</dd>${b.length?`<dt>Baytlar</dt><dd>${b.map(x=>x.toString(16).padStart(2,'0')).join(' ')}</dd>`:''}<dt>Vektör uzunluğu</dt><dd>${Math.sqrt(nr).toLocaleString('tr-TR',{maximumFractionDigits:3})}</dd></dl>`;
+  if(!SP[id]&&rawText(id)?.trim())h+=`<div class="acts"><button class="btn" onclick="$('sw').value=rawText(sel).trim();fxRead();tab('exp')">Modele aşıla</button><button class="btn" onclick="$('sm').value=($('sm').value+' '+rawText(sel).trim()).trim();fxRead();tab('exp')">Yasakla</button></div>`;
+  if(id>=BASE){const i=id-BASE;h+=`<h2>Parçaları</h2><div class="parts">${[tk.m[2*i],tk.m[2*i+1]].map(x=>`<button data-t="${x}">${esc(label(x,1))}</button>`).join('+')}<span class="mut">${nf(i+1)}. birleşme</span></div>`}
+  if(M.ni){h+='<h2>Modele göre en benzerleri</h2>';for(let k=0;k<10;k++){const j=M.ni[id*M.K+k];if(j>=0)h+=row(j,Math.max(0,M.ns[id*M.K+k]),M.ns[id*M.K+k].toLocaleString('tr-TR',{maximumFractionDigits:2,minimumFractionDigits:2}),'#fff')}}
+  h+='<h2>Yalnız bunu görünce modelin tahmini</h2>'+pt.map(t=>row(t,p[t],pct(p[t]),'var(--cool)')).join('');
+  if(fol.length)h+='<h2>Verinizde ardından gelenler</h2>'+fol.map(([t,n])=>row(t,n/tot,pct(n/tot),'#a3a39e')).join('');
+  if(ex.length)h+='<h2>Geçtiği yerler</h2>'+ex.map(e=>e[0]).join('');
+  $('p-tok').innerHTML=h;
+}
+
+/* ================= Deney: kafaları kesme, kelime aşılama, yasaklama ================= */
+let fxT=0,mapRun=0;
+const fxAny=()=>M&&(M.fx.cut.size||M.fx.mute.size||M.fx.vec&&M.fx.str>0);
+function fxNote(){$('fxon').hidden=!fxAny()}
+function gridDraw(){
+  const{L,NH}=M.c;$('grid').style.gridTemplateColumns=`62px repeat(${NH},minmax(0,1fr))`;let h='';
+  for(let l=0;l<L;l++){h+=`<span>${l+1}. katman</span>`;for(let i=0;i<NH;i++){const k=l*NH+i,v=M.imp?.[k],m=M.imp?Math.max(.05,...M.imp.filter(x=>x!=null)):1;h+=`<button data-h="${k}" aria-pressed="${M.fx.cut.has(k)}" aria-label="${l+1}. katman ${i+1}. kafa" style="--i:${v!=null?Math.max(0,v/m).toFixed(2):0}">${v!=null?Math.round(100*(1-Math.exp(-Math.max(0,v))))+'%':i+1}</button>`}}
+  $('grid').innerHTML=h.replace(/(\d+)%<\/button>/g,'%$1</button>');
+}
+function fxRead(){
+  if(!M)return;const{fx,tk,c}=M,w=$('sw').value.trim();fx.str=+$('ss').value;
+  fx.vec=w?direction(M.g,tk.encode(' '+w),M.cnt):null;
+  fx.mute=new Set();const ban=$('sm').value.toLocaleLowerCase('tr').split(/\s+/).filter(Boolean);
+  if(ban.length)for(let i=0;i<c.V;i++)if(ban.includes((rawText(i)||'').trim().toLocaleLowerCase('tr')))fx.mute.add(i);
+  fxNote();clearTimeout(fxT);fxT=setTimeout(fxRun,160);
+}
+function fxRun(){
+  if(!M)return;const q=M.q||$('q').value.trim()||'Merhaba',ids=promptIds(q),{c,r,tk,fx}=M,D=o=>tk.decode(o).trim()||'(sessiz kaldı)';
+  $('eq').textContent=`Soru: ${q}`;const a=M.base?.q===q?M.base.a:greedy(c,r.params,ids);M.base={q,a};
+  const b=fxAny()?greedy(c,r.params,ids,fx):a;let i=0;while(i<a.length&&a[i]===b[i])i++;
+  $('r0').textContent=D(a);$('r1').innerHTML=!fxAny()?'<span class="mut">Aşağıdan bir müdahale seç.</span>':i===a.length&&i===b.length?'Aynı cevap, bu müdahale sonucu değiştirmedi.':esc(tk.decode(b.slice(0,i)))+`<b>${esc(tk.decode(b.slice(i)))||' (sustu)'}</b>`;
+}
+async function mapHeads(){
+  const me=M,run=++mapRun,{c,r}=M,q=M.q||$('q').value.trim()||'Merhaba',ids=promptIds(q),a=greedy(c,r.params,ids,null,24),n=c.L*c.NH;if(!a.length)return;
+  const b=score(c,r.params,ids,a);M.imp=Array(n).fill(null);$('emap').disabled=true;
+  for(let k=0;k<n;k++){M.imp[k]=b-score(c,r.params,ids,a,{cut:new Set([k])});$('emsg').textContent=`${k+1} / ${n} kafa denendi`;gridDraw();await new Promise(f=>setTimeout(f));if(M!==me||run!==mapRun){$('emap').disabled=false;return}}
+  $('emap').disabled=false;const t=M.imp.indexOf(Math.max(...M.imp));
+  $('emsg').textContent=`Kafalar tek tek kapatılıp ölçüldü. Yüzde, o kafa olmayınca kelime başına olasılığın ortalama ne kadar düştüğüdür. Bu soruda en kritik olanı ${Math.floor(t/c.NH)+1}. katmanın ${t%c.NH+1}. kafası. Kesip sonucu gör.`;
+}
+function fxReset(){if(!M)return;M.fx.cut.clear();$('sw').value=$('sm').value='';gridDraw();fxRead()}
+$('grid').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=+b.dataset.h,s=M.fx.cut;s.has(k)?s.delete(k):s.add(k);gridDraw();fxRead()};
+$('emap').onclick=()=>M&&mapHeads();$('ereset').onclick=$('fxon').onclick=fxReset;$('sw').oninput=$('sm').oninput=$('ss').oninput=fxRead;
+$('ewatch').onclick=()=>{if(M)ask(M.q||$('q').value||'Merhaba',false,true)};$('t-exp').addEventListener('click',fxRun);
+
+/* ================= WebGL ================= */
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false}),lb=$('lab').getContext('2d');
+let W=1,H=1,D=1,sh=[0,0];const cam={yaw:.6,pit:.28,d:44,dt:26,at:[0,0,0],to:[0,0,0]};let VP=new Float32Array(16),PX=1;
+let P4,vT,bQ,tex=[],showW=true,flying=false,hide=new Set(),P1,P2,P3,bPos,bInfo,bAct,bWeb,bRib,bDyn,vS,vW,vR,vD,nWeb=0,actNow=null;
+const HOT=`vec3 hot(float a){return a<0.?mix(vec3(.25,.55,1.),vec3(.55,.8,1.),-a):mix(mix(vec3(1.),vec3(1.,.27,.06),smoothstep(0.,.18,a)),mix(vec3(1.,.5,.1),vec3(1.,.88,.42),smoothstep(.55,1.,a)),smoothstep(.15,.65,a));}`;
+function prog(v,f){
+  const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}
+  gl.linkProgram(p);return new Proxy({p},{get:(o,k)=>k==='p'?p:o[k]??(o[k]=gl.getUniformLocation(p,k))});
+}
+function vao(list){const v=gl.createVertexArray();gl.bindVertexArray(v);for(const[buf,parts]of list){gl.bindBuffer(gl.ARRAY_BUFFER,buf);const st=parts.reduce((s,x)=>s+x[1],0)*4;let o=0;for(const[loc,n]of parts){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,st,o);o+=n*4}}gl.bindVertexArray(null);return v}
+function glInit(){
+  P1=prog(`layout(location=0)in vec3 p;layout(location=1)in vec3 d;layout(location=2)in float a;uniform mat4 M;uniform vec2 S;uniform float px,dim,far;out float A,B;
+  void main(){gl_Position=M*vec4(p,1);float w=gl_Position.w;gl_Position.xy+=S*w;float k=abs(a);A=a;
+  float s=d.x*(1.+k*1.5)*px/pow(w,.8)/1.9;gl_PointSize=clamp(s,3.,240.);
+  float fog=clamp(1.7-w/far,.22,1.);B=d.y*fog*mix(dim,1.6,smoothstep(0.,.25,k))*min(1.,s/3.);if(d.y<=0.)gl_Position=vec4(2,2,2,1);}`,
+  `in float A,B;out vec4 o;${HOT}void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q);if(r>1.)discard;float e=1.-r;
+  float core=exp(-r*r*90.)*1.5,halo=exp(-r*7.)*.5*e+.05*e*e;float ray=exp(-abs(q.x)*55.)*exp(-abs(q.y)*5.)+exp(-abs(q.y)*55.)*exp(-abs(q.x)*5.);
+  vec3 c=hot(A);o=vec4((c*(halo+ray*.16*e)+mix(c,vec3(1),.75)*core)*B,1);}`);
+  P2=prog(`layout(location=0)in vec4 p;uniform mat4 M;uniform vec2 S;uniform float far;out float a;void main(){gl_Position=M*vec4(p.xyz,1);float w=gl_Position.w;gl_Position.xy+=S*w;a=p.w*clamp(1.6-w/far,.1,1.);}`,
+  `in float a;uniform float k;out vec4 o;void main(){o=vec4(vec3(.75,.8,.9)*a*k,1);}`);
+  P3=prog(`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 st;layout(location=3)in vec4 c;layout(location=4)in vec2 hw;uniform mat4 M;uniform vec2 S,R;out vec4 C;out vec2 T;out float h;
+  void main(){vec4 a=M*vec4(p,1),b=M*vec4(n,1);a.xy+=S*a.w;b.xy+=S*b.w;vec2 d=(b.xy/max(b.w,.01)-a.xy/max(a.w,.01))*R;d=length(d)>1e-4?normalize(d):vec2(1,0);
+  float g=exp(-pow((st.y-hw.x)*7.,2.));a.xy+=vec2(-d.y,d.x)*st.x*hw.y*(1.+1.8*g)/R*2.*a.w;gl_Position=a;C=c;T=st;h=hw.x;}`,
+  `in vec4 C;in vec2 T;in float h;out vec4 o;void main(){float e=exp(-T.x*T.x*5.),g=h<-5.?.0:exp(-pow((T.y-h)*(T.y>h?26.:7.),2.));float base=h<-5.?1.:(T.y<h?.6:.12);
+  o=vec4((C.rgb*base+mix(C.rgb,vec3(1),.55)*g*1.7)*C.a*e,1);}`);
+  bPos=gl.createBuffer();bInfo=gl.createBuffer();bAct=gl.createBuffer();bWeb=gl.createBuffer();bRib=gl.createBuffer();bDyn=gl.createBuffer();
+  vS=vao([[bPos,[[0,3]]],[bInfo,[[1,3]]],[bAct,[[2,1]]]]);vW=vao([[bWeb,[[0,4]]]]);vR=vao([[bRib,[[0,3],[1,3],[2,2],[3,4],[4,2]]]]);vD=vao([[bDyn,[[0,3],[1,3],[2,1]]]]);
+  // kelimeler: her token, atlastaki kendi yazısıyla kameraya dönük bir dörtgen
+  P4=prog(`layout(location=0)in vec3 p;layout(location=1)in vec4 q;layout(location=2)in vec2 d;layout(location=3)in float a;uniform mat4 M;uniform vec2 S,R;uniform float px,dim,far,asp;out vec2 U;out float A,B;
+  void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=M*vec4(p,1);float w=gl_Position.w,k=abs(a);gl_Position.xy+=S*w;
+  float h=d.x*(1.+k*.8)*px/w;h=min(h,90.);vec2 z=vec2(h*q.z*asp/q.w,h);gl_Position.xy+=(c-.5)*z/R*2.*w;U=q.xy+vec2(c.x,1.-c.y)*q.zw;A=a;
+  float fog=clamp(pow(clamp(1.72-w/far,.0,1.),2.4),.035,1.);B=min(1.15,d.y*mix(fog*dim,1.7,smoothstep(0.,.3,k)))*smoothstep(3.,9.,h);if(d.y<=0.||a>8.||w<.6)gl_Position=vec4(2,2,2,1);}`,
+  `in vec2 U;in float A,B;uniform sampler2D T,G;out vec4 o;${HOT}void main(){float t=texture(T,U).r,g=texture(G,U).r;vec3 c=hot(A);float al=clamp(max(t,g*1.5),0.,1.)*min(1.,B*1.5)*.92;o=vec4((mix(c,vec3(1),.35)*t+c*g*(.2+abs(A)*.8))*B,al);}`);
+  bQ=gl.createBuffer();vT=gl.createVertexArray();
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,1);
+}
+const up=(b,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW)};
+function glModel(){
+  const{c,cnt,used}=M,I=new Float32Array(c.V*3);let mx=1;for(const x of cnt)if(x>mx)mx=x;
+  for(let i=0;i<c.V;i++){const f=Math.log1p(cnt[i])/Math.log1p(mx);I[i*3]=used[i]?.75+f*1.5:.5;I[i*3+1]=used[i]?.42+f*.75:opt.un?.16:0;I[i*3+2]=(i*.61803)%1}
+  up(bInfo,I);atlas();actNow=new Float32Array(c.V);up(bAct,actNow);up(bPos,M.Y);nWeb=0;
+}
+function atlas(){
+  const{c,cnt,used,lab}=M,X=gl.getParameter(gl.MAX_TEXTURE_SIZE),AW=Math.min(4096,X),pad=11;let fs=34,pos,h,rh;
+  const m=document.createElement('canvas').getContext('2d'),F=()=>`600 ${fs}px "Segoe UI",sans-serif`,tx=lab.map(t=>t.length>26?t.slice(0,25)+'…':t);
+  for(;;fs-=4){m.font=F();rh=Math.ceil(fs*1.3)+pad*2;let x=0,y=0;pos=tx.map(t=>{const w=Math.ceil(m.measureText(t).width)+pad*2;if(x+w>AW){x=0;y+=rh}const q=[x,y,w];x+=w;return q});h=y+rh;if(h<=Math.min(X,8192)||fs<14)break}
+  const mk=glow=>{const v=document.createElement('canvas');v.width=AW;v.height=h;const g=v.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,AW,h);g.font=F();g.textBaseline='middle';g.fillStyle='#fff';if(glow){g.shadowColor='#fff';g.shadowBlur=pad*1.1}
+    tx.forEach((t,i)=>{const[x,y]=pos[i];if(glow){g.save();g.beginPath();g.rect(x,y,pos[i][2],rh);g.clip();g.fillText(t,x+pad,y+rh/2);g.restore()}else g.fillText(t,x+pad,y+rh/2)});return v};
+  tex.forEach(t=>gl.deleteTexture(t));tex=[0,1].map(k=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,mk(k));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t});
+  const I=new Float32Array(c.V*6);let mx=1;for(const x of cnt)if(x>mx)mx=x;M.ws=new Float32Array(c.V*2);
+  for(let i=0;i<c.V;i++){const f=Math.log1p(cnt[i])/Math.log1p(mx),s=(used[i]?.30+f*f*.42:.26)*rh/fs;I.set([pos[i][0]/AW,pos[i][1]/h,pos[i][2]/AW,rh/h,s,used[i]?.6+f*.5:opt.un?.3:0],i*6);M.ws[i*2]=s*fs/rh;M.ws[i*2+1]=(pos[i][2]-pad*2)/fs}
+  M.asp=AW/h;M.I=I;M.buf=new Float32Array(c.V*10);M.ord=Array.from({length:c.V},(_,i)=>i);gl.bindVertexArray(vT);
+  for(const[b,l]of[[bQ,[[0,3],[1,4],[2,2],[3,1]]]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);let o=0;const st=l.reduce((a,x)=>a+x[1]*4,0);for(const[i,n]of l){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,st,o);gl.vertexAttribDivisor(i,1);o+=n*4}}
+  gl.bindVertexArray(null);
+}
+function wordBuf(B){ // arkadan öne sırala; etkin kelimeler en üstte
+  const{Y,I,buf,ord,c}=M,z=M.dz||=new Float32Array(c.V);for(let i=0;i<c.V;i++)z[i]=VP[3]*Y[i*3]+VP[7]*Y[i*3+1]+VP[11]*Y[i*3+2]-(Math.abs(B[i])>.05?1e3:0);
+  ord.sort((a,b)=>z[b]-z[a]);
+  for(let n=0;n<c.V;n++){const i=ord[n],o=n*10;buf[o]=Y[i*3];buf[o+1]=Y[i*3+1];buf[o+2]=Y[i*3+2];for(let k=0;k<6;k++)buf[o+3+k]=I[i*6+k];buf[o+9]=B[i]}
+  up(bQ,buf);
+}
+function glWeb(){
+  if(!M.ni)return;const o=[],{Z,ni,ns,K,c,used}=M;
+  for(let i=0;i<c.V;i++)if(used[i])for(let k=0;k<3;k++){const j=ni[i*K+k];if(j<0)continue;const a=Math.max(0,ns[i*K+k])*.16;for(const q of[i,j])o.push(Z[q*3],Z[q*3+1],Z[q*3+2],a)}
+  up(bWeb,new Float32Array(o));nWeb=o.length/4;
+}
+function size(){
+  D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;$('lab').width=W*D;$('lab').height=H*D;
+  const s=$('side').getBoundingClientRect(),m=s.width>=W-2;sh=m?[0,s.height/H*.92]:[-s.width/W,.06];
+}
+function camera(){
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pit),sp=Math.sin(cam.pit);
+  const r=[cy,0,-sy],u=[-sy*sp,cp,-cy*sp],b=[sy*cp,sp,cy*cp],e=cam.at.map((v,i)=>v+b[i]*cam.d),dt=v=>v[0]*e[0]+v[1]*e[1]+v[2]*e[2];
+  const f=1/Math.tan(.42),as=W/H,port=Math.min(1,(W+W*Math.min(0,sh[0]))/H*1.25),fx=f/as*port,fy=f*port,n=.1,F=400,z1=(F+n)/(n-F),z2=2*F*n/(n-F);
+  VP.set([r[0]*fx,u[0]*fy,b[0]*z1,-b[0],r[1]*fx,u[1]*fy,b[1]*z1,-b[1],r[2]*fx,u[2]*fy,b[2]*z1,-b[2],-dt(r)*fx,-dt(u)*fy,-dt(b)*z1+z2,dt(b)]);
+  PX=fy*H*D*.42;cam.w=fy*H/2;cam.r=r;cam.u=u;cam.pxu=2*cam.d/(fy*H);
+}
+function proj(x,y,z){const w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(w<.2)return null;return[((VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w+sh[0]+1)*W/2,(1-(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w-sh[1])*H/2,w]}
+const starXY=i=>proj(M.Y[i*3],M.Y[i*3+1],M.Y[i*3+2]);
+
+/* Kavisli sinyal şeridi. head<-5: sinyalsiz düz çizgi */
+let rib=[],dyn=[];
+function arc(i,j,col,al,head,w=1.6,bend=.22){
+  if(al<.004)return;const Y=M.Y,a=[Y[i*3],Y[i*3+1],Y[i*3+2]],b=[Y[j*3],Y[j*3+1],Y[j*3+2]],N=22,L=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  let m;
+  if(i===j){ // kendine bakış: küçük halka
+    const P=t=>{const q=t*6.2832;return a.map((v,k)=>v+cam.r[k]*Math.sin(q)*.7+cam.u[k]*(1-Math.cos(q))*.7)};m=P;
+  }else{const o=Math.hypot(...a.map((v,k)=>v+b[k]))||1,c=a.map((v,k)=>(v+b[k])/2+(v+b[k])/o*L*bend);m=t=>a.map((v,k)=>(1-t)**2*v+2*t*(1-t)*c[k]+t*t*b[k])}
+  let p=m(0);
+  for(let s=0;s<N;s++){
+    const t0=s/N,t1=(s+1)/N,q=m(t1),n=q.map((v,k)=>2*v-p[k]);
+    const v=(P,Q,sd,t)=>rib.push(P[0],P[1],P[2],Q[0],Q[1],Q[2],sd,t,col[0],col[1],col[2],al,head,w);
+    v(p,q,-1,t0);v(p,q,1,t0);v(q,n,-1,t1);v(q,n,-1,t1);v(p,q,1,t0);v(q,n,1,t1);p=q;
+  }
+  if(head>0&&head<1){const h=m(head);dyn.push(h[0],h[1],h[2],1.1+al,Math.min(1.3,.35+al),.5,col[2]>.8?-.9:.6)}
+}
+
+/* Düşüncenin yolu: tokenin kendisinden başlar, her katmanda gerçek orta noktaya gider, seçilen tokende biter */
+function thought(s,l,lp,pp){
+  const L=M.c.L,pt=[[...M.Z.subarray(s.tok*3,s.tok*3+3)]];for(let i=0;i<L;i++){act(s,i);pt.push(s.th[i])}
+  if(s.cand)pt.push([...M.Z.subarray(s.next*3,s.next*3+3)]);
+  const u=pp>0?L+Math.min(1,pp*1.6):l+lp,at=x=>{const i=Math.min(pt.length-2,x|0),f=Math.min(1,x-i),e=f*f*(3-2*f);return pt[i].map((v,k)=>v+(pt[i+1][k]-v)*e)};
+  let p=at(0);const N=Math.max(2,Math.ceil(u*14));
+  for(let i=1;i<=N;i++){const q=at(u*i/N),n=q.map((v,k)=>2*v-p[k]),a=.25+1.1*(i/N)**2,v=(P,Q,sd)=>rib.push(...P,...Q,sd,.5,1,.8,.45,a,-9,2.6);v(p,q,-1);v(p,q,1);v(q,n,-1);v(q,n,-1);v(p,q,1);v(q,n,1);p=q}
+  dyn.push(p[0],p[1],p[2],2.6,1.5,.5,.75);return p;
+}
+const HC=[1,.42,.1],CC=[.38,.7,1],WC=[1,1,1];
+function attTo(s,l){ // katmandaki ortalama dikkat, aynı tokenler birleştirilir
+  s.mean??=[];if(s.mean[l])return s.mean[l];
+  const{NH}=M.c,n=s.tr.n,m=new Map();
+  for(let j=0;j<n;j++){let a=0;for(let h=0;h<NH;h++)a+=s.tr.att[(l*NH+h)*n+j]/NH;m.set(seq[j].tok,(m.get(seq[j].tok)||0)+a)}
+  return s.mean[l]=[...m].filter(x=>x[1]>.015).sort((a,b)=>b[1]-a[1]).slice(0,16);
+}
+let last=0,idle=0;const names=new Map();
+function frame(now){
+  requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(!M)return;render(dt,now/1000);
+}
+function render(dt,t){
+  if(pend&&!playing&&liveOn){const b=pend;pend=null;try{refresh(b)}catch(e){say(e.message,1)}liveText()}
+  if(playing&&cur>=0){const s=seq[cur],D0=s.p&&!s.cand?.9:2.6;ph+=dt*+$('spd').value/D0;if(ph>=1)advance()}
+  idle+=dt;if(opt.rot&&idle>2.5&&!ptr.size)cam.yaw+=dt*.045;
+  const e=1-Math.exp(-dt*5);cam.d+=(cam.dt-cam.d)*e;for(let k=0;k<3;k++)cam.at[k]+=(cam.to[k]-cam.at[k])*e;
+  if(M.Z&&M.settle>0){M.settle--;const f=1-Math.exp(-dt*6),Y=M.Y,Z=M.Z;for(let i=0;i<Y.length;i++)Y[i]+=(Z[i]-Y[i])*f;if(!M.settle)Y.set(Z);up(bPos,Y)}
+  camera();rib=[];dyn=[];names.clear();
+  const A=actNow,on=cur>=0&&seq[cur]?.tr&&(playing||sel<0);
+  if(on){
+    const{s,l,lp,pp}=where(),a=act(s,l),tp=thought(s,l,lp,pp),f=1-Math.exp(-dt*9*Math.max(1,+$('spd').value/2));
+    for(let i=0;i<A.length;i++)A[i]+=((pp>0?a[i]*.3:a[i])-A[i])*f;
+    // cevabın izi
+    for(let i=Math.max(M.np,cur-24);i<=cur;i++)arc(seq[i-1].tok,seq[i].tok,WC,.12+.3*Math.max(0,1-(cur-i)/8),-9,1.5);
+    for(const[tk,w]of attTo(s,l)){arc(tk,s.tok,HC,Math.min(1.5,Math.sqrt(w)*1.7)*(pp>0?Math.max(0,1-pp*2.5):1),lp*1.25-.1,2.2+w*4,.4);if(w>.06)names.set(tk,'hot')}
+    if(l&&lp<.4&&!pp)for(const[tk,w]of attTo(s,l-1))arc(tk,s.tok,HC,Math.sqrt(w)*(1-lp/.4)*.8,2,2,.4);
+    if(pp>0){names.clear();s.cand.forEach((c,i)=>{const p=s.prob[i],k=c===s.next,q=Math.min(1,pp*1.7);arc(s.tok,c,k&&pp>.55?WC:CC,(k?.8+.6*pp:.45+Math.sqrt(p)*.9*(1-pp*.4)),q*1.15,k?3.4:2+p*3,.4);A[c]=k&&pp>.55?1:-Math.min(1,.3+Math.sqrt(p));names.set(c,k&&pp>.55?'pick':'cool')})}
+    names.set(s.tok,'cur');mrPane();
+    if(s.why&&!playing)for(const[j,d]of s.why.o)arc(seq[j].tok,s.next,d>0?WC:CC,Math.min(1.3,.15+Math.sqrt(Math.abs(d))*1.4),-9,1.5+Math.abs(d)*7,.5),names.has(seq[j].tok)||names.set(seq[j].tok,'nb');
+    if(flying){cam.to=tp;cam.dt=12;idle=0;cam.yaw+=dt*.12}
+  }else for(let i=0;i<A.length;i++)A[i]*=.85;
+  if(sel>=0)A[sel]=Math.max(A[sel],.9);
+  if(sel>=0&&M.ni)for(let k=0;k<10;k++){const j=M.ni[sel*M.K+k];if(j<0)continue;arc(sel,j,WC,.25+.7*Math.max(0,M.ns[sel*M.K+k]),-9,1.7,.05);if(!names.has(j))names.set(j,'nb')}
+  const B=Float32Array.from(A);if(showW)for(const i of hide)B[i]=9;up(bAct,B);
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);const far=Math.max(18,cam.d*1.05);
+  const com=p=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.M,false,VP);gl.uniform2f(p.S,sh[0],sh[1])};
+  if(opt.web&&nWeb&&!M.settle){com(P2);gl.uniform1f(P2.far,far);gl.uniform1f(P2.k,on?.35:1);gl.bindVertexArray(vW);gl.drawArrays(gl.LINES,0,nWeb)}
+  if(opt.lab){wordBuf(B);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);com(P4);gl.uniform2f(P4.R,cv.width,cv.height);gl.uniform1f(P4.px,cam.w*D);gl.uniform1f(P4.far,far);gl.uniform1f(P4.asp,M.asp);gl.uniform1f(P4.dim,on?.5:sel>=0?.5:1);tex.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x)});gl.uniform1i(P4.T,0);gl.uniform1i(P4.G,1);gl.bindVertexArray(vT);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,M.c.V);gl.blendFunc(gl.ONE,gl.ONE)}
+  com(P1);gl.uniform1f(P1.px,PX);gl.uniform1f(P1.far,far);gl.uniform1f(P1.dim,on?.6:sel>=0?.4:1.05);if(!opt.lab){gl.bindVertexArray(vS);gl.drawArrays(gl.POINTS,0,M.c.V)}
+  if(rib.length){up(bRib,new Float32Array(rib));com(P3);gl.uniform2f(P3.R,cv.width/D,cv.height/D);gl.bindVertexArray(vR);gl.drawArrays(gl.TRIANGLES,0,rib.length/14)}
+  if(dyn.length){up(bDyn,new Float32Array(dyn));com(P1);gl.bindVertexArray(vD);gl.drawArrays(gl.POINTS,0,dyn.length/7)}
+  labels();
+}
+/* Öne çıkan kelimeler net yazılır; boyları ve yüzdeleri gerçek olasılıktır */
+function labels(){
+  lb.setTransform(D,0,0,D,0,0);lb.clearRect(0,0,W,H);lb.textBaseline='middle';lb.textAlign='center';const box=[];hide=new Set();
+  const put=(i,kind)=>{
+    if(hide.has(i))return;const q=starXY(i);if(!q||q[0]<0||q[0]>W||q[1]<0||q[1]>H)return;const s0=cur>=0&&seq[cur],ci=kind==='cool'||kind==='pick'?s0.cand.indexOf(i):-1,p=ci>=0?s0.prob[ci]:0,big=kind==='cur'||kind==='pick'||kind==='sel';
+    const fs=kind==='cur'?26:kind==='sel'?24:ci>=0?15+20*Math.sqrt(p):16;lb.font=`600 ${fs}px "Segoe UI",sans-serif`;
+    let s=M.lab[i];if(s.length>22)s=s.slice(0,21)+'…';if(ci>=0)s+=' '+pct(p);
+    const w=lb.measureText(s).width,x=q[0]+(opt.lab?0:w/2+9),y=q[1],b=[x-w/2-3,y-fs*.55,x+w/2+3,y+fs*.55];
+    if(!big&&box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return;box.push(b);hide.add(i);
+    lb.lineWidth=6;lb.lineJoin='round';lb.strokeStyle='#000c';lb.strokeText(s,x,y);const c={hot:'#ffb27a',cool:'#9bd0ff',cur:'#ffd27a'}[kind]||'#fff';
+    lb.shadowColor=c;lb.shadowBlur=big?16:7;lb.fillStyle=c;lb.fillText(s,x,y);lb.shadowBlur=0;
+  };
+  showW=opt.lab;
+  if(sel>=0)put(sel,'sel');for(const k of['pick','cur'])for(const[i,z]of names)if(z===k)put(i,z);if(hov>=0)put(hov,'sel');for(const[i,z]of names)if(z!=='cur'&&z!=='pick')put(i,z);
+}
+
+/* ================= Etkileşim ================= */
+const ptr=new Map();let moved=0,pinch=0;
+function pick(x,y){let b=-1,bd=1e9;for(let i=0;i<M.c.V;i++){if(!M.used[i]&&!opt.un)continue;const q=starXY(i);if(!q)continue;const h=M.ws[i*2]*cam.w/q[2],hw=Math.max(9,opt.lab?h*M.ws[i*2+1]/2:9),hh=Math.max(9,h*.6),dx=Math.abs(x-q[0]),dy=Math.abs(y-q[1]);if(dx>hw||dy>hh)continue;const d=q[2]+dx/hw+dy/hh*2;if(d<bd){bd=d;b=i}}return b}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY,e.button]);if(ptr.size===1)moved=0;pinch=0;idle=0};
+function pan(dx,dy){for(let k=0;k<3;k++)cam.to[k]+=(-dx*cam.r[k]+dy*cam.u[k])*cam.pxu}
+cv.onpointermove=e=>{
+  if(!M)return;const p=ptr.get(e.pointerId);
+  if(!p){hov=pick(e.clientX,e.clientY);cv.classList.toggle('on',hov>=0);return}
+  const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);p[0]=e.clientX;p[1]=e.clientY;idle=0;hov=-1;
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d;pan(dx/2,dy/2)}
+  else if(p[2]===2||e.shiftKey)pan(dx,dy);
+  else{cam.yaw-=dx*.005;cam.pit=Math.max(-1.5,Math.min(1.5,cam.pit+dy*.005))}
+};
+cv.onpointerup=e=>{const one=ptr.size===1;ptr.delete(e.pointerId);pinch=0;if(M&&one&&moved<7){const i=pick(e.clientX,e.clientY);if(i>=0)select(i,false);else sel=-1}};
+cv.onpointercancel=e=>ptr.delete(e.pointerId);cv.onpointerleave=()=>hov=-1;cv.oncontextmenu=e=>e.preventDefault();
+const zoom=f=>{cam.dt=Math.max(2.5,Math.min(90,cam.dt*f));idle=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-80,Math.min(80,e.deltaY))*.0022))},{passive:false});
+cv.ondblclick=()=>{cam.to=[0,0,0];cam.dt=26;sel=-1};
+cv.onkeydown=e=>{const k=e.key;idle=0;if(k==='ArrowLeft')cam.yaw-=.12;else if(k==='ArrowRight')cam.yaw+=.12;else if(k==='ArrowUp')cam.pit=Math.min(1.5,cam.pit+.1);else if(k==='ArrowDown')cam.pit=Math.max(-1.5,cam.pit-.1);else if(k==='+')zoom(.85);else if(k==='-')zoom(1.18);else if(k===' ')$('play').click();else return;e.preventDefault()};
+$('fly').onclick=()=>{flying=!flying;$('fly').setAttribute('aria-pressed',flying);if(!flying){cam.to=[0,0,0];cam.dt=26}else if(M&&!playing&&seq.length&&cur<seq.length-1){sel=-1;setPlay(true)}};
+$('ask').onsubmit=e=>{e.preventDefault();ask($('q').value);cam.to=[0,0,0];cam.dt=Math.max(cam.dt,24)};
+$('rnd').onclick=()=>{const a=M?.r.qa;if(!a?.length)return say('Bu modelde kayıtlı soru yok, kendin yazabilirsin.');const q=String(a[Math.random()*a.length|0].q);$('q').value=q;ask(q)};
+$('play').onclick=()=>{if(!seq.length)return ask($('q').value||String(M?.r.qa[0]?.q||'Merhaba'));if(!playing&&ph>.99&&cur===seq.length-1){cur=0;ph=0;drawStrip()}setPlay(!playing);if(playing)tab('mr')};
+$('prev').onclick=()=>{setPlay(false);go(cur-1);if(cur>=0)ph=.3};$('next').onclick=()=>{if(cur<0)return;setPlay(false);if(seq[cur].cand&&ph<.95)ph=.98;else if(advance())ph=seq[cur].cand?.98:.6};
+$('v-star').onchange=$('v-word').onchange=()=>{
+  opt.lab=$('v-word').checked;try{localStorage.setItem('kozalak-gorunum',opt.lab?'kelime':'yildiz')}catch{}
+  if(!M?.Zs)return;M.Z=opt.lab?M.Zw:M.Zs;M.settle=240;for(const s of seq)if(s.tr){s.act=[];s.th=[]}
+  if(sel>=0)cam.to=[...M.Z.subarray(sel*3,sel*3+3)];glWeb();
+};
+$('o-web').onchange=e=>opt.web=e.target.checked;$('o-rot').onchange=e=>opt.rot=e.target.checked;
+$('o-un').onchange=e=>{opt.un=e.target.checked;const w=nWeb;if(M){glModel();nWeb=w}};
+$('find').oninput=e=>{
+  const h=$('hits'),q=e.target.value.trim().toLocaleLowerCase('tr');h.hidden=!q||!M;if(h.hidden)return;
+  const r=[];for(let i=0;i<M.c.V;i++){const t=M.lab[i].toLocaleLowerCase('tr'),p=t.indexOf(q);if(p>=0)r.push([i,(t===q?0:p?2e6:1e6)-M.cnt[i]])}
+  r.sort((a,b)=>a[1]-b[1]);h.innerHTML=r.slice(0,12).map(([i])=>`<button type="button" data-t="${i}"><span>${esc(label(i,1))}</span><span class="mut">${nf(M.cnt[i])}</span></button>`).join('')||'<p class="mut" style="padding:0 12px">Sözlükte böyle bir token yok.</p>';
+};
+$('hits').onclick=e=>{const b=e.target.closest('[data-t]');if(b){select(+b.dataset.t,true);$('hits').hidden=true;$('find').value=''}};
+$('find').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').hidden=true};
+async function load(f){if(!f)return;say(f.name+' okunuyor');try{open(await f.arrayBuffer(),f.name)}catch(e){say(e instanceof SyntaxError||e instanceof TypeError||e instanceof RangeError?'Dosya okunamadı, bozuk olabilir. Modeli yeniden dışa aktar.':e.message,1)}}
+$('up').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();$('drop').hidden=false});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true});
+addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;load(e.dataTransfer.files[0])});
+addEventListener('resize',size);
+</script>
+<script>
+/* ================= Kozalak ile bağlantı ================= */
+const EMB=window.parent!==window;
+let pend=null,liveOn=true;
+$('back').hidden=!EMB;
+$('back').onclick=()=>parent.postMessage({type:'kozalak-mr-kapat'},'*');
+addEventListener('keydown',e=>{if(EMB&&e.key==='Escape'&&$('hits').hidden&&document.activeElement!==$('q'))parent.postMessage({type:'kozalak-mr-kapat'},'*')});
+$('liveon').onchange=e=>{liveOn=e.target.checked;liveText()};
+let lastLive=null;
+function setLive(v){lastLive=v||null;liveText()}
+/* Eğitimin durumu ve ekranda gösterilen ağırlıkların hangi adımdan olduğu */
+function liveText(){
+  const v=lastLive;$('live').hidden=!v;if(!v)return;
+  let t=(v.done?'Eğitim bitti':'Canlı: eğitim sürüyor')+` · ${nf(v.step)}. adım`+(v.loss!=null?` · kayıp ${Number(v.loss).toLocaleString('tr-TR',{maximumFractionDigits:3})}`:'');
+  const shown=M?.r?.stats?.steps;
+  if(pend&&shown!=null)t+=` · gösterilen: ${nf(shown)}. adım, `+(liveOn?'cevap bitince yenilenecek':'güncelleme duraklatıldı');
+  $('livet').textContent=t;
+}
+addEventListener('message',e=>{
+  if(!EMB||e.source!==parent)return;const d=e.data||{};
+  try{
+    if(d.type==='kozalak-mr-ac'){pend=null;open(d.buf,d.name);setLive(d.live);const a=M.r.qa;M.auto=a.length?String(a[Math.random()*a.length|0].q):'Merhaba'}
+    else if(d.type==='kozalak-mr-guncelle'){if(!M)open(d.buf,d.name);else if(playing||!liveOn)pend=d.buf;else{pend=null;refresh(d.buf)}setLive(d.live)}
+  }catch(err){say(err.message,1)}
+});
+if(!gl)say('Bu tarayıcıda WebGL2 kapalı. Donanım hızlandırmayı açıp yeniden dene.',1);
+else{
+  glInit();size();requestAnimationFrame(frame);
+  if(EMB){say('Model hazırlanıyor');parent.postMessage({type:'kozalak-mr-hazir'},'*')}
+  else{$('mname').textContent='Model yüklenmedi';say('Başlamak için Kozalak\'tan dışa aktardığın bir .kzm dosyasını yükle ya da sayfaya sürükle.')}
+}
+</script>
+</body></html>
